@@ -159,6 +159,8 @@ class HomeIconTile {
   final VoidCallback onTap;
 }
 
+/// Every tile has the same height, with room for two lines of label at the
+/// phone's text size.
 class HomeIconTileGrid extends StatelessWidget {
   const HomeIconTileGrid({super.key, required this.tiles});
 
@@ -171,7 +173,22 @@ class HomeIconTileGrid extends StatelessWidget {
     const gap = 10.0;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final width = (constraints.maxWidth - gap * 2) / 3;
+        final style = text.labelMedium!.copyWith(color: c.onSurface);
+        final fontSize =
+            MediaQuery.textScalerOf(context).scale(style.fontSize!);
+        double widthOf(int columns) =>
+            (constraints.maxWidth - gap * (columns - 1)) / columns;
+        // Two columns when three are too narrow for a long word.
+        final columns =
+            widthOf(3) - AppSpacing.md * 2 < fontSize * 4.8 ? 2 : 3;
+        final width = widthOf(columns);
+        final dark = c.brightness == Brightness.dark;
+        const iconCircle = 44.0;
+        const iconGap = 6.0;
+        final height = AppSpacing.md * 2 +
+            iconCircle +
+            iconGap +
+            (fontSize * style.height! * 2).ceilToDouble();
         return Wrap(
           spacing: gap,
           runSpacing: gap,
@@ -179,27 +196,39 @@ class HomeIconTileGrid extends StatelessWidget {
             for (final tile in tiles)
               SizedBox(
                 width: width,
+                height: height,
                 child: HomeCard(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   onTap: tile.onTap,
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        tile.icon,
-                        size: 24,
-                        color: tile.accent
-                            ? c.secondary
-                            : (c.brightness == Brightness.dark
-                                ? c.primary
-                                : BrandConfig.navy),
+                      Container(
+                        width: iconCircle,
+                        height: iconCircle,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: tile.accent
+                              ? BrandConfig.orange
+                                  .withValues(alpha: dark ? 0.2 : 0.12)
+                              : (dark ? c.primary : BrandConfig.navy)
+                                  .withValues(alpha: dark ? 0.16 : 0.08),
+                        ),
+                        child: Icon(
+                          tile.icon,
+                          size: 24,
+                          color: tile.accent
+                              ? c.secondary
+                              : (dark ? c.primary : BrandConfig.navy),
+                        ),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: iconGap),
                       Text(
                         tile.label,
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: text.labelMedium?.copyWith(color: c.onSurface),
+                        style: style,
                       ),
                     ],
                   ),
@@ -240,61 +269,6 @@ class HomeSuggestedPlansSection extends StatelessWidget {
           child: HomeIconTileGrid(tiles: plans),
         ),
       ],
-    );
-  }
-}
-
-// -------------------------------------------------------------- Daily quiz
-
-/// Design section 6, in its "Coming soon" state: no points, no streak, the
-/// button disabled.
-class HomeQuizCard extends StatelessWidget {
-  const HomeQuizCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokenColors;
-    final text = AppTextStyles.textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
-      child: HomeCard(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.quiz_outlined, size: 22, color: c.secondary),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Text('Daily KL Quiz',
-                      style: text.titleMedium?.copyWith(color: c.onSurface)),
-                ),
-                HomeChip(
-                  label: 'Coming soon',
-                  background: c.secondaryContainer,
-                  foreground: c.onSecondaryContainer,
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              'Quick daily questions on Kuala Lumpur food & heritage.',
-              style: text.bodyMedium?.copyWith(color: c.onSurfaceVariant),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            const FilledButton(
-              onPressed: null,
-              style: ButtonStyle(
-                minimumSize: WidgetStatePropertyAll(
-                    Size.fromHeight(AppSpacing.minTouch)),
-                shape: WidgetStatePropertyAll(StadiumBorder()),
-              ),
-              child: Text('Coming soon'),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -387,11 +361,7 @@ class _ImageCard extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           borderRadius: radius,
-          // Design: 0 4px 20px rgba(27,31,94,0.08)
-          boxShadow: const [
-            BoxShadow(
-                color: Color(0x141B1F5E), offset: Offset(0, 4), blurRadius: 20),
-          ],
+          boxShadow: context.cardShadow,
         ),
         child: ClipRRect(
           borderRadius: radius,

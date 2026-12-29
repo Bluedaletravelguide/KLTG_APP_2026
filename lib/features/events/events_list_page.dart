@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/repositories/push_repository.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
@@ -36,7 +37,7 @@ class EventsListPage extends StatefulWidget {
 
   static const routeName = '/events';
 
-  static MaterialPageRoute<void> route() => MaterialPageRoute(
+  static MaterialPageRoute<void> route() => AppPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (_) => const EventsListPage(),
       );
@@ -97,6 +98,7 @@ class _EventsListPageState extends State<EventsListPage> {
       ),
       body: SafeArea(
         top: false,
+        bottom: false, // scrolls behind the dock
         child: !vm.isMember
             ? _MembersOnly(onSignIn: () => showSignIn(context))
             : RefreshIndicator(
@@ -130,7 +132,6 @@ class _EventsListPageState extends State<EventsListPage> {
     }
 
     final format = EventFormat(context, vm.now);
-    final text = AppTextStyles.textTheme;
     final c = context.tokenColors;
     const pad = EdgeInsets.symmetric(horizontal: AppSpacing.page);
     return CustomScrollView(
@@ -143,15 +144,16 @@ class _EventsListPageState extends State<EventsListPage> {
               child: Semantics(
                 header: true,
                 child: Text(format.dayHeading(day.day),
-                    style: text.titleLarge?.copyWith(color: c.onSurface)),
+                    style: AppTextStyles.sectionTitle
+                    .copyWith(color: c.onSurface)),
               ),
             ),
           ),
           SliverPadding(
             padding: pad,
             sliver: SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: context.hasHugeText ? 1 : 2,
                 mainAxisSpacing: AppSpacing.md,
                 crossAxisSpacing: AppSpacing.md,
                 childAspectRatio: EventPosterCard.aspectRatio,
@@ -176,8 +178,10 @@ class _EventsListPageState extends State<EventsListPage> {
             ),
           ),
         ],
-        const SliverPadding(
-            padding: EdgeInsets.only(bottom: AppSpacing.section)),
+        SliverPadding(
+            padding: EdgeInsets.only(
+                bottom: AppSpacing.section +
+                    MediaQuery.paddingOf(context).bottom)),
       ],
     );
   }
@@ -202,7 +206,8 @@ class _Message extends StatelessWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
           child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.section),
+            padding: const EdgeInsets.all(AppSpacing.section) +
+                EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

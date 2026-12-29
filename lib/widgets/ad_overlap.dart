@@ -17,6 +17,7 @@ class AdOverlapRegistry extends ChangeNotifier {
   static final AdOverlapRegistry instance = AdOverlapRegistry._();
 
   final Map<GlobalKey, ModalRoute<dynamic>?> _banners = {};
+  final Set<GlobalKey> _bars = {};
   bool _scheduled = false;
 
   bool get hasBanners => _banners.isNotEmpty;
@@ -29,6 +30,27 @@ class AdOverlapRegistry extends ChangeNotifier {
 
   void unregister(GlobalKey key) {
     if (_banners.remove(key) != null) markDirty();
+  }
+
+  /// [key] is on a bar that floats over the pages ([AdCoveringBar]).
+  void registerBar(GlobalKey key) {
+    _bars.add(key);
+    markDirty();
+  }
+
+  void unregisterBar(GlobalKey key) {
+    if (_bars.remove(key)) markDirty();
+  }
+
+  /// Whether a floating bar covers any part of the banner [key].
+  bool isUnderBar(GlobalKey key) {
+    final banner = _bars.isEmpty ? null : _visibleRect(key);
+    if (banner == null) return false;
+    return _bars.any((bar) {
+      final box = bar.currentContext?.findRenderObject();
+      if (box is! RenderBox || !box.attached || !box.hasSize) return false;
+      return (box.localToGlobal(Offset.zero) & box.size).overlaps(banner);
+    });
   }
 
   /// Something may have moved: re-check overlaps after the next frame.
@@ -103,6 +125,38 @@ class AdOverlapScope extends StatelessWidget {
       child: child,
     );
   }
+}
+
+/// Marks [child] (the shell's dock) as floating over the tabs' pages. It
+/// can't get out of an ad's way like [AdAvoidingFloating], so banners hide
+/// themselves while they're scrolled under it.
+class AdCoveringBar extends StatefulWidget {
+  final Widget child;
+
+  const AdCoveringBar({super.key, required this.child});
+
+  @override
+  State<AdCoveringBar> createState() => _AdCoveringBarState();
+}
+
+class _AdCoveringBarState extends State<AdCoveringBar> {
+  final GlobalKey _key = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    AdOverlapRegistry.instance.registerBar(_key);
+  }
+
+  @override
+  void dispose() {
+    AdOverlapRegistry.instance.unregisterBar(_key);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      KeyedSubtree(key: _key, child: widget.child);
 }
 
 /// Hides [child] (a floating button) while it would overlap a visible

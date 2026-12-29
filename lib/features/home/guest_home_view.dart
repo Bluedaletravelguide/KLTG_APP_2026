@@ -9,8 +9,10 @@ import 'package:kltheguide/features/home/home_greeting.dart';
 import 'package:kltheguide/features/home/home_view_model.dart';
 import 'package:kltheguide/features/home/widgets/guest_home_sections.dart';
 import 'package:kltheguide/features/home/widgets/home_banner_strip.dart';
+import 'package:kltheguide/features/quiz/widgets/home_quiz_card.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
+import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:provider/provider.dart';
 
@@ -55,7 +57,10 @@ class GuestHomeView extends StatelessWidget {
         child: ListView(
           controller: scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.only(bottom: 96), // clear of the FAB
+          // Clear of the dock and the Travel Buddy button.
+          padding: EdgeInsets.only(
+              bottom: TravelBuddyFab.clearance +
+                  MediaQuery.paddingOf(context).bottom),
           children: [
             GuestHero(
               greeting:
@@ -112,6 +117,7 @@ class GuestHomeView extends StatelessWidget {
                 onTap: signIn,
               ),
             ]),
+            const GuestQuizCard(),
             gap,
             GuestEbookCard(
               coverUrl: vm.latestEbook?.image ?? '',

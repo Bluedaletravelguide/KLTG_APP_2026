@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/place.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
@@ -23,7 +24,7 @@ class PlaceDetailPage extends StatelessWidget {
   final Place place;
 
   /// A route to the page, named for analytics.
-  static MaterialPageRoute<void> route(Place place) => MaterialPageRoute(
+  static MaterialPageRoute<void> route(Place place) => AppPageRoute(
         settings: const RouteSettings(name: '/place'),
         builder: (_) => PlaceDetailPage(place: place),
       );

@@ -92,6 +92,7 @@ class ListingCard extends StatelessWidget {
       if (!context.mounted) return;
       final choice = await showModalBottomSheet<_TripDayChoice>(
         context: context,
+        useRootNavigator: true, // above the dock
         backgroundColor: HomePalette.of(context).card,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

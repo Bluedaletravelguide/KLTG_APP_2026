@@ -49,9 +49,13 @@ class ExploreHeader extends StatelessWidget {
                   Expanded(
                     child: Semantics(
                       header: true,
-                      child: Text(s.exploreKL,
-                          style:
-                              text.headlineLarge?.copyWith(color: c.onSurface)),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(s.exploreKL,
+                            style: text.headlineLarge
+                                ?.copyWith(color: c.onSurface)),
+                      ),
                     ),
                   ),
                   _MyTripButton(onPressed: onMyTrip),

@@ -60,12 +60,14 @@ void main() {
 
   test('DayPeriod boundaries', () {
     DayPeriod at(int h) => DayPeriod.of(DateTime(2026, 1, 1, h));
-    expect(at(4), DayPeriod.night);
+    expect(at(0), DayPeriod.evening);
+    expect(at(4), DayPeriod.evening);
     expect(at(5), DayPeriod.morning);
     expect(at(11), DayPeriod.morning);
     expect(at(12), DayPeriod.afternoon);
-    expect(at(17), DayPeriod.evening);
-    expect(at(21), DayPeriod.night);
+    expect(at(17), DayPeriod.afternoon);
+    expect(at(18), DayPeriod.evening);
+    expect(at(23), DayPeriod.evening);
   });
 
   group('InsiderPick', () {

@@ -66,7 +66,7 @@ void main() {
 
   test('tab order and route names match the design', () {
     expect(ShellTab.values.map((t) => t.label),
-        ['Home', 'Explore', 'Maps', 'E-Book', 'Passport']);
+        ['Home', 'Explore', 'Passport', 'Maps', 'E-Book']);
     expect(ShellTab.maps.routeName, '/maps');
   });
 }

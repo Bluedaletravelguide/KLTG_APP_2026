@@ -45,11 +45,14 @@ class EventTimeChip extends StatelessWidget {
         : dark
             ? (c.primaryContainer, c.onPrimaryContainer)
             : (BrandConfig.navy, BrandConfig.onNavy);
-    return HomeChip(
-      label: label,
-      background: background,
-      foreground: foreground,
-      radius: AppRadius.md,
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: HomeChip(
+        label: label,
+        background: background,
+        foreground: foreground,
+        radius: AppRadius.md,
+      ),
     );
   }
 }
@@ -338,17 +341,13 @@ class GuestEventsLockedCard extends StatelessWidget {
         button: true,
         label: '$title $body ${s.guestSignInToUnlock}',
         excludeSemantics: true,
-        // Locked style as the guest preview tiles: card with a faint
-        // outline and a lock icon.
+        // Locked style as the guest preview tiles: card with a lock icon.
         child: DecoratedBox(
           decoration:
-              BoxDecoration(borderRadius: radius, boxShadow: AppShadows.card),
+              BoxDecoration(borderRadius: radius, boxShadow: context.cardShadow),
           child: Material(
             color: homeCardColor(c),
-            shape: RoundedRectangleBorder(
-              borderRadius: radius,
-              side: BorderSide(color: c.outlineVariant.withValues(alpha: 0.4)),
-            ),
+            borderRadius: radius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onSignIn,

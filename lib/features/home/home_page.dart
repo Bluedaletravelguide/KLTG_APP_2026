@@ -18,8 +18,13 @@ import 'package:kltheguide/features/home/widgets/home_header.dart';
 import 'package:kltheguide/features/home/widgets/home_sections.dart';
 import 'package:kltheguide/features/home/widgets/passport_card.dart';
 import 'package:kltheguide/features/home/widgets/verify_email_banner.dart';
+import 'package:kltheguide/features/passport/points_view_model.dart';
+import 'package:kltheguide/features/passport/stamp_count_view_model.dart';
+import 'package:kltheguide/features/quiz/daily_quiz_view_model.dart';
+import 'package:kltheguide/features/quiz/widgets/home_quiz_card.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
+import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/search_page.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
@@ -75,7 +80,8 @@ class HomePage extends StatelessWidget {
 }
 
 /// Tells [HomeViewModel] when a new Home visit starts, so banner
-/// impressions are counted at most once per visit.
+/// impressions are counted at most once per visit, and refreshes the
+/// member's figures then.
 ///
 /// Home's tickers are off while another tab is showing (the shell's
 /// TickerMode) or a page is pushed over Home (the navigator keeps covered
@@ -95,11 +101,40 @@ class _HomeVisitTracker extends StatefulWidget {
 class _HomeVisitTrackerState extends State<_HomeVisitTracker> {
   bool? _shown;
 
+  /// The quiz and the greeting go by the time: ask again when the app
+  /// comes back.
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _refresh);
+  }
+
+  /// Quiz days, points and stamps may have changed on another page (quiz,
+  /// check-in, redeem). They do nothing for guests.
+  void _refresh() {
+    if (!mounted) return;
+    context.read<HomeViewModel>().refreshGreeting();
+    context.read<DailyQuizViewModel>().refresh();
+    context.read<PointsViewModel>().refresh();
+    context.read<StampCountViewModel>().refresh();
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final shown = TickerMode.valuesOf(context).enabled;
-    if (shown && _shown == false) context.read<HomeViewModel>().startVisit();
+    if (shown && _shown == false) {
+      context.read<HomeViewModel>().startVisit();
+      WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    }
     _shown = shown;
   }
 
@@ -130,11 +165,20 @@ class _HomeView extends StatelessWidget {
     const gap = SizedBox(height: AppSpacing.section);
 
     return RefreshIndicator(
-      onRefresh: () => Future.wait([vm.load(), events.refresh()]),
+      onRefresh: () => Future.wait([
+        vm.load(),
+        events.refresh(),
+        context.read<DailyQuizViewModel>().refresh(),
+        context.read<PointsViewModel>().refresh(),
+        context.read<StampCountViewModel>().refresh(),
+      ]),
       child: ListView(
         controller: scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.only(bottom: 96), // clear of the FAB
+        // Clear of the dock and the Travel Buddy button.
+        padding: EdgeInsets.only(
+            bottom: TravelBuddyFab.clearance +
+                MediaQuery.paddingOf(context).bottom),
         children: [
           HomeHeader(
             greeting: homeGreeting(s, vm.dayPeriod, firstName: firstName),
@@ -151,8 +195,13 @@ class _HomeView extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           if (auth.isAuthenticated)
             PassportCard.member(
-              // No passport data in the API yet: real zeros, not samples.
-              summary: PassportSummary.empty,
+              summary: PassportSummary(
+                points: context.watch<PointsViewModel>().balance,
+                stamps: context.watch<StampCountViewModel>().collected,
+                // Same data as the quiz card below.
+                quizDaysPlayed: context.select<DailyQuizViewModel, int?>(
+                    (daily) => daily.quiz?.daysPlayed),
+              ),
               onOpen: () =>
                   context.read<ShellViewModel>().switchTo(ShellTab.passport),
             )
@@ -177,7 +226,7 @@ class _HomeView extends StatelessWidget {
             gap,
             HomeSuggestedPlansSection(plans: const [], onSeeAll: () {}),
           ],
-          gap,
+          // Brings its own gap: hidden when there is no quiz today.
           const HomeQuizCard(),
           gap,
           HomeHighlightsSection(

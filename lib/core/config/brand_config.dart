@@ -27,6 +27,9 @@ abstract final class BrandConfig {
   /// Local greeting on the Welcome screen ("Selamat Datang, Aisyah!").
   static const localWelcome = 'Selamat Datang';
 
+  /// Local "Well done!" on the quiz result.
+  static const localWellDone = 'Hebat!';
+
   /// The company named in the sign-in legal line.
   static const companyName = 'Bluedale';
 

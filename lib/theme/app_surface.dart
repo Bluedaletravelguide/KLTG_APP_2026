@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/constants/app_colors.dart';
+import 'package:kltheguide/core/theme/app_colors.dart' as tokens;
+import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 
 /// Shared look for cards, small cards and secondary buttons:
 /// light mode = white + soft shadow (optional 1px outline),
@@ -14,18 +16,14 @@ class AppSurface {
       Theme.of(context).brightness == Brightness.dark;
 
   static Color color(BuildContext context) =>
-      _isDark(context) ? AppColors.surfaceDark : AppColors.surfaceLight;
+      _isDark(context)
+          ? tokens.AppColors.dark.surfaceContainerLow
+          : tokens.AppColors.light.surfaceContainerLowest;
 
-  /// Light-mode shadow; null in dark mode.
+  /// The shared card shadow and outline (light); null in dark mode.
   static List<BoxShadow>? shadow(BuildContext context) => _isDark(context)
       ? null
-      : const [
-          BoxShadow(
-            color: AppColors.surfaceShadow,
-            blurRadius: 12,
-            offset: Offset(0, 3),
-          ),
-        ];
+      : context.cardShadow;
 
   /// Outline color, or null for none. [lightBorder] is only used in light
   /// mode; dark mode always gets the dark outline.

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/weekly_event.dart';
 import 'package:kltheguide/features/events/event_detail_view_model.dart';
@@ -27,7 +28,7 @@ class EventDetailPage extends StatelessWidget {
 
   final WeeklyEvent event;
 
-  static MaterialPageRoute<void> route(WeeklyEvent event) => MaterialPageRoute(
+  static MaterialPageRoute<void> route(WeeklyEvent event) => AppPageRoute(
         settings: const RouteSettings(name: '/event'),
         builder: (_) => EventDetailPage(event: event),
       );

@@ -22,16 +22,17 @@ abstract final class AppColors {
     onError: Color(0xFFFFFFFF),
     errorContainer: Color(0xFFFFDAD6),
     onErrorContainer: Color(0xFF93000A),
-    surface: Color(0xFFF5F6FA),
+    surface: Color(0xFFEEF1F7), // soft blue-grey page background
     onSurface: Color(0xFF191C1F),
     onSurfaceVariant: Color(0xFF464650),
     surfaceDim: Color(0xFFD9DADE),
     surfaceBright: Color(0xFFFFFFFF),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFEFF1F5),
-    surfaceContainer: Color(0xFFEDEEF2),
-    surfaceContainerHigh: Color(0xFFE7E8EC),
-    surfaceContainerHighest: Color(0xFFE1E2E6),
+    // Tracks, placeholders and chips: each a step darker than the page.
+    surfaceContainerLow: Color(0xFFE4E8F1),
+    surfaceContainer: Color(0xFFE1E5EF),
+    surfaceContainerHigh: Color(0xFFDCE1EC),
+    surfaceContainerHighest: Color(0xFFD6DCE8),
     outline: Color(0xFF777681),
     outlineVariant: Color(0xFFC7C5D1),
     inverseSurface: Color(0xFF2E3134),
@@ -39,6 +40,8 @@ abstract final class AppColors {
     inversePrimary: Color(0xFFBFC2FF),
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
+    // No Material 3 tint on raised cards and bars.
+    surfaceTint: Color(0x00000000),
   );
 
   static const dark = ColorScheme(
@@ -76,6 +79,85 @@ abstract final class AppColors {
     inversePrimary: Color(0xFF545899),
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
+    // No Material 3 tint on raised cards and bars.
+    surfaceTint: Color(0x00000000),
+  );
+}
+
+/// Colours of the floating navigation dock (docs/design/nav).
+@immutable
+class AppDockColors {
+  const AppDockColors({
+    required this.surface,
+    required this.border,
+    required this.inactive,
+    required this.pill,
+    required this.onPill,
+    required this.activeLabel,
+    required this.medallionIcon,
+    required this.onMedallion,
+    required this.medallionLabel,
+    required this.shadow,
+    required this.medallionShadow,
+  });
+
+  final Color surface;
+  final Color border;
+
+  /// Icons and labels of the other tabs.
+  final Color inactive;
+
+  /// Behind the active tab's icon.
+  final Color pill;
+  final Color onPill;
+  final Color activeLabel;
+
+  /// The Passport stamp: on [surface] when inactive, on orange when active.
+  final Color medallionIcon;
+  final Color onMedallion;
+  final Color medallionLabel;
+
+  final List<BoxShadow> shadow;
+  final List<BoxShadow> medallionShadow;
+
+  static const light = AppDockColors(
+    surface: Color(0xFFFFFFFF),
+    border: Color(0xFFE2E4EC),
+    inactive: Color(0xFF565B73),
+    pill: BrandConfig.navy,
+    onPill: BrandConfig.onNavy,
+    activeLabel: BrandConfig.navy,
+    medallionIcon: BrandConfig.navy,
+    onMedallion: BrandConfig.navy,
+    medallionLabel: Color(0xFFA34A00),
+    shadow: [
+      BoxShadow(
+          color: Color(0x1A0F1230), offset: Offset(0, 6), blurRadius: 22),
+    ],
+    medallionShadow: [
+      BoxShadow(
+          color: Color(0x1F0F1230), offset: Offset(0, 4), blurRadius: 14),
+    ],
+  );
+
+  static const dark = AppDockColors(
+    surface: Color(0xFF1D2148),
+    border: Color(0x1AFFFFFF),
+    inactive: Color(0xFFAEB4D4),
+    pill: Color(0xFFC8DBF2),
+    onPill: BrandConfig.navy,
+    activeLabel: Color(0xFFC8DBF2),
+    medallionIcon: Color(0xFFC8DBF2),
+    onMedallion: BrandConfig.navy,
+    medallionLabel: Color(0xFFF5B27C),
+    shadow: [
+      BoxShadow(
+          color: Color(0x5C000000), offset: Offset(0, 8), blurRadius: 24),
+    ],
+    medallionShadow: [
+      BoxShadow(
+          color: Color(0x59000000), offset: Offset(0, 4), blurRadius: 14),
+    ],
   );
 }
 

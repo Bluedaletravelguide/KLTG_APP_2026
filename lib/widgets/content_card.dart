@@ -98,7 +98,6 @@ class _ContentCardState extends State<ContentCard> {
     // outline, no shadow (dark). See theme/app_surface.dart.
     return AppSurfaceCard(
       borderRadius: radius,
-      lightBorder: AppColors.contentCardBorderLight,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: widget.onTap,

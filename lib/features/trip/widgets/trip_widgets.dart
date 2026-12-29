@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/models/trip_day.dart';
@@ -258,11 +259,41 @@ class TripItemCard extends StatelessWidget {
     ].join(' · ');
     final cost = item.estimatedCost;
 
+    final costButton = cost != null
+        ? InkWell(
+            onTap: onEditCost,
+            borderRadius: BorderRadius.circular(AppRadius.sm),
+            child: ConstrainedBox(
+              constraints:
+                  const BoxConstraints(minHeight: AppSpacing.minTouch),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  formatRm(cost),
+                  style: AppTextStyles.monoMedium.copyWith(
+                    color: accent,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ),
+          )
+        : TextButton(
+            onPressed: onEditCost,
+            style: TextButton.styleFrom(
+              foregroundColor: accent,
+              minimumSize: const Size(0, AppSpacing.minTouch),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm),
+            ),
+            child: Text(s.tripAddCost),
+          );
+
     return Container(
       decoration: BoxDecoration(
         color: tripCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -321,40 +352,12 @@ class TripItemCard extends StatelessWidget {
                           ],
                         ),
                       ],
+                      if (context.hasHugeText) costButton,
                     ],
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                if (cost != null)
-                  InkWell(
-                    onTap: onEditCost,
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                    child: ConstrainedBox(
-                      constraints:
-                          const BoxConstraints(minHeight: AppSpacing.minTouch),
-                      child: Center(
-                        widthFactor: 1,
-                        child: Text(
-                          formatRm(cost),
-                          style: AppTextStyles.monoMedium.copyWith(
-                            color: accent,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  TextButton(
-                    onPressed: onEditCost,
-                    style: TextButton.styleFrom(
-                      foregroundColor: accent,
-                      minimumSize: const Size(0, AppSpacing.minTouch),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm),
-                    ),
-                    child: Text(s.tripAddCost),
-                  ),
+                if (!context.hasHugeText) costButton,
               ],
             ),
           ),
@@ -398,11 +401,14 @@ class TripTotalBar extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.page, vertical: 14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Column(
+          child: SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: AppSpacing.sm,
+              children: [
+                Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -420,19 +426,19 @@ class TripTotalBar extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-              if (tripTotal != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                  child: Text(
-                    s.tripTotal(formatRm(tripTotal!, cents: true)),
-                    style: text.labelMedium?.copyWith(
-                      color: c.onSurfaceVariant,
-                      fontFeatures: tabular,
+                if (tripTotal != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                    child: Text(
+                      s.tripTotal(formatRm(tripTotal!, cents: true)),
+                      style: text.labelMedium?.copyWith(
+                        color: c.onSurfaceVariant,
+                        fontFeatures: tabular,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

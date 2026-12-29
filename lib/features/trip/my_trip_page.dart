@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/explore/explore_catalog.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
@@ -29,7 +30,7 @@ class MyTripPage extends StatelessWidget {
 
   /// The page's route; [shell] (from [maybeShell]) lets "Explore places"
   /// switch tabs. Push it on the root navigator.
-  static Route<void> route({ShellViewModel? shell}) => MaterialPageRoute(
+  static Route<void> route({ShellViewModel? shell}) => AppPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (_) => shell == null
             ? const MyTripPage()
@@ -532,7 +533,8 @@ class _CostDialogState extends State<_CostDialog> {
             FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
             LengthLimitingTextInputFormatter(12),
           ],
-          decoration: const InputDecoration(prefixText: 'RM ', hintText: '0.00'),
+          decoration: const InputDecoration(
+              prefixText: 'RM ', hintText: '0.00', errorMaxLines: 4),
           validator: (value) => switch (CostInput.parse(value ?? '').error) {
             CostError.invalid => s.tripCostInvalid,
             CostError.tooLarge => s.tripCostTooLarge,

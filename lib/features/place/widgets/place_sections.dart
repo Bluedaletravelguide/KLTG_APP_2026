@@ -243,7 +243,7 @@ class PlaceCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: _cardColor(context.tokenColors),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -396,14 +396,15 @@ class PlaceLocationCard extends StatelessWidget {
 
     return PlaceCard(
       children: [
-        Row(
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(s.location,
-                    style: text.titleMedium?.copyWith(color: c.onSurface)),
-              ),
+            Semantics(
+              header: true,
+              child: Text(s.location,
+                  style: AppTextStyles.sectionTitleSmall
+                      .copyWith(color: c.onSurface)),
             ),
             if (onOpenMaps != null)
               TextButton(

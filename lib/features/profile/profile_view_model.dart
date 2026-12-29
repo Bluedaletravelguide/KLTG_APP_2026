@@ -4,7 +4,8 @@ import 'package:kltheguide/data/repositories/bookmark_repository.dart';
 /// The profile page's own state: the saved-items count. Who is signed in
 /// comes from the app-wide `AuthViewModel`.
 ///
-/// Passport (points, stamps) isn't built yet: there is no data for them.
+/// Points and stamps come from the app-wide `PointsViewModel` and
+/// `StampCountViewModel`.
 class ProfileViewModel extends ChangeNotifier {
   ProfileViewModel({required BookmarkRepository bookmarks})
       : _bookmarks = bookmarks;
@@ -17,10 +18,6 @@ class ProfileViewModel extends ChangeNotifier {
   /// Bookmarks on the Saved page (places and blog posts); null until
   /// counted.
   int? get savedCount => _savedCount;
-
-  /// No Passport data yet: always 0 (never made-up numbers).
-  int get points => 0;
-  int get stamps => 0;
 
   Future<void> load() => refreshSavedCount();
 

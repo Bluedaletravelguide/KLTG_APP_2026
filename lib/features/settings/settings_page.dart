@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/profile/widgets/profile_widgets.dart';
@@ -12,7 +14,7 @@ import 'package:provider/provider.dart';
 
 /// Settings, opened from the Profile's "Settings" row (guests too):
 /// language, privacy (UMP ad consent), push notifications, promotional
-/// popups, and "Delete account" (members only). Dark mode is
+/// popups, open-source licences, and "Delete account" (members only). Dark mode is
 /// on the Profile page.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -20,7 +22,7 @@ class SettingsPage extends StatelessWidget {
   static const routeName = '/settings';
 
   /// In the current tab: the bottom bar stays.
-  static Route<void> route() => MaterialPageRoute(
+  static Route<void> route() => AppPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (_) => const SettingsPage(),
       );
@@ -50,6 +52,23 @@ class _SettingsView extends StatelessWidget {
           content: Text(s.profilePrivacyNotNeeded),
         ));
     }
+  }
+
+  Future<void> _licences(BuildContext context) async {
+    final version = await context.read<SettingsViewModel>().appVersion();
+    if (!context.mounted) return;
+    showLicensePage(
+      context: context,
+      applicationName: BrandConfig.appName,
+      applicationVersion: version,
+      applicationIcon: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          child: Image.asset(BrandConfig.logo, width: 72, height: 72),
+        ),
+      ),
+    );
   }
 
   @override
@@ -83,13 +102,17 @@ class _SettingsView extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.surface,
       body: SafeArea(
+        bottom: false, // scrolls behind the dock
         child: Column(
           children: [
             ProfileTopBar(title: s.settings),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.page,
-                    AppSpacing.lg, AppSpacing.page, AppSpacing.section),
+                padding: EdgeInsets.fromLTRB(
+                    AppSpacing.page,
+                    AppSpacing.lg,
+                    AppSpacing.page,
+                    AppSpacing.section + MediaQuery.paddingOf(context).bottom),
                 children: [
                   ProfileListCard(children: [
                     ProfileListRow(
@@ -122,6 +145,14 @@ class _SettingsView extends StatelessWidget {
                       subtitle: s.showAdsAndVoucher,
                       value: vm.promoPopups,
                       onChanged: vm.setPromoPopups,
+                    ),
+                  ]),
+                  const SizedBox(height: AppSpacing.xl),
+                  ProfileListCard(children: [
+                    ProfileListRow(
+                      icon: Icons.description_outlined,
+                      title: s.settingsLicences,
+                      onTap: () => _licences(context),
                     ),
                   ]),
                   if (isMember) ...[

@@ -10,6 +10,7 @@ import 'package:kltheguide/features/explore/widgets/explore_grid.dart';
 import 'package:kltheguide/features/explore/widgets/explore_header.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
 import 'package:kltheguide/features/place/place_detail_page.dart';
+import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/features/trip/my_trip_page.dart';
@@ -190,8 +191,12 @@ class _ExploreGrid extends StatelessWidget {
             ],
           ),
       },
-      // Clear of the Travel Buddy button.
-      const SliverToBoxAdapter(child: SizedBox(height: 96)),
+      // Clear of the dock and the Travel Buddy button.
+      SliverToBoxAdapter(
+        child: SizedBox(
+            height: TravelBuddyFab.clearance +
+                MediaQuery.paddingOf(context).bottom),
+      ),
     ];
 
     return CustomScrollView(

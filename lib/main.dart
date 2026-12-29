@@ -26,6 +26,7 @@ import 'package:kltheguide/data/services/push_messaging_service.dart';
 import 'package:kltheguide/features/events/weekly_events_view_model.dart';
 import 'package:kltheguide/features/notifications/push_view_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:kltheguide/core/theme/font_licenses.dart';
 import 'package:kltheguide/theme/app_theme.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/services/locale_service.dart';
@@ -48,6 +49,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'package:kltheguide/data/services/sign_in_method_store.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:kltheguide/features/passport/points_view_model.dart';
+import 'package:kltheguide/features/passport/stamp_count_view_model.dart';
+import 'package:kltheguide/features/quiz/daily_quiz_view_model.dart';
 import 'package:kltheguide/features/trip/trip_view_model.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:provider/provider.dart';
@@ -55,6 +59,7 @@ import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicenses();
   // pdfrx: sets Pdfrx.getCacheDirectory (and asset loading) before any PDF
   // is opened; PdfDocument.openCustom/openFile need it.
   pdfrxFlutterInitialize();
@@ -116,6 +121,26 @@ void main() async {
       // and the All events page.
       ChangeNotifierProvider<WeeklyEventsViewModel>(
         create: (context) => WeeklyEventsViewModel(
+          repository: context.read(),
+          auth: context.read<AuthViewModel>(),
+        )..init(),
+      ),
+      // Members only: today's quiz (Home card) and the points balance
+      // (Home's passport card, Profile, quiz result).
+      ChangeNotifierProvider<DailyQuizViewModel>(
+        create: (context) => DailyQuizViewModel(
+          repository: context.read(),
+          auth: context.read<AuthViewModel>(),
+        )..init(),
+      ),
+      ChangeNotifierProvider<PointsViewModel>(
+        create: (context) => PointsViewModel(
+          repository: context.read(),
+          auth: context.read<AuthViewModel>(),
+        )..init(),
+      ),
+      ChangeNotifierProvider<StampCountViewModel>(
+        create: (context) => StampCountViewModel(
           repository: context.read(),
           auth: context.read<AuthViewModel>(),
         )..init(),

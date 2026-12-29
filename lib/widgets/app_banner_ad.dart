@@ -17,6 +17,8 @@ import 'package:kltheguide/widgets/ad_overlap.dart';
 /// - Disposes its ad with the page.
 /// - Registers its on-screen box with [AdOverlapRegistry] while visible, so
 ///   floating buttons ([AdAvoidingFloating]) get out of its way.
+/// - Hides (keeping its space) while it is scrolled under the shell's dock:
+///   app UI must not cover an ad.
 class AppBannerAd extends StatefulWidget {
   /// Space around the banner once it's shown; keeps it at least 8px from
   /// neighbouring tappable elements.
@@ -44,6 +46,10 @@ class _AppBannerAdState extends State<AppBannerAd> {
   final GlobalKey _adBoxKey = GlobalKey();
   ModalRoute<dynamic>? _route;
 
+  /// In a shell tab, so under the dock (root pages are above it).
+  bool _inTab = false;
+  bool _covered = false;
+
   BannerAd? _ad;
   bool _loaded = false;
   int? _width;
@@ -54,6 +60,15 @@ class _AppBannerAdState extends State<AppBannerAd> {
   void initState() {
     super.initState();
     _adsEnabled.addListener(_onAdsEnabledChanged);
+    AdOverlapRegistry.instance.addListener(_checkCovered);
+  }
+
+  void _checkCovered() {
+    if (!mounted) return;
+    final covered = _loaded &&
+        _inTab &&
+        AdOverlapRegistry.instance.isUnderBar(_adBoxKey);
+    if (covered != _covered) setState(() => _covered = covered);
   }
 
   void _onAdsEnabledChanged() {
@@ -144,6 +159,8 @@ class _AppBannerAdState extends State<AppBannerAd> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _route = ModalRoute.of(context);
+    _inTab = Navigator.maybeOf(context) !=
+        Navigator.maybeOf(context, rootNavigator: true);
   }
 
   void _syncOverlapRegistration() {
@@ -156,6 +173,7 @@ class _AppBannerAdState extends State<AppBannerAd> {
 
   @override
   void dispose() {
+    AdOverlapRegistry.instance.removeListener(_checkCovered);
     AdOverlapRegistry.instance.unregister(_adBoxKey);
     _adsEnabled.removeListener(_onAdsEnabledChanged);
     _retryTimer?.cancel();
@@ -189,7 +207,10 @@ class _AppBannerAdState extends State<AppBannerAd> {
             key: _adBoxKey,
             width: ad.size.width.toDouble(),
             height: ad.size.height.toDouble(),
-            child: AdWidget(ad: ad),
+            child: Visibility.maintain(
+              visible: !_covered,
+              child: AdWidget(ad: ad),
+            ),
           ),
         ),
       );

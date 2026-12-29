@@ -3,28 +3,32 @@ import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
+import 'package:kltheguide/generated/l10n.dart';
 
-/// Passport figures for the member card. There is no passport data in the
-/// API yet, so the card shows [PassportSummary.empty] (all zero) until a
-/// member's real values exist.
+/// Passport figures for the member card.
 class PassportSummary {
   const PassportSummary({
     required this.points,
     required this.stamps,
-    required this.streakDays,
+    required this.quizDaysPlayed,
   });
 
-  static const empty = PassportSummary(points: 0, stamps: 0, streakDays: 0);
+  /// Null while the balance is unknown: not shown then.
+  final int? points;
 
-  final int points;
-  final int stamps;
-  final int streakDays;
+  /// Null while unknown: not shown then.
+  final int? stamps;
+
+  /// Quiz days completed this week (Monday to Sunday; a missed day doesn't
+  /// reset it). Null while unknown: not shown then.
+  final int? quizDaysPlayed;
 }
 
 /// Design section 3: the navy "KL Passport" card with a faint songket
-/// pattern. Members see their points, stamps and quiz streak; guests get
-/// an invitation to sign up instead.
+/// pattern. Members see their points, stamps and quiz days this week;
+/// guests get an invitation to sign up instead.
 class PassportCard extends StatelessWidget {
   const PassportCard.member({
     super.key,
@@ -94,6 +98,7 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         const Icon(Icons.approval, size: 20, color: BrandConfig.orange),
         const SizedBox(width: AppSpacing.sm),
@@ -116,40 +121,70 @@ class _MemberContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
+        // The points go below the title when they don't fit beside it.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
           children: [
-            const Expanded(child: _Title()),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: extra.accent,
-                borderRadius: BorderRadius.circular(AppRadius.full),
+            const _Title(),
+            if (summary.points != null)
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: extra.accent,
+                  borderRadius: BorderRadius.circular(AppRadius.full),
+                ),
+                child: Text('${summary.points} pts',
+                    style: AppTextStyles.monoMedium
+                        .copyWith(color: extra.onAccent)),
               ),
-              child: Text('${summary.points} pts',
-                  style:
-                      AppTextStyles.monoMedium.copyWith(color: extra.onAccent)),
-            ),
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        Row(
-          children: [
-            Expanded(
-              child: _Stat(label: 'Stamps', value: '${summary.stamps}'),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: _Stat(
-                label: 'Quiz Streak',
-                value: summary.streakDays == 1
-                    ? '1 day'
-                    : '${summary.streakDays} days',
+        LayoutBuilder(builder: (context, constraints) {
+          // Three tiles don't fit a small phone or large text.
+          final stacked =
+              constraints.maxWidth < 290 || context.hasLargeText;
+          final stats = [
+            if (summary.stamps != null) ...[
+              Expanded(
+                flex: stacked ? 4 : 3,
+                child: _Stat(label: 'Stamps', value: '${summary.stamps}'),
               ),
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            const Expanded(child: _OpenTile()),
-          ],
-        ),
+            ],
+            if (summary.stamps != null && summary.quizDaysPlayed != null)
+              const SizedBox(width: AppSpacing.sm),
+            if (summary.quizDaysPlayed != null)
+              Expanded(
+                flex: 4,
+                child: _Stat(
+                  label: S.of(context).quizThisWeek,
+                  value: '${summary.quizDaysPlayed}/7',
+                ),
+              ),
+          ];
+          if (stats.isEmpty) return const _OpenTile();
+          if (stacked) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(children: stats),
+                const SizedBox(height: AppSpacing.sm),
+                const _OpenTile(),
+              ],
+            );
+          }
+          return Row(
+            children: [
+              ...stats,
+              const SizedBox(width: AppSpacing.sm),
+              const Expanded(flex: 4, child: _OpenTile()),
+            ],
+          );
+        }),
       ],
     );
   }
@@ -169,16 +204,19 @@ class _Stat extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              maxLines: 1,
+              maxLines: context.hasLargeText ? 2 : 1,
               overflow: TextOverflow.ellipsis,
               style: text.labelMedium
                   ?.copyWith(color: AppColors.light.primaryContainer)),
-          Text(value,
-              maxLines: 1,
-              style: text.titleLarge?.copyWith(
-                color: BrandConfig.onNavy,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              )),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value,
+                maxLines: 1,
+                style: text.titleLarge?.copyWith(
+                  color: BrandConfig.onNavy,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                )),
+          ),
         ],
       ),
     );
@@ -201,11 +239,13 @@ class _OpenTile extends StatelessWidget {
                 Text('Open',
                     style: text.labelMedium
                         ?.copyWith(color: AppColors.light.primaryContainer)),
-                Text('Passport',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        text.labelLarge?.copyWith(color: BrandConfig.onNavy)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('Passport',
+                      maxLines: 1,
+                      style: text.labelLarge
+                          ?.copyWith(color: BrandConfig.onNavy)),
+                ),
               ],
             ),
           ),

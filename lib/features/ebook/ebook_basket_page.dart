@@ -60,9 +60,13 @@ class EbookBasketPage extends StatelessWidget {
                   Expanded(
                     child: Semantics(
                       header: true,
-                      child: Text('Basket',
-                          style: text.headlineMedium
-                              ?.copyWith(color: c.onSurface)),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text('Basket',
+                            style: text.headlineMedium
+                                ?.copyWith(color: c.onSurface)),
+                      ),
                     ),
                   ),
                   Container(
@@ -117,13 +121,14 @@ class EbookBasketPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: AppSpacing.sm,
                       children: [
-                        Expanded(
-                          child: Text('Subtotal',
-                              style: text.bodyLarge
-                                  ?.copyWith(color: c.onSurfaceVariant)),
-                        ),
+                        Text('Subtotal',
+                            style: text.bodyLarge
+                                ?.copyWith(color: c.onSurfaceVariant)),
                         Text(
                           formatRm(vm.subtotal),
                           style: AppTextStyles.monoMedium.copyWith(
@@ -175,7 +180,7 @@ class _BasketLine extends StatelessWidget {
       decoration: BoxDecoration(
         color: ebookCardColor(context),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Row(
         children: [
@@ -199,52 +204,59 @@ class _BasketLine extends StatelessWidget {
                 Text(formatRm(item.unitPrice),
                     style: mono.copyWith(color: c.secondary)),
                 const SizedBox(height: AppSpacing.sm),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        color: c.brightness == Brightness.dark
-                            ? c.surfaceContainer
-                            : c.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(AppRadius.full),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _StepButton(
-                            icon: item.quantity == 1
-                                ? Icons.delete_outline
-                                : Icons.remove,
-                            tooltip: item.quantity == 1
-                                ? 'Remove ${item.title}'
-                                : 'Decrease quantity',
-                            onPressed: () => vm.decrement(item),
-                          ),
-                          SizedBox(
-                            width: 28,
-                            child: Semantics(
-                              label: 'Quantity ${item.quantity}',
-                              excludeSemantics: true,
-                              child: Text('${item.quantity}',
-                                  textAlign: TextAlign.center,
-                                  style: mono.copyWith(color: c.onSurface)),
+                // The line total goes below when it doesn't fit beside.
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          color: c.brightness == Brightness.dark
+                              ? c.surfaceContainer
+                              : c.surfaceContainerLow,
+                          borderRadius: BorderRadius.circular(AppRadius.full),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _StepButton(
+                              icon: item.quantity == 1
+                                  ? Icons.delete_outline
+                                  : Icons.remove,
+                              tooltip: item.quantity == 1
+                                  ? 'Remove ${item.title}'
+                                  : 'Decrease quantity',
+                              onPressed: () => vm.decrement(item),
                             ),
-                          ),
-                          _StepButton(
-                            icon: Icons.add,
-                            tooltip: atStock
-                                ? 'No more copies in stock'
-                                : 'Increase quantity',
-                            onPressed: atStock ? null : () => vm.increment(item),
-                          ),
-                        ],
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(minWidth: 28),
+                              child: Semantics(
+                                label: 'Quantity ${item.quantity}',
+                                excludeSemantics: true,
+                                child: Text('${item.quantity}',
+                                    textAlign: TextAlign.center,
+                                    style: mono.copyWith(color: c.onSurface)),
+                              ),
+                            ),
+                            _StepButton(
+                              icon: Icons.add,
+                              tooltip: atStock
+                                  ? 'No more copies in stock'
+                                  : 'Increase quantity',
+                              onPressed: atStock ? null : () => vm.increment(item),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Spacer(),
-                    Text(formatRm(vm.lineTotal(item)),
-                        style: mono.copyWith(color: c.onSurface)),
-                  ],
+                      Text(formatRm(vm.lineTotal(item)),
+                          style: mono.copyWith(color: c.onSurface)),
+                    ],
+                  ),
                 ),
               ],
             ),

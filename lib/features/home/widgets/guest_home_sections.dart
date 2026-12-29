@@ -5,6 +5,7 @@ import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/core/widgets/skyline_background.dart';
 import 'package:kltheguide/data/models/weather.dart';
@@ -92,8 +93,11 @@ class GuestHero extends StatelessWidget {
                             header: true,
                             child: Text(
                               greeting,
-                              maxLines: 2,
+                              maxLines: 3,
                               overflow: TextOverflow.ellipsis,
+                              // The hero's height is fixed.
+                              textScaler: MediaQuery.textScalerOf(context)
+                                  .clamp(maxScaleFactor: 1.6),
                               style: text.headlineMedium
                                   ?.copyWith(color: BrandConfig.onNavy),
                             ),
@@ -245,7 +249,16 @@ class GuestPreviewGrid extends StatelessWidget {
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
 
-    Widget row(int start) => IntrinsicHeight(
+    Widget row(int start) => context.hasHugeText
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _PreviewTile(item: items[start]),
+              const SizedBox(height: AppSpacing.md),
+              _PreviewTile(item: items[start + 1]),
+            ],
+          )
+        : IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -261,16 +274,16 @@ class GuestPreviewGrid extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
             children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(s.guestPreviewTitle,
-                      style: text.titleLarge?.copyWith(color: c.onSurface)),
-                ),
+              Semantics(
+                header: true,
+                child: Text(s.guestPreviewTitle,
+                    style: text.titleLarge?.copyWith(color: c.onSurface)),
               ),
-              const SizedBox(width: AppSpacing.sm),
               Text(s.guestPreviewHint,
                   style: text.labelMedium?.copyWith(color: c.onSurfaceVariant)),
             ],
@@ -307,15 +320,10 @@ class _PreviewTile extends StatelessWidget {
       excludeSemantics: true,
       child: DecoratedBox(
         decoration:
-            BoxDecoration(borderRadius: radius, boxShadow: AppShadows.card),
+            BoxDecoration(borderRadius: radius, boxShadow: context.cardShadow),
         child: Material(
           color: homeCardColor(c),
-          shape: RoundedRectangleBorder(
-            borderRadius: radius,
-            side: item.locked
-                ? BorderSide(color: c.outlineVariant.withValues(alpha: 0.4))
-                : BorderSide.none,
-          ),
+          borderRadius: radius,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: item.onTap,

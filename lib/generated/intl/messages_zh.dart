@@ -70,46 +70,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "第 ${index} / ${total} 页";
 
-  static String m29(day) => "已加入${day}";
+  static String m50(day) => "已加入${day}";
 
-  static String m30(day) => "已在${day}中";
+  static String m51(day) => "已在${day}中";
 
-  static String m31(count) =>
+  static String m52(count) =>
       "${Intl.plural(count, zero: '暂无地点', one: '1 个地点', other: '${count} 个地点')}";
 
-  static String m32(current, total) => "第 ${current} 张，共 ${total} 张";
+  static String m53(current, total) => "第 ${current} 张，共 ${total} 张";
 
-  static String m33(points, stamps) => "${points} 积分 · ${stamps} 枚印章";
+  static String m54(points, stamps) => "${points} 积分 · ${stamps} 枚印章";
 
-  static String m34(count) => "已收藏（${count}）";
+  static String m55(count) => "已收藏（${count}）";
 
-  static String m35(count) => "收藏的地点（${count}）";
+  static String m56(count) => "收藏的地点（${count}）";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': '已通过 Google 登录', 'apple': '已通过 Apple 登录', 'other': '已通过电子邮件登录'})}";
 
-  static String m37(city) => "开启你的${city}之旅";
+  static String m89(city) => "开启你的${city}之旅";
 
-  static String m38(city) => "${city}旅行的最佳伙伴";
+  static String m90(city) => "${city}旅行的最佳伙伴";
 
-  static String m39(day) => "${day}预计总计";
+  static String m91(day) => "${day}预计总计";
 
-  static String m40(day) => "已移到${day}";
+  static String m92(day) => "已移到${day}";
 
-  static String m41(day) => "在您的行程中：${day}";
+  static String m93(day) => "在您的行程中：${day}";
 
-  static String m42(time) => "提醒 ${time}";
+  static String m94(time) => "提醒 ${time}";
 
-  static String m43(time) => "已设置提醒：${time}";
+  static String m95(time) => "已设置提醒：${time}";
 
-  static String m44(day) => "删除${day}";
+  static String m96(day) => "删除${day}";
 
-  static String m45(count) =>
+  static String m97(count) =>
       "${Intl.plural(count, zero: '这一天没有地点。', other: '将从行程中移除 ${count} 个地点。')}";
 
-  static String m46(title) => "已移除 ${title}";
+  static String m98(title) => "已移除 ${title}";
 
-  static String m47(amount) => "行程总计 ${amount}";
+  static String m99(amount) => "行程总计 ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -886,17 +886,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone": MessageLookupByLibrary.simpleMessage("电话"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("选择语言"),
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage("加入我的行程"),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("已添加"),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("返回"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage("加入哪一天？"),
     "placeClosed": MessageLookupByLibrary.simpleMessage("已打烊"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("新的一天"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("在地图中打开"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage("营业中"),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage("已取消收藏"),
     "placeSave": MessageLookupByLibrary.simpleMessage("收藏地点"),
     "placeSavedToast": MessageLookupByLibrary.simpleMessage("已收藏"),
@@ -954,16 +954,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileMyTrip": MessageLookupByLibrary.simpleMessage("我的行程安排"),
     "profileNewsletter": MessageLookupByLibrary.simpleMessage("每月给我发送吉隆坡资讯"),
     "profileNoCountry": MessageLookupByLibrary.simpleMessage("未找到国家/地区"),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage("隐私设置"),
     "profilePrivacyHint": MessageLookupByLibrary.simpleMessage("管理广告如何使用您的数据"),
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "您所在的地区无需进行隐私选择。",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage("搜索国家/地区"),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage("州（可选）"),
     "profileStateNone": MessageLookupByLibrary.simpleMessage("未指定"),
     "profileSystem": MessageLookupByLibrary.simpleMessage("跟随系统"),
@@ -1048,8 +1048,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "spaTime": MessageLookupByLibrary.simpleMessage("水疗时间"),
     "spendNightOut": MessageLookupByLibrary.simpleMessage("享受一晚的狂欢"),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage("斯里甘达斯瓦米庙"),
     "sriKandaswamyTempleLocation": MessageLookupByLibrary.simpleMessage(
       "吉隆坡砖厂区, 50470 吉隆坡",
@@ -1118,7 +1118,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripCostTitle": MessageLookupByLibrary.simpleMessage("预计费用"),
     "tripCostTooLarge": MessageLookupByLibrary.simpleMessage("金额过大"),
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage("这一天还没有安排。"),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "打开任意地点并点按“加入我的行程”，即可在这里规划每一天。",
     ),
@@ -1126,21 +1126,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("探索地点"),
     "tripMore": MessageLookupByLibrary.simpleMessage("更多选项"),
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage("移到其他日期"),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage("行程提醒"),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "KL The Guide 的通知已关闭",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage("请选择将来的时间"),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage("已移除提醒"),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage("从行程中移除"),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage("移除提醒"),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage("拖动以重新排序"),
     "tripSetReminder": MessageLookupByLibrary.simpleMessage("设置提醒"),
     "tripShare": MessageLookupByLibrary.simpleMessage("分享行程"),
@@ -1148,7 +1148,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "我的行程 — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("我的吉隆坡行程"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "国家纪念碑纪念了马来西亚在争取独立期间阵亡的士兵...",
     ),

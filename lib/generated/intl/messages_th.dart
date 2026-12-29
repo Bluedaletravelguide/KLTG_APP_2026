@@ -75,46 +75,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "สไลด์ ${index} จาก ${total}";
 
-  static String m29(day) => "เพิ่มใน ${day} แล้ว";
+  static String m50(day) => "เพิ่มใน ${day} แล้ว";
 
-  static String m30(day) => "มีอยู่ใน ${day} แล้ว";
+  static String m51(day) => "มีอยู่ใน ${day} แล้ว";
 
-  static String m31(count) =>
+  static String m52(count) =>
       "${Intl.plural(count, zero: 'ยังไม่มีสถานที่', one: '1 สถานที่', other: '${count} สถานที่')}";
 
-  static String m32(current, total) => "รูปที่ ${current} จาก ${total}";
+  static String m53(current, total) => "รูปที่ ${current} จาก ${total}";
 
-  static String m33(points, stamps) => "${points} คะแนน · ${stamps} แสตมป์";
+  static String m54(points, stamps) => "${points} คะแนน · ${stamps} แสตมป์";
 
-  static String m34(count) => "ที่บันทึกไว้ (${count})";
+  static String m55(count) => "ที่บันทึกไว้ (${count})";
 
-  static String m35(count) => "สถานที่ที่บันทึก (${count})";
+  static String m56(count) => "สถานที่ที่บันทึก (${count})";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': 'ลงชื่อเข้าใช้ด้วย Google', 'apple': 'ลงชื่อเข้าใช้ด้วย Apple', 'other': 'ลงชื่อเข้าใช้ด้วยอีเมล'})}";
 
-  static String m37(city) => "เริ่มต้นการเดินทางใน${city}";
+  static String m89(city) => "เริ่มต้นการเดินทางใน${city}";
 
-  static String m38(city) => "เพื่อนคู่ใจใน${city}";
+  static String m90(city) => "เพื่อนคู่ใจใน${city}";
 
-  static String m39(day) => "ยอดรวมโดยประมาณของ ${day}";
+  static String m91(day) => "ยอดรวมโดยประมาณของ ${day}";
 
-  static String m40(day) => "ย้ายไป ${day} แล้ว";
+  static String m92(day) => "ย้ายไป ${day} แล้ว";
 
-  static String m41(day) => "ในแผนทริปของคุณ: ${day}";
+  static String m93(day) => "ในแผนทริปของคุณ: ${day}";
 
-  static String m42(time) => "แจ้งเตือน ${time}";
+  static String m94(time) => "แจ้งเตือน ${time}";
 
-  static String m43(time) => "ตั้งแจ้งเตือนไว้ที่ ${time}";
+  static String m95(time) => "ตั้งแจ้งเตือนไว้ที่ ${time}";
 
-  static String m44(day) => "ลบ ${day}";
+  static String m96(day) => "ลบ ${day}";
 
-  static String m45(count) =>
+  static String m97(count) =>
       "${Intl.plural(count, zero: 'วันนี้ไม่มีสถานที่', other: 'จะลบ ${count} สถานที่ออกจากทริปของคุณ')}";
 
-  static String m46(title) => "ลบ ${title} แล้ว";
+  static String m98(title) => "ลบ ${title} แล้ว";
 
-  static String m47(amount) => "รวมทั้งทริป ${amount}";
+  static String m99(amount) => "รวมทั้งทริป ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1127,17 +1127,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone": MessageLookupByLibrary.simpleMessage("โทรศัพท์"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("เลือกภาษา"),
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage("เพิ่มในทริปของฉัน"),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("เพิ่มแล้ว"),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("กลับ"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage("เพิ่มในวันไหน?"),
     "placeClosed": MessageLookupByLibrary.simpleMessage("ปิดแล้ว"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("วันใหม่"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("เปิดในแผนที่"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage("เปิดอยู่"),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
       "นำออกจากที่บันทึกไว้แล้ว",
     ),
@@ -1215,7 +1215,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ส่งข่าวสาร KL รายเดือนให้ฉัน",
     ),
     "profileNoCountry": MessageLookupByLibrary.simpleMessage("ไม่พบประเทศ"),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage(
       "การตั้งค่าความเป็นส่วนตัว",
     ),
@@ -1225,10 +1225,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "ภูมิภาคของคุณไม่ต้องเลือกตัวเลือกความเป็นส่วนตัว",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage("ค้นหาประเทศ"),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage("รัฐ (ไม่บังคับ)"),
     "profileStateNone": MessageLookupByLibrary.simpleMessage("ไม่ระบุ"),
     "profileSystem": MessageLookupByLibrary.simpleMessage("ตามระบบ"),
@@ -1337,8 +1337,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "spaTime": MessageLookupByLibrary.simpleMessage("เวลาเข้าสปา"),
     "spendNightOut": MessageLookupByLibrary.simpleMessage("ใช้เวลายามค่ำคืน"),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "วัดศรีกันดาสวามี",
     ),
@@ -1433,7 +1433,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
       "ยังไม่มีแผนสำหรับวันนี้",
     ),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "เปิดสถานที่ใดก็ได้แล้วแตะ เพิ่มในทริปของฉัน เพื่อวางแผนแต่ละวันที่นี่",
     ),
@@ -1443,29 +1443,29 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripExplorePlaces": MessageLookupByLibrary.simpleMessage("สำรวจสถานที่"),
     "tripMore": MessageLookupByLibrary.simpleMessage("ตัวเลือกเพิ่มเติม"),
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage("ย้ายไปวันอื่น"),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
       "การแจ้งเตือนทริป",
     ),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "การแจ้งเตือนของ KL The Guide ปิดอยู่",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage(
       "เลือกเวลาในอนาคต",
     ),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
       "ลบการแจ้งเตือนแล้ว",
     ),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage("ลบออกจากทริป"),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
       "ลบการแจ้งเตือน",
     ),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage("ลากเพื่อจัดลำดับ"),
     "tripSetReminder": MessageLookupByLibrary.simpleMessage("ตั้งการแจ้งเตือน"),
     "tripShare": MessageLookupByLibrary.simpleMessage("แชร์ทริป"),
@@ -1473,7 +1473,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ทริปของฉัน — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("ทริป KL ของฉัน"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "อนุสาวรีย์แห่งชาติเป็นเกียรติแก่ทหารที่สละชีพ...",
     ),

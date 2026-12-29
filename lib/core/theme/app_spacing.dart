@@ -24,15 +24,25 @@ abstract final class AppRadius {
   static const double full = 9999; // pills and chips
 }
 
-/// Card shadow from Stitch: 0 4px 20px rgba(27, 31, 94, 0.06).
-/// Use on custom card containers. Stitch prefers this over borders.
+/// The one card edge: a soft navy shadow and a 1px outline. Use it as
+/// `BoxDecoration(boxShadow: context.cardShadow)`, which picks the light or
+/// dark one.
+///
+/// The outline is a 1px shadow ring just outside the card, so it takes no
+/// room and shows whatever is drawn inside the card.
 abstract final class AppShadows {
-  static const card = [
+  static const cardLight = [
     BoxShadow(
-      color: Color(0x0F1B1F5E), // navy at 6%
+      color: Color(0x141B1F5E), // navy at 8%
       offset: Offset(0, 4),
-      blurRadius: 20,
+      blurRadius: 16,
     ),
+    BoxShadow(color: Color(0xFFE3E7F0), spreadRadius: 1),
+  ];
+
+  /// Shadows don't show on the dark page: only a faint outline.
+  static const cardDark = [
+    BoxShadow(color: Color(0xFF2F3238), spreadRadius: 1),
   ];
 }
 
@@ -40,6 +50,9 @@ abstract final class AppShadows {
 abstract final class AppMotion {
   static const stateChange = Duration(milliseconds: 120);
   static const stateChangeCurve = Curves.easeOut;
+
+  /// The dock's active pill and Passport medallion.
+  static const dockSwitch = Duration(milliseconds: 200);
 
   static const surfaceEnter = Duration(milliseconds: 260);
   static const surfaceEnterCurve = Cubic(0.2, 0, 0, 1);

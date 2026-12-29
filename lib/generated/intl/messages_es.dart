@@ -77,46 +77,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "Diapositiva ${index} de ${total}";
 
-  static String m29(day) => "Añadido a ${day}";
+  static String m50(day) => "Añadido a ${day}";
 
-  static String m30(day) => "Ya está en ${day}";
+  static String m51(day) => "Ya está en ${day}";
 
-  static String m31(count) =>
+  static String m52(count) =>
       "${Intl.plural(count, zero: 'Aún no hay lugares', one: '1 lugar', other: '${count} lugares')}";
 
-  static String m32(current, total) => "Foto ${current} de ${total}";
+  static String m53(current, total) => "Foto ${current} de ${total}";
 
-  static String m33(points, stamps) => "${points} pts · ${stamps} sellos";
+  static String m54(points, stamps) => "${points} pts · ${stamps} sellos";
 
-  static String m34(count) => "Guardados (${count})";
+  static String m55(count) => "Guardados (${count})";
 
-  static String m35(count) => "Lugares guardados (${count})";
+  static String m56(count) => "Lugares guardados (${count})";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': 'Sesión iniciada con Google', 'apple': 'Sesión iniciada con Apple', 'other': 'Sesión iniciada con correo'})}";
 
-  static String m37(city) => "Empieza tu viaje por ${city}";
+  static String m89(city) => "Empieza tu viaje por ${city}";
 
-  static String m38(city) => "El compañero definitivo para ${city}";
+  static String m90(city) => "El compañero definitivo para ${city}";
 
-  static String m39(day) => "Total estimado del ${day}";
+  static String m91(day) => "Total estimado del ${day}";
 
-  static String m40(day) => "Movido al ${day}";
+  static String m92(day) => "Movido al ${day}";
 
-  static String m41(day) => "En tu plan de viaje: ${day}";
+  static String m93(day) => "En tu plan de viaje: ${day}";
 
-  static String m42(time) => "Recordatorio ${time}";
+  static String m94(time) => "Recordatorio ${time}";
 
-  static String m43(time) => "Recordatorio para el ${time}";
+  static String m95(time) => "Recordatorio para el ${time}";
 
-  static String m44(day) => "Eliminar ${day}";
+  static String m96(day) => "Eliminar ${day}";
 
-  static String m45(count) =>
+  static String m97(count) =>
       "${Intl.plural(count, zero: 'Este día no tiene lugares.', one: 'Se quitará 1 lugar de tu viaje.', other: 'Se quitarán ${count} lugares de tu viaje.')}";
 
-  static String m46(title) => "${title} eliminado";
+  static String m98(title) => "${title} eliminado";
 
-  static String m47(amount) => "Total del viaje ${amount}";
+  static String m99(amount) => "Total del viaje ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1139,19 +1139,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone": MessageLookupByLibrary.simpleMessage("Teléfono"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("Elige un idioma"),
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage("Añadir a Mi viaje"),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Ya añadido"),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("Atrás"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage(
       "¿A qué día lo añades?",
     ),
     "placeClosed": MessageLookupByLibrary.simpleMessage("Cerrado"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("Nuevo día"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Abrir en Mapas"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage("Abierto ahora"),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
       "Quitado de guardados",
     ),
@@ -1239,7 +1239,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileNoCountry": MessageLookupByLibrary.simpleMessage(
       "No se encontraron países",
     ),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage(
       "Ajustes de privacidad",
     ),
@@ -1249,10 +1249,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "No se necesitan opciones de privacidad en tu región.",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage("Buscar país"),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage("Estado (opcional)"),
     "profileStateNone": MessageLookupByLibrary.simpleMessage("Sin especificar"),
     "profileSystem": MessageLookupByLibrary.simpleMessage("Sistema"),
@@ -1365,8 +1365,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Pasa la noche fuera",
     ),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Templo Sri Kandaswamy",
     ),
@@ -1459,7 +1459,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
       "Aún no hay nada planeado para este día.",
     ),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "Abre cualquier lugar y toca Añadir a mi viaje para planificar tus días aquí.",
     ),
@@ -1471,29 +1471,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tripMore": MessageLookupByLibrary.simpleMessage("Más opciones"),
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage("Mover a otro día"),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Recordatorios de viaje",
     ),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "Las notificaciones de KL The Guide están desactivadas",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage(
       "Elige una hora futura",
     ),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
       "Recordatorio eliminado",
     ),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Quitar del viaje"),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
       "Quitar recordatorio",
     ),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage(
       "Arrastra para reordenar",
     ),
@@ -1505,7 +1505,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Mi viaje — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("Mi viaje a KL"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "El Monumento Nacional conmemora a los soldados caídos de Malasia durante la lucha por la independencia...",
     ),

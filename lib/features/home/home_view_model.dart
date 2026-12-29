@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/result.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/data/models/weather.dart';
@@ -68,12 +69,14 @@ class HomeViewModel extends ChangeNotifier {
         _ebooks = ebooks,
         _content = content,
         _analytics = analytics,
-        _clock = clock ?? DateTime.now;
+        _clock = clock ?? BrandConfig.cityNow;
 
   final HomeRepository _home;
   final EbookRepository _ebooks;
   final ContentRepository _content;
   final AnalyticsService? _analytics;
+
+  /// The city's time, not the phone's.
   final DateTime Function() _clock;
 
   final List<StreamSubscription<Object?>> _subs = [];
@@ -82,6 +85,9 @@ class HomeViewModel extends ChangeNotifier {
   // ------------------------------------------------------------- State
 
   DayPeriod get dayPeriod => DayPeriod.of(_clock());
+
+  /// Home is shown again: the part of the day may have changed.
+  void refreshGreeting() => _notify();
 
   List<HomeBanner> banners = const [];
   WeatherInfo? weather;

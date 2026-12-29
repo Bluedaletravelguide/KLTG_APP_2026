@@ -1,5 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -127,13 +128,7 @@ class _SettingsPageState extends State<SettingsPage> {
       decoration: BoxDecoration(
         color: palette.card,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        boxShadow: context.cardShadow,
       ),
       clipBehavior: Clip.antiAlias,
       child: child,

@@ -83,7 +83,7 @@ class ThemePreviewScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: c.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(AppRadius.lg),
-              boxShadow: AppShadows.card,
+              boxShadow: context.cardShadow,
             ),
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),

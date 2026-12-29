@@ -42,6 +42,8 @@ class SettingsViewModel extends ChangeNotifier {
     await _settings.setPushNotifications(value);
   }
 
+  Future<String?> appVersion() => _settings.appVersion();
+
   /// False when the region needs no privacy choices.
   Future<bool> showPrivacyOptions() => _settings.showPrivacyOptions();
 

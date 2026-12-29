@@ -61,92 +61,95 @@ class TravelBuddySheet extends StatelessWidget {
           borderRadius:
               const BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: const BoxDecoration(
-                    color: BrandConfig.navy,
-                    shape: BoxShape.circle,
+        // Scrolls on small phones with large text.
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: const BoxDecoration(
+                      color: BrandConfig.navy,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.smart_toy,
+                        size: 20, color: BrandConfig.onNavy),
                   ),
-                  child: const Icon(Icons.smart_toy,
-                      size: 20, color: BrandConfig.onNavy),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Travel Buddy AI',
-                          style: text.titleMedium?.copyWith(color: c.onSurface)),
-                      Text('Ask anything about KL',
-                          style: text.labelMedium
-                              ?.copyWith(color: c.onSurfaceVariant)),
-                    ],
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Travel Buddy AI',
+                            style: text.titleMedium?.copyWith(color: c.onSurface)),
+                        Text('Ask anything about KL',
+                            style: text.labelMedium
+                                ?.copyWith(color: c.onSurfaceVariant)),
+                      ],
+                    ),
                   ),
-                ),
-                IconButton(
-                  tooltip: 'Close Travel Buddy',
-                  icon: Icon(Icons.close, color: c.onSurface),
-                  constraints: const BoxConstraints.tightFor(
-                    width: AppSpacing.minTouch,
-                    height: AppSpacing.minTouch,
+                  IconButton(
+                    tooltip: 'Close Travel Buddy',
+                    icon: Icon(Icons.close, color: c.onSurface),
+                    constraints: const BoxConstraints.tightFor(
+                      width: AppSpacing.minTouch,
+                      height: AppSpacing.minTouch,
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
                   ),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: c.brightness == Brightness.dark
-                    ? c.surfaceContainer
-                    : c.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                ],
               ),
-              child: Text(
-                '$hello Looking for dinner near Bukit Bintang tonight, '
-                'or planning a half-day trip to Batu Caves?',
-                style: text.bodyMedium?.copyWith(color: c.onSurface),
+              const SizedBox(height: AppSpacing.lg),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: c.brightness == Brightness.dark
+                      ? c.surfaceContainer
+                      : c.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                ),
+                child: Text(
+                  '$hello Looking for dinner near Bukit Bintang tonight, '
+                  'or planning a half-day trip to Batu Caves?',
+                  style: text.bodyMedium?.copyWith(color: c.onSurface),
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                for (var i = 0; i < quickReplies.length; i++)
-                  _QuickReply(
-                    label: quickReplies[i],
-                    background:
-                        i.isEven ? c.primaryContainer : c.secondaryContainer,
-                    foreground: i.isEven
-                        ? c.onPrimaryContainer
-                        : c.onSecondaryContainer,
-                    onTap: () => openChat(quickReplies[i]),
-                  ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: BrandConfig.navy,
-                foregroundColor: BrandConfig.onNavy,
-                minimumSize: const Size.fromHeight(AppSpacing.minTouch),
-                shape: const StadiumBorder(),
-                textStyle: text.labelLarge,
+              const SizedBox(height: AppSpacing.lg),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  for (var i = 0; i < quickReplies.length; i++)
+                    _QuickReply(
+                      label: quickReplies[i],
+                      background:
+                          i.isEven ? c.primaryContainer : c.secondaryContainer,
+                      foreground: i.isEven
+                          ? c.onPrimaryContainer
+                          : c.onSecondaryContainer,
+                      onTap: () => openChat(quickReplies[i]),
+                    ),
+                ],
               ),
-              onPressed: openChat,
-              icon: const Icon(Icons.chat_bubble_outline, size: 18),
-              label: const Text('Open chat'),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.lg),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: BrandConfig.navy,
+                  foregroundColor: BrandConfig.onNavy,
+                  minimumSize: const Size.fromHeight(AppSpacing.minTouch),
+                  shape: const StadiumBorder(),
+                  textStyle: text.labelLarge,
+                ),
+                onPressed: openChat,
+                icon: const Icon(Icons.chat_bubble_outline, size: 18),
+                label: const Text('Open chat'),
+              ),
+            ],
+          ),
         ),
       ),
     );

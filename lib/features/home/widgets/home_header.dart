@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/weather.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
@@ -32,6 +33,18 @@ class HomeHeader extends StatelessWidget {
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final weather = this.weather;
+    final greetingText = Semantics(
+      header: true,
+      child: Text(
+        greeting,
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        style: text.headlineMedium?.copyWith(color: c.onSurface),
+      ),
+    );
+    // Beside the buttons, or below them on small phones and with large text.
+    final below =
+        MediaQuery.sizeOf(context).width < 360 || context.hasLargeText;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(
@@ -47,16 +60,7 @@ class HomeHeader extends StatelessWidget {
                   children: [
                     Text('KL The Guide',
                         style: text.labelMedium?.copyWith(color: c.secondary)),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        greeting,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style:
-                            text.headlineMedium?.copyWith(color: c.onSurface),
-                      ),
-                    ),
+                    if (!below) greetingText,
                   ],
                 ),
               ),
@@ -70,6 +74,10 @@ class HomeHeader extends StatelessWidget {
               const ProfileAvatarButton(),
             ],
           ),
+          if (below) ...[
+            const SizedBox(height: AppSpacing.xs),
+            greetingText,
+          ],
           const SizedBox(height: AppSpacing.md),
           HomeSearchBar(onSearch: onSearch),
         ],
@@ -181,7 +189,7 @@ class HomeSearchBar extends StatefulWidget {
     this.fieldLabel,
     this.buttonIcon = Icons.arrow_forward,
     this.buttonLabel = 'Search',
-    this.boxShadow = AppShadows.card,
+    this.boxShadow,
   });
 
   final ValueChanged<String> onSearch;
@@ -191,7 +199,9 @@ class HomeSearchBar extends StatefulWidget {
   final String? fieldLabel;
   final IconData buttonIcon;
   final String buttonLabel;
-  final List<BoxShadow> boxShadow;
+
+  /// Null: the shared card shadow.
+  final List<BoxShadow>? boxShadow;
 
   @override
   State<HomeSearchBar> createState() => _HomeSearchBarState();
@@ -225,7 +235,7 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
       decoration: BoxDecoration(
         color: homeCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.full),
-        boxShadow: widget.boxShadow,
+        boxShadow: widget.boxShadow ?? context.cardShadow,
       ),
       child: Row(
         children: [

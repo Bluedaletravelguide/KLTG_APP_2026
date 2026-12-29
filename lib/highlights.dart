@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/content_card.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
@@ -130,13 +131,7 @@ class GlancePage extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: palette.card,
                       borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                      boxShadow: context.cardShadow,
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

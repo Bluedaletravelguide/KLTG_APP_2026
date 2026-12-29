@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/sign_in_page.dart';
 import 'package:kltheguide/features/auth/verify_email_page.dart';
@@ -44,7 +45,7 @@ Future<void> showSignIn(BuildContext context) {
 
 /// Pushes an auth screen on the root navigator (above the bottom bar).
 Future<T?> pushAuthRoute<T>(BuildContext context, String name, Widget page) =>
-    Navigator.of(context, rootNavigator: true).push<T>(MaterialPageRoute(
+    Navigator.of(context, rootNavigator: true).push<T>(AppPageRoute(
       settings: RouteSettings(name: name),
       builder: (_) => page,
     ));
@@ -53,7 +54,7 @@ Future<T?> pushAuthRoute<T>(BuildContext context, String name, Widget page) =>
 /// Sign in with email), so Back still leads to the Sign In screen.
 Future<void> replaceAuthRoute(BuildContext context, String name, Widget page) {
   context.read<AuthViewModel>().clearError();
-  return Navigator.of(context).pushReplacement(MaterialPageRoute(
+  return Navigator.of(context).pushReplacement(AppPageRoute(
     settings: RouteSettings(name: name),
     builder: (_) => page,
   ));
@@ -71,7 +72,7 @@ void finishAuth(BuildContext context, AuthFlow flow) {
   navigator.popUntil(
       (route) => !(route.settings.name?.startsWith(AuthRoutes.prefix) ?? false));
   if (mustVerify) {
-    navigator.push(MaterialPageRoute(
+    navigator.push(AppPageRoute(
       settings: const RouteSettings(name: AuthRoutes.verifyEmail),
       builder: (_) => VerifyEmailPage(flow: flow),
     ));
@@ -89,7 +90,7 @@ void showWelcome(BuildContext context, AuthFlow flow, {bool replace = false}) {
       : navigator.push(_welcomeRoute(flow));
 }
 
-MaterialPageRoute<void> _welcomeRoute(AuthFlow flow) => MaterialPageRoute(
+MaterialPageRoute<void> _welcomeRoute(AuthFlow flow) => AppPageRoute(
       settings: const RouteSettings(name: AuthRoutes.welcome),
       builder: (_) => WelcomePage(flow: flow),
     );

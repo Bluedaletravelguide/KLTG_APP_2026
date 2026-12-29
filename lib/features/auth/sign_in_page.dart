@@ -218,7 +218,7 @@ class _Benefits extends StatelessWidget {
       decoration: BoxDecoration(
         color: authCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Column(
         children: [

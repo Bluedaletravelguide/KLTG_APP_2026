@@ -5,12 +5,14 @@ import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/config/ebook_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/features/ebook/ebook_basket_view_model.dart';
 import 'package:kltheguide/features/ebook/ebook_library_view_model.dart';
 import 'package:kltheguide/features/ebook/widgets/ebook_common.dart';
 import 'package:kltheguide/features/ebook/widgets/ebook_states.dart';
+import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
 import 'package:provider/provider.dart';
 
 /// "Buy print" (design 15b): delivery note, then a 2-column grid of print
@@ -30,7 +32,13 @@ class BuyPrintView extends StatelessWidget {
       onRefresh: vm.refresh,
       child: LayoutBuilder(builder: (context, constraints) {
         final width = constraints.maxWidth - AppSpacing.page * 2;
-        final columns = width >= 840 ? 4 : (width >= 560 ? 3 : 2);
+        final columns = width >= 840
+            ? 4
+            : width >= 560
+                ? 3
+                : context.hasHugeText
+                    ? 1
+                    : 2;
         const gap = 14.0;
         final tileWidth = (width - gap * (columns - 1)) / columns;
         final scale = MediaQuery.textScalerOf(context);
@@ -65,8 +73,13 @@ class BuyPrintView extends StatelessWidget {
                 ),
               ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.page, 0, AppSpacing.page, AppSpacing.section),
+              // Clear of the dock and the Travel Buddy button.
+              padding: EdgeInsets.fromLTRB(
+                  AppSpacing.page,
+                  0,
+                  AppSpacing.page,
+                  TravelBuddyFab.clearance +
+                      MediaQuery.paddingOf(context).bottom),
               sliver: SliverGrid.builder(
                 itemCount: books.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -175,7 +188,7 @@ class _PrintCardState extends State<_PrintCard> {
       decoration: BoxDecoration(
         color: ebookCardColor(context),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -210,11 +223,15 @@ class _PrintCardState extends State<_PrintCard> {
                     style: text.titleMedium?.copyWith(color: muted ?? c.onSurface),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    'from ${formatRm(price)}',
-                    style: AppTextStyles.monoMedium.copyWith(
-                      color: muted ?? c.secondary,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      'from ${formatRm(price)}',
+                      style: AppTextStyles.monoMedium.copyWith(
+                        color: muted ?? c.secondary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ),
                   const Spacer(),

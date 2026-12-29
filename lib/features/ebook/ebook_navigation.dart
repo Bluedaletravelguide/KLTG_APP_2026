@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/features/ebook/ebook_basket_page.dart';
@@ -29,7 +30,7 @@ void openEbookReader(BuildContext context, EbookItem book) {
 Future<void> openEbookBasket(BuildContext context) async {
   final basket = context.read<EbookBasketViewModel>();
   final message = await Navigator.of(context, rootNavigator: true).push<String>(
-    MaterialPageRoute(
+    AppPageRoute(
       settings: const RouteSettings(name: AdRouteObserver.purchaseRoute),
       builder: (_) => ChangeNotifierProvider.value(
         value: basket,

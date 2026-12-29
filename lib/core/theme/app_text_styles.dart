@@ -36,6 +36,13 @@ abstract final class AppTextStyles {
     labelSmall: _sans(11, 16, FontWeight.w600, 0.2), // (derived)
   );
 
+  /// Headings between the sections of a page: title-lg and title-md, one
+  /// weight bolder.
+  static final sectionTitle =
+      textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w800);
+  static final sectionTitleSmall =
+      textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w700);
+
   /// mono-md: voucher codes, stamp dates, point counters.
   static const monoMedium = TextStyle(
     fontFamily: AppFonts.mono,
