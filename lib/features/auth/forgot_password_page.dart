@@ -9,7 +9,7 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/create_account_page.dart';
 import 'package:kltheguide/features/auth/forgot_password_view_model.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Forgot password (design: docs/design/auth/25_forgot_password.html):
@@ -56,21 +56,21 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
     super.dispose();
   }
 
-  String? _emailError(S s) =>
+  String? _emailError(AppLocalizations s) =>
       _submitted && !AuthValidators.isValidEmail(_email.text)
           ? s.authEmailInvalid
           : null;
 
   Future<void> _send() async {
     setState(() => _submitted = true);
-    if (_emailError(S.of(context)) != null) return;
+    if (_emailError(AppLocalizations.of(context)) != null) return;
     FocusScope.of(context).unfocus();
     await context.read<ForgotPasswordViewModel>().send(_email.text);
   }
 
   Future<void> _resend() async {
     final messenger = ScaffoldMessenger.of(context);
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final ok = await context.read<ForgotPasswordViewModel>().resend();
     if (ok) {
       messenger
@@ -94,7 +94,7 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vm = context.watch<ForgotPasswordViewModel>();
     final failure = vm.isSending ? null : vm.failure;
     const gap = SizedBox(height: AppSpacing.xl);
@@ -171,7 +171,7 @@ class _SentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final failure = this.failure;

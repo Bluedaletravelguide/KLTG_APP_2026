@@ -9,7 +9,8 @@ import 'package:kltheguide/features/passport/widgets/partner_badge.dart'
     show partnerCategoryIcon;
 import 'package:kltheguide/features/rewards/widgets/gift_box.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// One voucher the member can choose, as a ticket (design:
 /// docs/design/rewards/14b_rewards_after_reveal.html). A tap opens its
@@ -30,15 +31,15 @@ class VoucherTicket extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final voucher = item.voucher;
     final value = voucher.value;
-    final partner = [voucher.partnerName, voucher.category]
-        .nonNulls
-        .where((line) => line.isNotEmpty)
-        .join(' · ');
+    final partner = [
+      voucher.partnerName,
+      if (voucher.category != null) categoryName(s, voucher.category!),
+    ].where((line) => line.isNotEmpty).join(' · ');
     return _Ticket(
       onTap: onTap,
       panelColor: BrandConfig.navy,
@@ -119,7 +120,7 @@ class OnlyLeftTag extends StatelessWidget {
     return Padding(
       padding: padding,
       child: HomeChip(
-        label: S.of(context).rewardsOnlyLeft(left),
+        label: AppLocalizations.of(context).rewardsOnlyLeft(left),
         background: c.secondaryContainer,
         foreground: c.onSecondaryContainer,
       ),
@@ -133,7 +134,7 @@ class TeaserTicket extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     return _Ticket(
       panelColor: c.primaryContainer.withValues(alpha: 0.45),

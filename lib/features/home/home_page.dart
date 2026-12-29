@@ -1,5 +1,7 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
+import 'package:kltheguide/core/widgets/language_reload.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/ebook_page.dart';
@@ -25,7 +27,7 @@ import 'package:kltheguide/features/quiz/widgets/home_quiz_card.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
 import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/search_page.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
@@ -139,7 +141,14 @@ class _HomeVisitTrackerState extends State<_HomeVisitTracker> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) => LanguageReload(
+        onChanged: () {
+          context.read<HomeViewModel>().load();
+          context.read<WeeklyEventsViewModel>().refresh();
+          context.read<DailyQuizViewModel>().refresh();
+        },
+        child: widget.child,
+      );
 }
 
 class _HomeView extends StatelessWidget {
@@ -152,14 +161,14 @@ class _HomeView extends StatelessWidget {
     final vm = context.watch<HomeViewModel>();
     final events = context.watch<WeeklyEventsViewModel>();
     final auth = context.watch<AuthViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
 
     final firstName = auth.isAuthenticated ? auth.member?.firstName : null;
 
     void openExplore(ExploreCategory category) =>
         context.read<ShellViewModel>().openExplore(category);
 
-    final highlightTitles = [s.klAtAGlance, s.gettingAroundKL, s.travelTips];
+    final highlightTitles = [s.cityGlance(AppConfig.cityShort), s.cityGettingAround(AppConfig.cityShort), s.travelTips];
     const highlightKeys = ['glance', 'getaround', 'traveltips'];
 
     const gap = SizedBox(height: AppSpacing.section);
@@ -230,7 +239,7 @@ class _HomeView extends StatelessWidget {
           const HomeQuizCard(),
           gap,
           HomeHighlightsSection(
-            title: 'KL Highlights',
+            title: s.cityHighlights(AppConfig.cityShort),
             highlights: [
               for (var i = 0; i < highlightKeys.length; i++)
                 HomeHighlight(

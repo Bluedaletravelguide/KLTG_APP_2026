@@ -1,3 +1,5 @@
+import 'package:kltheguide/core/widgets/language_reload.dart';
+import 'package:kltheguide/data/services/api_language.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -6,7 +8,7 @@ import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/widgets/state_views.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 // Model class for Voucher Data
 class VoucherData {
@@ -36,7 +38,8 @@ class VoucherData {
 Future<List<VoucherData>> fetchVouchers() async {
   final response = await http.post(
     Uri.parse('https://www.kltheguide.com.my/admin/functions.php'),
-    body: {'fetch_vouchers': 'true'},
+    headers: apiLanguageHeaders,
+    body: {'fetch_vouchers': 'true', ...apiLanguageFields},
   );
 
   if (response.statusCode == 200) {
@@ -164,7 +167,7 @@ class VoucherCardList extends StatelessWidget {
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
-                                children: const [
+                                children: [
                                   Icon(
                                     Icons.local_offer,
                                     color: Colors.white,
@@ -172,7 +175,7 @@ class VoucherCardList extends StatelessWidget {
                                   ),
                                   SizedBox(width: 4),
                                   Text(
-                                    'SPECIAL',
+                                    context.l10n.voucherSpecial,
                                     style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 12,
@@ -247,7 +250,7 @@ class VoucherCardList extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
-                                  "Expires: ${item.expiryDate}",
+                                  context.l10n.voucherExpires(item.expiryDate),
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.85),
                                     fontSize: 13,
@@ -277,9 +280,9 @@ class VoucherCardList extends StatelessWidget {
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
-                                  children: const [
+                                  children: [
                                     Text(
-                                      'Claim Voucher',
+                                      context.l10n.voucherClaim,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
@@ -390,7 +393,7 @@ class _VoucherScreenState extends State<VoucherScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  S.of(context).vouchers,
+                  AppLocalizations.of(context).vouchers,
                   style: TextStyle(
                     fontFamily: 'Raleway',
                     fontWeight: FontWeight.w900,
@@ -400,7 +403,7 @@ class _VoucherScreenState extends State<VoucherScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Exclusive deals and discounts for you',
+                  context.l10n.voucherSubtitle,
                   style: TextStyle(
                     fontFamily: 'Raleway',
                     fontSize: 14,
@@ -411,7 +414,9 @@ class _VoucherScreenState extends State<VoucherScreen> {
             ),
           ),
           Expanded(
-            child: FutureBuilder<List<VoucherData>>(
+            child: LanguageReload(
+              onChanged: _retry,
+              child: FutureBuilder<List<VoucherData>>(
               future: _data,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
@@ -422,7 +427,7 @@ class _VoucherScreenState extends State<VoucherScreen> {
                         CircularProgressIndicator(color: palette.accent),
                         const SizedBox(height: 16),
                         Text(
-                          'Loading vouchers...',
+                          context.l10n.voucherLoading,
                           style: TextStyle(
                             color: palette.textSecondary,
                             fontSize: 16,
@@ -434,7 +439,7 @@ class _VoucherScreenState extends State<VoucherScreen> {
                 } else if (snapshot.hasError) {
                   return ErrorStateView(
                     message:
-                        'Could not load vouchers.\nCheck your connection and try again.',
+                        context.l10n.voucherLoadFailed,
                     onRetry: _retry,
                   );
                 } else if (snapshot.hasData) {
@@ -447,12 +452,12 @@ class _VoucherScreenState extends State<VoucherScreen> {
                 } else {
                   return ErrorStateView(
                     message:
-                        'Could not load vouchers.\nCheck your connection and try again.',
+                        context.l10n.voucherLoadFailed,
                     onRetry: _retry,
                   );
                 }
               },
-            ),
+            )),
           ),
         ],
       ),

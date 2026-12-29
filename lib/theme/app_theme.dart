@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/constants/app_colors.dart';
 import 'package:kltheguide/core/theme/app_colors.dart' as tokens;
+import 'package:kltheguide/core/theme/app_text_styles.dart' show AppFonts;
 import 'app_component_colors.dart';
 
 /// The app's theme. Page, surface and scheme colours are the design tokens
@@ -47,6 +48,7 @@ class AppTheme {
     final page = colorScheme.surface;
     return ThemeData(
       useMaterial3: true,
+      fontFamilyFallback: AppFonts.fallback,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: page,
       extensions: [components],

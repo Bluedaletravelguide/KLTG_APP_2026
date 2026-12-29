@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -13,7 +14,7 @@ import 'package:kltheguide/features/quiz/daily_quiz_view_model.dart';
 import 'package:kltheguide/features/quiz/quiz_play_view_model.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_question_view.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_result_view.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The daily quiz (design: docs/design/quiz/12_daily_kl_quiz.html): the
@@ -52,7 +53,7 @@ class _QuizView extends StatelessWidget {
   const _QuizView();
 
   /// [offline] without a connection, otherwise the server's own message.
-  static String _message(S s, Exception error, String offline) =>
+  static String _message(AppLocalizations s, Exception error, String offline) =>
       switch (error) {
         ApiException(isConnectivityProblem: true) => offline,
         ApiException(:final message) => message,
@@ -60,7 +61,7 @@ class _QuizView extends StatelessWidget {
       };
 
   Future<void> _pick(BuildContext context, String option) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
     final error = await context.read<QuizPlayViewModel>().pick(option);
     if (error == null || !context.mounted) return;
@@ -81,7 +82,7 @@ class _QuizView extends StatelessWidget {
   }
 
   Future<void> _confirmLeave(BuildContext context) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
     final leave = await showDialog<bool>(
       context: context,
@@ -106,7 +107,7 @@ class _QuizView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<QuizPlayViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final quiz = vm.quiz;
     final error = vm.error;
@@ -186,7 +187,7 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     return Padding(
@@ -207,7 +208,7 @@ class _TopBar extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              s.guestDailyQuiz,
+              s.guestDailyQuiz(AppConfig.cityShort),
               textAlign: TextAlign.center,
               style: AppTextStyles.textTheme.titleMedium
                   ?.copyWith(color: c.onSurface),
@@ -321,7 +322,7 @@ class _Message extends StatelessWidget {
                   minimumSize: const Size(120, AppSpacing.minTouch),
                   shape: const StadiumBorder(),
                 ),
-                child: Text(S.of(context).exploreRetry),
+                child: Text(AppLocalizations.of(context).exploreRetry),
               ),
             ],
           ],

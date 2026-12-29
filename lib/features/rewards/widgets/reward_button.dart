@@ -7,7 +7,7 @@ import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/rewards/choose_voucher_page.dart';
 import 'package:kltheguide/features/rewards/rewards_view_model.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// A tier's button: "Redeem now" opens its vouchers; otherwise it says why
@@ -20,7 +20,7 @@ class RewardButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<RewardsViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final extra = context.tokenExtraColors;
     final style = rewardAccentButton(context).copyWith(
       // Disabled, it still says something: keep it readable.

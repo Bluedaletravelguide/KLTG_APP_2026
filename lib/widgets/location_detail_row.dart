@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/maps_service.dart';
 
@@ -25,11 +25,11 @@ class LocationDetailRow extends StatelessWidget {
     if (!hasData) return const SizedBox.shrink();
     final palette = HomePalette.of(context);
     final shown = MapsService.displayAddress(address);
-    final label = shown.isNotEmpty ? shown : 'Open in Maps';
+    final label = shown.isNotEmpty ? shown : context.l10n.placeOpenInMaps;
 
     return Semantics(
       button: true,
-      label: '${S.of(context).location}: $label. Opens in Maps',
+      label: '${context.l10n.location}: $label. ${context.l10n.placeOpenInMaps}',
       child: Material(
         color: palette.accent.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(10),
@@ -39,7 +39,7 @@ class LocationDetailRow extends StatelessWidget {
             final ok = await MapsService.open(address: address, mapsUrl: mapsUrl);
             if (!ok && context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Could not open Maps.')),
+                SnackBar(content: Text(context.l10n.mapsOpenFailed)),
               );
             }
           },

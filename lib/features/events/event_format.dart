@@ -1,17 +1,18 @@
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:kltheguide/data/models/weekly_event.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Date and time texts for events ("Today · 7:00 PM", "Sat 20 Dec").
 /// [now] is the city's current time (`BrandConfig.cityNow()`).
 class EventFormat {
   EventFormat(BuildContext context, this.now)
-      : _s = S.of(context),
+      : _s = AppLocalizations.of(context),
         _locale = Localizations.localeOf(context).toLanguageTag();
 
   final DateTime now;
-  final S _s;
+  final AppLocalizations _s;
   final String _locale;
 
   DateTime get _today => DateTime(now.year, now.month, now.day);
@@ -27,7 +28,7 @@ class EventFormat {
   String dayHeading(DateTime day) => switch (_daysFromToday(day)) {
         0 => _s.eventsToday,
         1 => _s.eventsTomorrow,
-        _ => DateFormat('EEE d MMM', _locale).format(day),
+        _ => AppFormats.weekdayDayMonth(_s, day),
       };
 
   /// Whether [event] starts today (city time).
@@ -66,13 +67,12 @@ class EventFormat {
     final sameDay = DateTime(end.year, end.month, end.day) == event.day;
     final endText = sameDay
         ? time(end)
-        : '${DateFormat('EEE d MMM', _locale).format(end)}, ${time(end)}';
+        : '${AppFormats.weekdayDayMonth(_s, end)}, ${time(end)}';
     return '${time(event.startAt)} – $endText';
   }
 
   /// "Saturday, 20 December".
-  String longDate(DateTime day) =>
-      DateFormat('EEEE, d MMMM', _locale).format(day);
+  String longDate(DateTime day) => AppFormats.longWeekdayDayMonth(_s, day);
 
   /// Whole days between [day] and today (UTC dates: no DST surprises).
   int _daysFromToday(DateTime day) => DateTime.utc(day.year, day.month, day.day)

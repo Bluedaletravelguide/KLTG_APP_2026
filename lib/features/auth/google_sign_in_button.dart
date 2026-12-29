@@ -5,7 +5,7 @@ import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 enum GoogleButtonStyle {
   /// Full width, white with the Google logo (on the navy card).
@@ -55,7 +55,7 @@ class GoogleSignInButton extends StatelessWidget {
             ? c.onSurface
             : BrandConfig.onNavy;
     final showLogo = white || outlined;
-    final label = S.of(context).continueWithGoogle;
+    final label = AppLocalizations.of(context).continueWithGoogle;
 
     final Widget? lead = isLoading
         ? SizedBox.square(

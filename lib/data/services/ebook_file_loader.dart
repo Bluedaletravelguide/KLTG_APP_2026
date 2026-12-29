@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -370,7 +371,8 @@ class EbookFileLoader {
     await sink.close();
     if (received == 0) {
       await slot.delete();
-      throw const EbookFileException('The server sent an empty file.');
+      debugPrint('EbookFileLoader: the server sent an empty file');
+      throw EbookFileException(CurrentLanguage.l10n.ebookOpenFailed);
     }
     return received;
   }
@@ -415,12 +417,12 @@ class EbookFileLoader {
     }
     if (status == 401) {
       return EbookFileException(
-        error ?? 'Your session has expired. Please sign in again.',
+        error ?? CurrentLanguage.l10n.deleteAccountSessionExpired,
         statusCode: status,
       );
     }
     return EbookFileException(
-      error ?? 'Could not open this book (error $status).',
+      error ?? CurrentLanguage.l10n.ebookDownloadFailed(status),
       statusCode: status,
     );
   }
@@ -428,8 +430,8 @@ class EbookFileLoader {
   static EbookFileException _networkError(Object e) {
     if (e is EbookFileException) return e;
     debugPrint('EbookFileLoader: $e');
-    return const EbookFileException(
-      'No connection. Check your internet and try again.',
+    return EbookFileException(
+      CurrentLanguage.l10n.authOffline,
       isNetwork: true,
     );
   }
@@ -510,8 +512,8 @@ class _RangeSession {
     for (var b = first; b <= last; b++) {
       if (!meta.isCached(b)) await _ensure(b);
       if (!meta.isCached(b)) {
-        throw const EbookFileException(
-          'Part of this book could not be downloaded.',
+        throw EbookFileException(
+          CurrentLanguage.l10n.ebookPartFailed,
           isNetwork: true,
         );
       }
@@ -566,7 +568,7 @@ class _RangeSession {
     }
     unawaited(response.stream.drain<void>().catchError((_) {}));
     throw EbookFileException(
-      'Could not download this book (error ${response.statusCode}).',
+      CurrentLanguage.l10n.ebookDownloadFailed(response.statusCode),
       statusCode: response.statusCode,
     );
   }

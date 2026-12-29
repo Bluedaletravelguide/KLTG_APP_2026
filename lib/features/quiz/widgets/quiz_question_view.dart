@@ -5,7 +5,8 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/quiz/quiz_play_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// One question: text, optional image, options A–D, then the hint or the
 /// explanation. Give it a key per question, so scrolling starts at the top.
@@ -47,7 +48,7 @@ class _QuizQuestionViewState extends State<QuizQuestionView> {
   Widget build(BuildContext context) {
     final vm = widget.vm;
     final question = vm.question;
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;
@@ -69,7 +70,8 @@ class _QuizQuestionViewState extends State<QuizQuestionView> {
               Text(
                 [
                   s.quizStep(vm.index + 1, vm.questionCount),
-                  if (question.category.isNotEmpty) question.category,
+                  if (question.category.isNotEmpty)
+                    categoryName(s, question.category),
                 ].join(' · '),
                 style: text.labelMedium?.copyWith(color: c.secondary),
               ),
@@ -186,7 +188,7 @@ class _OptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final base = c.brightness == Brightness.dark

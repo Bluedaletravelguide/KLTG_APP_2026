@@ -88,6 +88,9 @@ class TripViewModel extends ChangeNotifier {
     await _sync.start();
   }
 
+  /// Saved reminders are scheduled again in the new language.
+  void languageChanged() => _sync.languageChanged();
+
   void selectDay(int index) {
     if (index == _selectedDay || index < 0 || index >= days.length) return;
     _selectedDay = index;

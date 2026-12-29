@@ -6,7 +6,14 @@ import 'package:kltheguide/services/trip_planner_service.dart';
 
 /// What [TripRepository.addPlace] did.
 class TripAddResult {
-  const TripAddResult({required this.dayLabel, required this.added});
+  const TripAddResult({
+    required this.dayIndex,
+    required this.dayLabel,
+    required this.added,
+  });
+
+  /// The day's position (0 = "Day 1"), for the translated label.
+  final int dayIndex;
 
   /// "Day 2".
   final String dayLabel;
@@ -52,6 +59,7 @@ class TripRepository {
     final index = dayIndex ?? (await addDay());
     final added = await TripPlannerService.addItem(index, item);
     return TripAddResult(
+      dayIndex: index,
       dayLabel: TripPlannerService.days.value[index].label,
       added: added,
     );

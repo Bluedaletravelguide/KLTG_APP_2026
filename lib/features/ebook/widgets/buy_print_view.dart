@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -55,21 +56,20 @@ class BuyPrintView extends StatelessWidget {
         return CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            const SliverPadding(
+            SliverPadding(
               padding: EdgeInsets.fromLTRB(
                   AppSpacing.page, AppSpacing.lg, AppSpacing.page, AppSpacing.lg),
               sliver: SliverToBoxAdapter(
                 child: EbookNoteStrip(
                   icon: Icons.local_shipping_outlined,
-                  text: 'Delivered in Malaysia. Price depends on your '
-                      'delivery region.',
+                  text: context.l10n.printDelivery,
                 ),
               ),
             ),
             if (books.isEmpty && !vm.isLoading)
-              const SliverToBoxAdapter(
+              SliverToBoxAdapter(
                 child: EbookEmptyView(
-                  message: 'No print books available right now.',
+                  message: context.l10n.printNone,
                 ),
               ),
             SliverPadding(
@@ -138,12 +138,11 @@ class _PrintCardState extends State<_PrintCard> {
           if (mounted) setState(() => _justAdded = false);
         });
       case AddToBasketOutcome.stockLimit:
-        _snack('All ${widget.book.stockQuantity} copies in stock are already '
-            'in your basket.');
+        _snack(context.l10n.printStockLimit(widget.book.stockQuantity));
       case AddToBasketOutcome.soldOut:
-        _snack('${widget.book.title} is sold out.');
+        _snack(context.l10n.printSoldOutTitle(widget.book.title));
       case AddToBasketOutcome.missingId:
-        _snack('This book can\'t be ordered in the app yet.');
+        _snack(context.l10n.printCannotOrder);
     }
   }
 
@@ -165,19 +164,19 @@ class _PrintCardState extends State<_PrintCard> {
     final badges = <EbookBadge>[
       if (soldOut)
         EbookBadge(
-          label: 'Sold out',
+          label: context.l10n.printSoldOut,
           background: c.surfaceContainerHighest,
           foreground: c.onSurfaceVariant,
         ),
       if (!soldOut && widget.isLatest)
-        const EbookBadge(
-          label: 'Latest',
+        EbookBadge(
+          label: context.l10n.printLatest,
           background: BrandConfig.orange,
           foreground: BrandConfig.onOrange,
         ),
       if (lowStock)
         EbookBadge(
-          label: 'Only ${book.stockQuantity} left',
+          label: context.l10n.rewardsOnlyLeft(book.stockQuantity),
           background: c.secondaryContainer,
           foreground: c.onSecondaryContainer,
         ),
@@ -199,7 +198,7 @@ class _PrintCardState extends State<_PrintCard> {
               EbookCover(
                 url: book.image,
                 greyedOut: soldOut,
-                semanticLabel: '${book.title} print edition',
+                semanticLabel: context.l10n.printCoverOf(book.title),
               ),
               if (badges.isNotEmpty)
                 Positioned(
@@ -227,7 +226,7 @@ class _PrintCardState extends State<_PrintCard> {
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(
-                      'from ${formatRm(price)}',
+                      context.l10n.printFrom(formatRm(price)),
                       style: AppTextStyles.monoMedium.copyWith(
                         color: muted ?? c.secondary,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -258,10 +257,10 @@ class _PrintCardState extends State<_PrintCard> {
                     ),
                     child: Text(
                       soldOut
-                          ? 'Sold out'
+                          ? context.l10n.printSoldOut
                           : _justAdded
-                              ? 'Added'
-                              : 'Add to basket',
+                              ? context.l10n.printAdded
+                              : context.l10n.printAddToBasket,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

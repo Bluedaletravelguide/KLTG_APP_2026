@@ -4,7 +4,8 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/passport/passport_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// The design's segmented control.
 class PassportTabs extends StatelessWidget {
@@ -19,7 +20,7 @@ class PassportTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -82,7 +83,7 @@ class BadgesStrip extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Text(
-              S.of(context).passportBadgesProgress(collected, total),
+              AppLocalizations.of(context).passportBadgesProgress(collected, total),
               style: AppTextStyles.textTheme.labelLarge
                   ?.copyWith(color: c.onPrimaryContainer),
             ),
@@ -110,6 +111,7 @@ class BadgeCategoryChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
@@ -119,7 +121,9 @@ class BadgeCategoryChips extends StatelessWidget {
           for (final category in [null, ...categories]) ...[
             if (category != null) const SizedBox(width: AppSpacing.sm),
             _Pill(
-              label: category ?? S.of(context).passportBadgesAll,
+              label: category == null
+                  ? s.passportBadgesAll
+                  : categoryName(s, category),
               selected: category == selected,
               background: category == selected
                   ? c.primaryContainer

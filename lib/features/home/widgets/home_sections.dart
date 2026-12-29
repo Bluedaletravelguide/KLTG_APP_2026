@@ -1,3 +1,5 @@
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
@@ -72,7 +74,7 @@ class HomeLatestEbookCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Latest E-Book',
+                  Text(context.l10n.homeLatestEbook,
                       style: text.labelMedium?.copyWith(color: c.secondary)),
                   const SizedBox(height: 6),
                   Text(ebook.title,
@@ -80,7 +82,7 @@ class HomeLatestEbookCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: text.titleMedium?.copyWith(color: c.onSurface)),
                   const SizedBox(height: 6),
-                  Text('Free to read in the app',
+                  Text(context.l10n.homeEbookFree,
                       style:
                           text.bodyMedium?.copyWith(color: c.onSurfaceVariant)),
                   const SizedBox(height: AppSpacing.sm),
@@ -96,7 +98,7 @@ class HomeLatestEbookCard extends StatelessWidget {
                       textStyle: text.labelMedium,
                     ),
                     icon: const Icon(Icons.menu_book, size: 16),
-                    label: const Text('Read free'),
+                    label: Text(context.l10n.ebookReadFree),
                   ),
                 ],
               ),
@@ -121,7 +123,7 @@ class HomeCategoryGrid extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const HomeSectionHeader(title: 'Browse by category'),
+        HomeSectionHeader(title: context.l10n.homeBrowse),
         const SizedBox(height: AppSpacing.sm),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
@@ -262,7 +264,7 @@ class HomeSuggestedPlansSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        HomeSectionHeader(title: 'Suggested plans', onSeeAll: onSeeAll),
+        HomeSectionHeader(title: context.l10n.homeSuggestedPlans, onSeeAll: onSeeAll),
         const SizedBox(height: AppSpacing.sm),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
@@ -306,9 +308,7 @@ class HomeHighlightsSection extends StatelessWidget {
       children: [
         HomeSectionHeader(
           title: title,
-          description: 'Immerse yourself in the best of Kuala Lumpur with our '
-              'curated selection of KL Highlights. Start planning your trip '
-              'today!',
+          description: context.l10n.homeHighlightsBody(AppConfig.cityFull),
         ),
         const SizedBox(height: AppSpacing.md),
         SizedBox(
@@ -448,7 +448,7 @@ class HomeInsiderPicksSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        HomeSectionHeader(title: 'Insider picks', onSeeAll: onSeeAll),
+        HomeSectionHeader(title: context.l10n.homeInsiderPicks, onSeeAll: onSeeAll),
         const SizedBox(height: AppSpacing.sm),
         if (status == SectionStatus.loading)
           const Padding(

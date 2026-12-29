@@ -1,5 +1,6 @@
 // ignore_for_file: camel_case_types
 
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
@@ -7,7 +8,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
-import '../generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/responsive_grid.dart';
 import '../widgets/content_safe_area.dart';
 
@@ -20,36 +21,36 @@ class ExploreKL extends StatelessWidget {
 
     final List<Map<String, dynamic>> dataList = [
       {
-        "name": S.of(context).whatToDo,
+        "name": AppLocalizations.of(context).whatToDo,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/wtd.webp"
       },
       {
-        "name": S.of(context).historicalSites,
+        "name": AppLocalizations.of(context).historicalSites,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/hs.webp"
       },
       {
-        "name": S.of(context).placesOfWorship,
+        "name": AppLocalizations.of(context).placesOfWorship,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/pwor.webp"
       },
       {
-        "name": S.of(context).whatToEat,
+        "name": AppLocalizations.of(context).whatToEat,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/wte.webp"
       },
       {
-        "name": S.of(context).nightLife,
+        "name": AppLocalizations.of(context).nightLife,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/nl.webp"
       },
       {
-        "name": S.of(context).kl4Kids,
+        "name": AppLocalizations.of(context).cityKids(AppConfig.cityShort),
         "image":
             "https://www.kltheguide.com.my/assets/img/explorekl/kl4kids.webp"
       },
       {
-        "name": S.of(context).sightseeing,
+        "name": AppLocalizations.of(context).sightseeing,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/ss.webp"
       },
       {
-        "name": S.of(context).parks,
+        "name": AppLocalizations.of(context).parks,
         "image": "https://www.kltheguide.com.my/assets/img/explorekl/parks.jpg"
       },
     ];
@@ -61,7 +62,7 @@ class ExploreKL extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).exploreKL,
+          AppLocalizations.of(context).cityExplore(AppConfig.cityShort),
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,

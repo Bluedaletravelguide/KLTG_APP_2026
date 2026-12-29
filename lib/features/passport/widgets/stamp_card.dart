@@ -6,7 +6,7 @@ import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/stamp_place.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/passport/widgets/stamp_badge.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// One place in the stamps grid.
 class StampCard extends StatelessWidget {
@@ -29,7 +29,7 @@ class StampCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final inked = place.isStamped && !waitsForInk;
     final drop = this.drop;
@@ -43,7 +43,7 @@ class StampCard extends StatelessWidget {
         if (!inked)
           s.passportLocked
         else if (at != null)
-          s.passportCollectedOn(stampDateLabel(at))
+          s.passportCollectedOn(stampDateLabel(s, at))
         else
           s.passportCollected,
       ].join(', '),

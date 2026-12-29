@@ -5,7 +5,7 @@
 // import 'package:flutter/material.dart';
 // import 'package:http/http.dart' as http;
 // import 'package:cached_network_image/cached_network_image.dart';
-// import 'package:kltheguide/generated/l10n.dart';
+// import 'package:kltheguide/l10n/l10n.dart';
 
 // // Model class for Event Data
 // class EventData {
@@ -135,18 +135,18 @@
 // // Mapping month numbers to their names
 // Map<int, String> monthNames(BuildContext context) {
 //   return {
-//     10: S.of(context).october, // Localized "October"
-//     11: S.of(context).november, // Localized "November"
-//     12: S.of(context).december, // Localized "December"
-//     1: S.of(context).january,
-//     2: S.of(context).february,
-//     3: S.of(context).march,
-//     4: S.of(context).april,
-//     5: S.of(context).may,
-//     6: S.of(context).june,
-//     7: S.of(context).july,
-//     8: S.of(context).august,
-//     9: S.of(context).september, // Localized "January"
+//     10: AppLocalizations.of(context).october, // Localized "October"
+//     11: AppLocalizations.of(context).november, // Localized "November"
+//     12: AppLocalizations.of(context).december, // Localized "December"
+//     1: AppLocalizations.of(context).january,
+//     2: AppLocalizations.of(context).february,
+//     3: AppLocalizations.of(context).march,
+//     4: AppLocalizations.of(context).april,
+//     5: AppLocalizations.of(context).may,
+//     6: AppLocalizations.of(context).june,
+//     7: AppLocalizations.of(context).july,
+//     8: AppLocalizations.of(context).august,
+//     9: AppLocalizations.of(context).september, // Localized "January"
 //   };
 // }
 
@@ -246,7 +246,7 @@
 
 //     return Scaffold(
 //       appBar: AppBar(
-//         title: Text(S.of(context).upcomingEvents,
+//         title: Text(AppLocalizations.of(context).upcomingEvents,
 //             style: const TextStyle(color: Colors.white)),
 //         backgroundColor: const Color.fromARGB(255, 0, 71, 133),
 //       ),

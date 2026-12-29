@@ -7,7 +7,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/place/place_detail_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 // Place detail sections (design: docs/design/place_detail/09_place_detail.html).
 
@@ -46,7 +46,7 @@ class PlaceHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final topInset = MediaQuery.paddingOf(context).top;
@@ -277,7 +277,7 @@ class PlaceHoursRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final status = this.status;
@@ -306,9 +306,12 @@ class PlaceHoursRow extends StatelessWidget {
       children: [
         Icon(Icons.schedule, size: 20, color: color),
         const SizedBox(width: AppSpacing.sm),
-        Text(
-          status == OpenStatus.open ? s.placeOpenNow : s.placeClosed,
-          style: text.labelLarge?.copyWith(color: color),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 130),
+          child: Text(
+            status == OpenStatus.open ? s.placeOpenNow : s.placeClosed,
+            style: text.labelLarge?.copyWith(color: color),
+          ),
         ),
         const SizedBox(width: AppSpacing.md),
         Expanded(child: hoursText),
@@ -389,7 +392,7 @@ class PlaceLocationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final preview = mapPreview;
@@ -472,7 +475,7 @@ class PlaceActionBar extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: onAddToTrip,
             icon: const Icon(Icons.add_location_alt_outlined, size: 18),
-            label: Text(S.of(context).placeAddToTrip),
+            label: Text(AppLocalizations.of(context).placeAddToTrip),
             style: OutlinedButton.styleFrom(
               foregroundColor: accent,
               side: BorderSide(color: accent),

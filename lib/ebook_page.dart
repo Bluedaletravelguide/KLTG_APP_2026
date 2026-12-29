@@ -1,5 +1,6 @@
 // ignore_for_file: camel_case_types
 
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
@@ -51,7 +52,7 @@ class CardListWidget extends StatelessWidget {
                       const Icon(Icons.picture_as_pdf_outlined,
                           color: Colors.white),
                       const SizedBox(width: 12),
-                      const Text('PDF not available'),
+                      Flexible(child: Text(context.l10n.pdfUnavailable)),
                     ],
                   ),
                   backgroundColor: Colors.red[700],
@@ -62,7 +63,7 @@ class CardListWidget extends StatelessWidget {
                   ),
                   margin: const EdgeInsets.all(16),
                   action: SnackBarAction(
-                    label: 'Close',
+                    label: context.l10n.eventsClosePoster,
                     textColor: Colors.white,
                     onPressed: () {
                       ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -463,9 +464,9 @@ class CardItem extends StatelessWidget {
                             const SizedBox(width: 6),
                             // Shrinks with an ellipsis on narrow tiles or
                             // large system text instead of overflowing.
-                            const Flexible(
+                            Flexible(
                               child: Text(
-                                'Read Now',
+                                context.l10n.ebookReadNow,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -599,7 +600,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
             ),
           const SizedBox(height: 8),
           Text(
-            'Loading PDF...',
+            context.l10n.pdfLoading,
             style: TextStyle(color: palette.textSecondary, fontSize: 14),
           ),
         ],
@@ -615,7 +616,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           Icon(Icons.error_outline, size: 64, color: Colors.red[300]),
           const SizedBox(height: 16),
           Text(
-            'Error loading PDF',
+            context.l10n.pdfFailed,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,

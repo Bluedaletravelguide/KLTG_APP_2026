@@ -1,6 +1,6 @@
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -12,7 +12,8 @@ import 'package:kltheguide/features/passport/passport_view_model.dart';
 import 'package:kltheguide/features/passport/widgets/check_in_widgets.dart';
 import 'package:kltheguide/features/passport/widgets/partner_badge.dart';
 import 'package:kltheguide/features/passport/widgets/stamp_badge.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -83,7 +84,7 @@ class CheckInSheet extends StatelessWidget {
       return const SizedBox(
           height: 200, child: Center(child: CircularProgressIndicator()));
     }
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;
@@ -142,7 +143,7 @@ class CheckInSheet extends StatelessWidget {
                 style: text.headlineMedium?.copyWith(color: c.onSurface)),
           ),
           if (partner?.category != null)
-            Text(partner!.category!,
+            Text(categoryName(s, partner!.category!),
                 style: text.labelLarge?.copyWith(color: c.secondary)),
           if (inked) ...[
             const SizedBox(height: AppSpacing.xs),
@@ -155,7 +156,7 @@ class CheckInSheet extends StatelessWidget {
                     at == null
                         ? s.passportCollected
                         : s.passportCollectedOn(
-                            DateFormat('d MMMM y').format(stampCityTime(at))),
+                            AppFormats.longDate(s, stampCityTime(at))),
                     style: text.labelLarge?.copyWith(color: extra.success),
                   ),
                 ),

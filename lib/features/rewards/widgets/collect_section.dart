@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -9,7 +10,7 @@ import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/rewards/reward_format.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,7 +24,7 @@ class CollectSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final collectBy = claim.collectBy;
@@ -79,7 +80,7 @@ class ClaimCodeBox extends StatelessWidget {
 
   Future<void> _copy(BuildContext context) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final message = S.of(context).rewardsCodeCopied;
+    final message = AppLocalizations.of(context).rewardsCodeCopied;
     await Clipboard.setData(ClipboardData(text: code));
     messenger
       ?..hideCurrentSnackBar()
@@ -91,7 +92,7 @@ class ClaimCodeBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final style = AppTextStyles.monoMedium.copyWith(
       color: c.primary,
@@ -205,7 +206,7 @@ class OfficeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final muted = text.bodyMedium?.copyWith(color: c.onSurfaceVariant);
@@ -216,9 +217,9 @@ class OfficeCard extends StatelessWidget {
       );
     }
     final hours = [
-      if (office.weekdayHours case final h?) s.rewardsHoursWeekday(h),
-      if (office.saturdayHours case final h?) s.rewardsHoursSaturday(h),
-      if (office.sundayHours case final h?) s.rewardsHoursSunday(h),
+      if (office.weekdayHours case final h?) '${AppFormats.weekdayRange(s, 1, 5)} · $h',
+      if (office.saturdayHours case final h?) '${AppFormats.weekday(s, 6)} · $h',
+      if (office.sundayHours case final h?) '${AppFormats.weekday(s, 7)} · $h',
     ];
     final maps = _maps;
     final phone = office.phone;

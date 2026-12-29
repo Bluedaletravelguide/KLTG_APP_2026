@@ -1,3 +1,5 @@
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/basket_checkout_page.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -43,7 +45,7 @@ class _BasketPageState extends State<BasketPage> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          'Your Basket',
+          context.l10n.basketTitle,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -70,13 +72,13 @@ class _BasketPageState extends State<BasketPage> {
                     Icon(Icons.shopping_basket_outlined,
                         size: 56, color: palette.textSecondary),
                     const SizedBox(height: 14),
-                    Text('Your basket is empty.',
+                    Text(context.l10n.basketEmpty,
                         style: TextStyle(color: palette.textSecondary)),
                     const SizedBox(height: 16),
                     FilledButton.icon(
                       onPressed: () => Navigator.pop(context),
                       icon: const Icon(Icons.menu_book_outlined),
-                      label: const Text('Browse books'),
+                      label: Text(context.l10n.basketBrowse),
                       style: FilledButton.styleFrom(
                         backgroundColor: palette.accent,
                       ),
@@ -101,7 +103,7 @@ class _BasketPageState extends State<BasketPage> {
               FilledButton.icon(
                 onPressed: () => _checkout(items),
                 icon: const Icon(Icons.lock_outline),
-                label: const Text('Proceed to checkout'),
+                label: Text(context.l10n.basketCheckout),
                 style: FilledButton.styleFrom(
                   backgroundColor: palette.accent,
                   foregroundColor: Colors.white,
@@ -112,7 +114,7 @@ class _BasketPageState extends State<BasketPage> {
               OutlinedButton.icon(
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.arrow_back),
-                label: const Text('Continue shopping'),
+                label: Text(context.l10n.basketContinue),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: palette.accent,
                   side: BorderSide(color: palette.accent),
@@ -182,18 +184,18 @@ class _BasketRow extends StatelessWidget {
                           fontSize: 14,
                         )),
                     const SizedBox(height: 4),
-                    Text('${item.category} · ${item.stockQuantity} in stock',
+                    Text('${item.category} · ${context.l10n.printInStock(item.stockQuantity)}',
                         style: TextStyle(
                             color: palette.textSecondary, fontSize: 11)),
                     const SizedBox(height: 10),
                     Text(
-                        'Peninsular RM ${item.category == 'OtherBooks' ? '159.90' : '17.90'}',
+                        '${context.l10n.regionPeninsular} ${AppFormats.money(item.category == 'OtherBooks' ? 159.90 : 17.90)}',
                         style: TextStyle(
                             color: palette.accent,
                             fontSize: 13,
                             fontWeight: FontWeight.w800)),
                     Text(
-                      'East Malaysia RM ${item.category == 'OtherBooks' ? '179.90' : '22.90'}',
+                      '${context.l10n.regionEast} ${AppFormats.money(item.category == 'OtherBooks' ? 179.90 : 22.90)}',
                       style: TextStyle(
                           color: palette.accent,
                           fontSize: 12,
@@ -203,7 +205,7 @@ class _BasketRow extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'Remove from basket',
+                tooltip: context.l10n.basketRemove,
                 onPressed: onRemove,
                 icon: const Icon(Icons.delete_outline),
                 color: Colors.red.shade700,
@@ -213,10 +215,10 @@ class _BasketRow extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              const Text('Quantity'),
+              Flexible(child: Text(context.l10n.quantity)),
               const SizedBox(width: 10),
               IconButton(
-                tooltip: 'Decrease quantity',
+                tooltip: context.l10n.quantityDecrease,
                 onPressed: item.quantity > 1
                     ? () => onQuantityChanged(item.quantity - 1)
                     : null,
@@ -228,7 +230,7 @@ class _BasketRow extends StatelessWidget {
                 child: Text('${item.quantity}', textAlign: TextAlign.center),
               ),
               IconButton(
-                tooltip: 'Increase quantity',
+                tooltip: context.l10n.quantityIncrease,
                 onPressed: item.quantity < item.stockQuantity
                     ? () => onQuantityChanged(item.quantity + 1)
                     : null,

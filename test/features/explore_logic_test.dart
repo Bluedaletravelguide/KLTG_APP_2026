@@ -17,7 +17,7 @@ import 'package:kltheguide/features/explore/explore_catalog.dart';
 import 'package:kltheguide/features/explore/explore_page.dart';
 import 'package:kltheguide/features/explore/explore_view_model.dart';
 import 'package:kltheguide/features/explore/widgets/explore_grid.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -226,6 +226,28 @@ void main() {
       vm.dispose();
     });
 
+    test('language change: the shown chip reloads now, others when shown',
+        () async {
+      final vm = ExploreViewModel(
+        repository: repo,
+        initial: const ExploreTarget(ExploreTab.stay, chipId: 'bh'),
+      );
+      await repo.answer('appStay_bh', [_place('A')]);
+      vm.selectChip('h');
+      await repo.answer('appStay_h', [_place('B')]);
+
+      vm.languageChanged();
+      expect(repo.requested, ['appStay_bh', 'appStay_h', 'appStay_h']);
+      expect(vm.grid.entries.single.item.title, 'B'); // kept meanwhile
+      await repo.answer('appStay_h', [_place('B2')]);
+      expect(vm.grid.entries.single.item.title, 'B2');
+
+      vm.selectChip('bh');
+      expect(repo.requested.last, 'appStay_bh');
+      expect(vm.grid.status, ExploreGridStatus.loading);
+      vm.dispose();
+    });
+
     test('unknown chip falls back to the default chip', () {
       final vm = ExploreViewModel(
         repository: repo,
@@ -302,12 +324,12 @@ void main() {
           value: repo,
           child: MaterialApp(
             localizationsDelegates: const [
-              S.delegate,
+              AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            supportedLocales: S.delegate.supportedLocales,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: MediaQuery.withClampedTextScaling(
               minScaleFactor: textScale,
               maxScaleFactor: textScale,

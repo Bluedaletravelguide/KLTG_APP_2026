@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -10,7 +11,7 @@ import 'package:kltheguide/features/rewards/rewards_view_model.dart';
 import 'package:kltheguide/features/rewards/widgets/gift_box.dart';
 import 'package:kltheguide/features/rewards/widgets/redeem_sheet.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_button.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// A live tier (design: docs/design/rewards/14_rewards.html): the big hero
@@ -24,7 +25,7 @@ class TierCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<RewardsViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final text = AppTextStyles.textTheme;
     const white = BrandConfig.onNavy;
     final soft = AppColors.light.primaryContainer;
@@ -104,7 +105,7 @@ class TierCard extends StatelessWidget {
           RewardButton(reward: reward),
           const SizedBox(height: AppSpacing.sm),
           if (isHero)
-            Text(s.rewardsSmallPrint(BrandConfig.appName),
+            Text(s.rewardsSmallPrint(AppConfig.appName),
                 textAlign: TextAlign.center,
                 style: text.labelMedium?.copyWith(color: soft)),
           Center(

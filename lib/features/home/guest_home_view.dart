@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -13,7 +14,7 @@ import 'package:kltheguide/features/quiz/widgets/home_quiz_card.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
 import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Home for guests (design: docs/design/home/06_home_guest.html): skyline
@@ -39,7 +40,7 @@ class GuestHomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<HomeViewModel>();
     final events = context.watch<WeeklyEventsViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final shell = context.read<ShellViewModel>();
 
     // Every sign-in entry point opens the Sign In screen.
@@ -86,14 +87,14 @@ class GuestHomeView extends StatelessWidget {
             GuestPreviewGrid(items: [
               GuestPreviewItem(
                 icon: Icons.explore,
-                title: s.exploreKL,
+                title: s.cityExplore(AppConfig.cityShort),
                 status: s.guestOpenForGuests,
                 locked: false,
                 onTap: () => shell.openExplore(ExploreCategory.exploreKl),
               ),
               GuestPreviewItem(
                 icon: Icons.quiz,
-                title: s.guestDailyQuiz,
+                title: s.guestDailyQuiz(AppConfig.cityShort),
                 // The quiz isn't built yet, for members either.
                 status: s.profileComingSoon,
                 locked: true,

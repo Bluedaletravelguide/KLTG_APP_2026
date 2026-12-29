@@ -56,8 +56,12 @@ class Place {
   String get area => shortLocationOf(location);
 
   /// Hero chip: "Sub-category · Area", leaving out what is unknown.
-  String get chipLabel => [
-        if (subCategory.isNotEmpty) subCategory else if (category.isNotEmpty) category,
+  /// [categoryName] gives [category] in the app's language.
+  String chipLabel(String Function(String category) categoryName) => [
+        if (subCategory.isNotEmpty)
+          subCategory
+        else if (category.isNotEmpty)
+          categoryName(category),
         if (area.isNotEmpty) area,
       ].join(' · ');
 

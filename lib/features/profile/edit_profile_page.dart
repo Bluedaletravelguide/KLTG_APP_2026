@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -7,7 +8,7 @@ import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/profile_options.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/profile/edit_profile_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Edit profile: display name, age group, country (and state for
@@ -42,10 +43,10 @@ Color _cardColor(ColorScheme c) => c.brightness == Brightness.dark
 Color _accent(ColorScheme c) =>
     c.brightness == Brightness.dark ? c.primary : BrandConfig.navy;
 
-String ageGroupLabel(S s, String key) =>
+String ageGroupLabel(AppLocalizations s, String key) =>
     key == 'below_18' ? s.profileAgeBelow18 : kProfileAgeGroups[key] ?? key;
 
-String interestLabel(S s, String key) => switch (key) {
+String interestLabel(AppLocalizations s, String key) => switch (key) {
       'food' => s.profileInterestFood,
       'shopping' => s.profileInterestShopping,
       'attractions' => s.profileInterestAttractions,
@@ -82,7 +83,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final vm = context.watch<EditProfileViewModel>();
@@ -187,7 +188,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               secondary: Icon(Icons.mail_outline, color: _accent(c)),
-              title: Text(s.profileNewsletter, style: text.titleMedium),
+              title: Text(s.profileNewsletter(AppConfig.cityShort), style: text.titleMedium),
               value: vm.newsletter,
               onChanged: vm.setNewsletter,
             ),
@@ -343,7 +344,7 @@ class _CountrySheetState extends State<_CountrySheet> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final q = _query.trim().toLowerCase();
     final List<String> items;

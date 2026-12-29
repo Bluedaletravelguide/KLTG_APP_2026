@@ -59,7 +59,11 @@ class PassportPanel extends StatelessWidget {
                 Expanded(child: child),
                 if (trailing != null && !below) ...[
                   const SizedBox(width: AppSpacing.md),
-                  trailing!,
+                  // A long label wraps instead of squeezing out the text.
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 140),
+                    child: trailing,
+                  ),
                 ],
               ],
             ),

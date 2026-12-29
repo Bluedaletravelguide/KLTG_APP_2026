@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -47,6 +48,7 @@ class _FakeBannerState extends State<_FakeBanner> {
 /// button height + 16, and the Travel Buddy button floating bottom-right.
 Widget _home({required double bannerTop, required bool bannerIsLast}) {
   return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
     theme: AppTheme.light,
     builder: (context, child) => AdOverlapScope(child: child!),
     home: Builder(builder: (context) {

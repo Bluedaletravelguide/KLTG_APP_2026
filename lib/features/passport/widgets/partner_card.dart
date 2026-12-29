@@ -6,7 +6,8 @@ import 'package:kltheguide/data/models/stamp_place.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/passport/widgets/partner_badge.dart';
 import 'package:kltheguide/features/passport/widgets/stamp_badge.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// One partner in the badges grid.
 class PartnerCard extends StatelessWidget {
@@ -31,7 +32,7 @@ class PartnerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final earned = place.isCollected && !waitsForPop;
@@ -43,11 +44,11 @@ class PartnerCard extends StatelessWidget {
       onTap: onTap,
       semanticLabel: [
         place.name,
-        if (place.category != null) place.category!,
+        if (place.category != null) categoryName(s, place.category!),
         if (!earned)
           s.passportLocked
         else if (at != null)
-          s.passportCollectedOn(stampDateLabel(at))
+          s.passportCollectedOn(stampDateLabel(s, at))
         else
           s.passportCollected,
       ].join(', '),
@@ -83,7 +84,7 @@ class PartnerCard extends StatelessWidget {
             ),
             if (place.category != null)
               Text(
-                place.category!,
+                categoryName(s, place.category!),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

@@ -5,10 +5,30 @@ import 'package:flutter/material.dart';
 abstract final class AppFonts {
   static const sans = 'PlusJakartaSans';
   static const mono = 'JetBrainsMono';
+
+  /// The bundled fonts only have Latin letters (the mono one also has
+  /// Cyrillic). For any other script the text falls back to these fonts of
+  /// the phone, and after them to whatever the system has for it.
+  /// Android: Noto; iOS: PingFang and the Sangam MN / Thonburi families.
+  static const fallback = <String>[
+    'Roboto',
+    'Noto Sans',
+    'Noto Sans SC',
+    'Noto Sans CJK SC',
+    'PingFang SC',
+    'Noto Sans Tamil',
+    'Tamil Sangam MN',
+    'Noto Sans Devanagari',
+    'Kohinoor Devanagari',
+    'Noto Sans Thai',
+    'Thonburi',
+    'sans-serif',
+  ];
 }
 
 TextStyle _sans(double size, double line, FontWeight weight, [double spacing = 0]) => TextStyle(
       fontFamily: AppFonts.sans,
+      fontFamilyFallback: AppFonts.fallback,
       fontSize: size,
       height: line / size,
       fontWeight: weight,
@@ -46,6 +66,7 @@ abstract final class AppTextStyles {
   /// mono-md: voucher codes, stamp dates, point counters.
   static const monoMedium = TextStyle(
     fontFamily: AppFonts.mono,
+    fontFamilyFallback: AppFonts.fallback,
     fontSize: 14,
     height: 20 / 14,
     fontWeight: FontWeight.w600,

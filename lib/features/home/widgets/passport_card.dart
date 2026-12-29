@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
@@ -5,7 +6,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Passport figures for the member card.
 class PassportSummary {
@@ -102,9 +103,11 @@ class _Title extends StatelessWidget {
       children: [
         const Icon(Icons.approval, size: 20, color: BrandConfig.orange),
         const SizedBox(width: AppSpacing.sm),
-        Text('KL Passport',
-            style: AppTextStyles.textTheme.titleMedium
-                ?.copyWith(color: BrandConfig.onNavy)),
+        Flexible(
+          child: Text(AppConfig.passportName,
+              style: AppTextStyles.textTheme.titleMedium
+                  ?.copyWith(color: BrandConfig.onNavy)),
+        ),
       ],
     );
   }
@@ -137,7 +140,7 @@ class _MemberContent extends StatelessWidget {
                   color: extra.accent,
                   borderRadius: BorderRadius.circular(AppRadius.full),
                 ),
-                child: Text('${summary.points} pts',
+                child: Text(context.l10n.passportPoints(summary.points!),
                     style: AppTextStyles.monoMedium
                         .copyWith(color: extra.onAccent)),
               ),
@@ -152,7 +155,7 @@ class _MemberContent extends StatelessWidget {
             if (summary.stamps != null) ...[
               Expanded(
                 flex: stacked ? 4 : 3,
-                child: _Stat(label: 'Stamps', value: '${summary.stamps}'),
+                child: _Stat(label: context.l10n.passportStamps, value: '${summary.stamps}'),
               ),
             ],
             if (summary.stamps != null && summary.quizDaysPlayed != null)
@@ -161,7 +164,7 @@ class _MemberContent extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: _Stat(
-                  label: S.of(context).quizThisWeek,
+                  label: AppLocalizations.of(context).quizThisWeek,
                   value: '${summary.quizDaysPlayed}/7',
                 ),
               ),
@@ -236,12 +239,12 @@ class _OpenTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Open',
+                Text(context.l10n.passportCardOpen,
                     style: text.labelMedium
                         ?.copyWith(color: AppColors.light.primaryContainer)),
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text('Passport',
+                  child: Text(context.l10n.tabPassport,
                       maxLines: 1,
                       style: text.labelLarge
                           ?.copyWith(color: BrandConfig.onNavy)),
@@ -289,8 +292,7 @@ class _GuestContent extends StatelessWidget {
         const _Title(),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Collect stamps and points as you explore Kuala Lumpur. '
-          'Create a free account to start your passport.',
+          context.l10n.passportCardGuest(AppConfig.cityFull),
           style: text.bodyMedium
               ?.copyWith(color: AppColors.light.primaryContainer),
         ),
@@ -304,7 +306,7 @@ class _GuestContent extends StatelessWidget {
             shape: const StadiumBorder(),
             textStyle: text.labelLarge,
           ),
-          child: const Text('Sign up free'),
+          child: Text(context.l10n.passportCardSignUp),
         ),
       ],
     );

@@ -7,7 +7,7 @@ import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/rewards/reward_format.dart';
 import 'package:kltheguide/features/rewards/rewards_view_model.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The T&C, from the confirm sheet.
@@ -30,7 +30,7 @@ class RewardTermsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     return Padding(
@@ -143,7 +143,7 @@ class _RedeemSheetState extends State<RedeemSheet> {
     if (result != null) _close(result);
   }
 
-  String _failureText(S s, RedeemFailure failure) => switch (failure.problem) {
+  String _failureText(AppLocalizations s, RedeemFailure failure) => switch (failure.problem) {
         RedeemProblem.notEnoughPoints => failure.pointsNeeded == null
             ? s.rewardsNotEnoughPlain
             : s.rewardsNotEnough(failure.pointsNeeded!),
@@ -158,7 +158,7 @@ class _RedeemSheetState extends State<RedeemSheet> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<RewardsViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;

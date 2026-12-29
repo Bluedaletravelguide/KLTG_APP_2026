@@ -1,12 +1,13 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/url_service.dart';
 
 /// Shared building blocks of the auth screens (designs:
@@ -67,7 +68,7 @@ class AuthBackButton extends StatelessWidget {
       alignment: AlignmentDirectional.centerStart,
       child: Semantics(
         button: true,
-        label: S.of(context).authBack,
+        label: AppLocalizations.of(context).authBack,
         excludeSemantics: true,
         child: Container(
           width: AppSpacing.minTouch,
@@ -268,7 +269,7 @@ class PasswordVisibilityButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return IconButton(
       onPressed: onToggle,
       tooltip: obscured ? s.authShowPassword : s.authHidePassword,
@@ -471,7 +472,7 @@ class AuthOrDivider extends StatelessWidget {
         children: [
           line,
           const SizedBox(width: AppSpacing.md),
-          Text(S.of(context).authOr,
+          Text(AppLocalizations.of(context).authOr,
               style: AppTextStyles.textTheme.labelMedium
                   ?.copyWith(color: c.onSurfaceVariant)),
           const SizedBox(width: AppSpacing.md),
@@ -505,7 +506,7 @@ class _AuthLegalTextState extends State<AuthLegalText> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final style =
         AppTextStyles.textTheme.labelMedium?.copyWith(color: c.onSurfaceVariant);
@@ -514,7 +515,7 @@ class _AuthLegalTextState extends State<AuthLegalText> {
     // whatever the word order of the language.
     const termsMarker = '\u0001';
     const privacyMarker = '\u0002';
-    final full = s.authLegal(BrandConfig.companyName, termsMarker, privacyMarker);
+    final full = s.authLegal(AppConfig.companyName, termsMarker, privacyMarker);
 
     InlineSpan link(String label, String url, TapGestureRecognizer recognizer) {
       if (url.isEmpty) return TextSpan(text: label);
@@ -566,7 +567,7 @@ class ComingSoonChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.full),
       ),
       child: Text(
-        S.of(context).profileComingSoon,
+        AppLocalizations.of(context).profileComingSoon,
         style: AppTextStyles.textTheme.labelSmall
             ?.copyWith(color: c.onSecondaryContainer),
       ),
@@ -575,7 +576,7 @@ class ComingSoonChip extends StatelessWidget {
 }
 
 /// The message to show for [failure], localized for the known cases.
-String authFailureText(S s, AuthFailure failure) => switch (failure.kind) {
+String authFailureText(AppLocalizations s, AuthFailure failure) => switch (failure.kind) {
       AuthFailureKind.emailTaken => s.authEmailTaken,
       AuthFailureKind.wrongCredentials => s.authWrongCredentials,
       AuthFailureKind.usesGoogle => s.authUsesGoogle,

@@ -11,7 +11,7 @@ import 'package:kltheguide/data/repositories/auth_repository.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/profile/edit_profile_page.dart';
 import 'package:kltheguide/features/profile/edit_profile_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 Member _member({
@@ -188,12 +188,12 @@ void main() {
       value: auth,
       child: MaterialApp(
         localizationsDelegates: const [
-          S.delegate,
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () async =>

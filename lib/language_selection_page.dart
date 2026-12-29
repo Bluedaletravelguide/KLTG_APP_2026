@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
-import 'package:kltheguide/main.dart';
+import 'package:kltheguide/features/language/locale_view_model.dart';
+import 'package:provider/provider.dart';
 import 'widgets/content_safe_area.dart';
 
 class LanguageSelectionPage extends StatelessWidget {
@@ -21,7 +22,7 @@ class LanguageSelectionPage extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).pickALanguage,
+          AppLocalizations.of(context).pickALanguage,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -52,7 +53,7 @@ class LanguageSelectionPage extends StatelessWidget {
               final isSelected = language.code == currentCode;
 
               return ListTile(
-                leading: Text(language.flag, style: const TextStyle(fontSize: 24)),
+
                 title: Text(
                   language.nativeName,
                   style: TextStyle(
@@ -72,7 +73,7 @@ class LanguageSelectionPage extends StatelessWidget {
                 selected: isSelected,
                 selectedTileColor: palette.accent.withValues(alpha: 0.1),
                 onTap: () {
-                  MyApp.setLocale(context, language.locale);
+                  context.read<LocaleViewModel>().choose(language);
 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(

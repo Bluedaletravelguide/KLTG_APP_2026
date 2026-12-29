@@ -3,7 +3,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// "Please verify your email — check your inbox" on the member Home, for
@@ -21,7 +21,7 @@ class VerifyEmailBanner extends StatelessWidget {
     ..showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _resend(BuildContext context) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final (outcome, message) =
         await context.read<AuthViewModel>().resendVerification();
@@ -38,7 +38,7 @@ class VerifyEmailBanner extends StatelessWidget {
   }
 
   Future<void> _check(BuildContext context) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final (outcome, message) =
         await context.read<AuthViewModel>().checkEmailVerified();
@@ -56,7 +56,7 @@ class VerifyEmailBanner extends StatelessWidget {
     final auth = context.watch<AuthViewModel>();
     if (!auth.showVerifyBanner) return const SizedBox.shrink();
 
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final resending = auth.isResendingVerification;

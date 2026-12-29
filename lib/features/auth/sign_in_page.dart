@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -11,7 +12,7 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/create_account_page.dart';
 import 'package:kltheguide/features/auth/google_sign_in_button.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Sign In (design: docs/design/auth/03_sign_in.html): hero, what members
@@ -54,7 +55,7 @@ class _SignInPageState extends State<SignInPage> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final auth = context.watch<AuthViewModel>();
     final failure = _tried && !auth.isLoading ? auth.failure : null;
@@ -137,7 +138,7 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final text = AppTextStyles.textTheme;
     final top = MediaQuery.paddingOf(context).top;
 
@@ -185,12 +186,12 @@ class _Hero extends StatelessWidget {
                   const SizedBox(height: AppSpacing.xs),
                   Semantics(
                     header: true,
-                    child: Text(s.authSignInTitle(BrandConfig.appName),
+                    child: Text(s.authSignInTitle(AppConfig.appName),
                         style: text.headlineLarge
                             ?.copyWith(color: BrandConfig.onNavy)),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(s.authSignInSubtitle(BrandConfig.cityShortName),
+                  Text(s.authSignInSubtitle(AppConfig.cityShort),
                       style: text.bodyMedium
                           ?.copyWith(color: AppColors.light.primaryContainer)),
                 ],
@@ -208,10 +209,10 @@ class _Benefits extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
-    const city = BrandConfig.cityShortName;
+    const city = AppConfig.cityShort;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -322,7 +323,7 @@ class _AppleButton extends StatelessWidget {
     return FilledButton.icon(
       onPressed: onPressed,
       icon: const Icon(Icons.apple, size: 20),
-      label: Text(S.of(context).authSignInWithApple),
+      label: Text(AppLocalizations.of(context).authSignInWithApple),
       style: FilledButton.styleFrom(
         backgroundColor: c.inverseSurface,
         foregroundColor: c.onInverseSurface,

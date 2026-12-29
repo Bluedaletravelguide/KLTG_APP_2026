@@ -3,6 +3,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
+import 'package:kltheguide/core/widgets/language_reload.dart';
 import 'package:kltheguide/data/models/reward.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
@@ -12,7 +13,7 @@ import 'package:kltheguide/features/rewards/rewards_view_model.dart';
 import 'package:kltheguide/features/rewards/widgets/collect_section.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
 import 'package:kltheguide/features/rewards/widgets/voucher_card.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The member's redeemed vouchers, newest first (design:
@@ -46,7 +47,7 @@ class _MyVouchersView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<MyVouchersViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vouchers = vm.vouchers;
 
     final children = <Widget>[
@@ -77,16 +78,19 @@ class _MyVouchersView extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.tokenColors.surface,
       appBar: rewardAppBar(context, s.rewardsMyVouchers),
-      body: RefreshIndicator(
-        onRefresh: vm.load,
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-              AppSpacing.page,
-              AppSpacing.lg,
-              AppSpacing.page,
-              AppSpacing.section + MediaQuery.paddingOf(context).bottom),
-          children: children,
+      body: LanguageReload(
+        onChanged: vm.load,
+        child: RefreshIndicator(
+          onRefresh: vm.load,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+                AppSpacing.page,
+                AppSpacing.lg,
+                AppSpacing.page,
+                AppSpacing.section + MediaQuery.paddingOf(context).bottom),
+            children: children,
+          ),
         ),
       ),
     );
@@ -101,7 +105,7 @@ class _ClaimCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;
@@ -262,7 +266,7 @@ class ClaimPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: context.tokenColors.surface,
-        appBar: rewardAppBar(context, S.of(context).rewardsOfficeDetails),
+        appBar: rewardAppBar(context, AppLocalizations.of(context).rewardsOfficeDetails),
         body: ListView(
           padding: EdgeInsets.fromLTRB(
               AppSpacing.page,

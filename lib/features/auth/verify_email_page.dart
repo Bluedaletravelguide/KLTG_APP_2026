@@ -8,7 +8,7 @@ import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/verify_email_view_model.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// "Verify your email", shown after an email sign-up and before Welcome
@@ -84,7 +84,7 @@ class _VerifyEmailViewState extends State<_VerifyEmailView> {
   }
 
   Future<void> _resend() async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final (outcome, message) = await _vm.resend();
     final text = switch (outcome) {
@@ -108,7 +108,7 @@ class _VerifyEmailViewState extends State<_VerifyEmailView> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final vm = context.watch<VerifyEmailViewModel>();

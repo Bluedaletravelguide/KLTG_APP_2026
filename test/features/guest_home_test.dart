@@ -11,7 +11,7 @@ import 'package:kltheguide/data/services/api_exception.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/sign_in_sheet.dart';
 import 'package:kltheguide/features/home/widgets/guest_home_sections.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 const _member = Member(
@@ -46,12 +46,12 @@ Widget _app(AuthViewModel auth, Widget child,
       value: auth,
       child: MaterialApp(
         localizationsDelegates: const [
-          S.delegate,
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: MediaQuery.withClampedTextScaling(
           minScaleFactor: textScale,
           maxScaleFactor: textScale,

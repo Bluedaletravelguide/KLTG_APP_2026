@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -21,6 +22,7 @@ class UrlService {
     final digits = number.replaceAll(RegExp(r'[^0-9+]'), '');
     if (digits.isEmpty) return;
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final l10n = context.l10n;
     final uri = Uri(scheme: 'tel', path: digits);
     var opened = false;
     try {
@@ -33,8 +35,7 @@ class UrlService {
     messenger
       ?..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
-        content: Text(
-            "Calling isn't available on this device. Number copied: ${number.trim()}"),
+        content: Text(l10n.callUnavailable(number.trim())),
       ));
   }
 }

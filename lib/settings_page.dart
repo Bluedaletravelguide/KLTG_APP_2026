@@ -2,7 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:kltheguide/data/services/analytics_service.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
 import 'package:kltheguide/language_selection_page.dart';
@@ -202,7 +202,7 @@ class _SettingsPageState extends State<SettingsPage> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).settings,
+          AppLocalizations.of(context).settings,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -220,14 +220,14 @@ class _SettingsPageState extends State<SettingsPage> {
             child: ListTile(
               leading: Icon(Icons.language, color: palette.accent),
               title: Text(
-                S.of(context).language,
+                AppLocalizations.of(context).language,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: palette.textPrimary,
                 ),
               ),
               subtitle: Text(
-                '${currentLanguage.flag}  ${currentLanguage.nativeName}',
+                currentLanguage.nativeName,
                 style: TextStyle(color: palette.textSecondary),
               ),
               trailing: Icon(Icons.chevron_right, color: palette.textSecondary),
@@ -238,7 +238,7 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const SizedBox(height: 24),
-          _sectionLabel(S.current.appearance, palette),
+          _sectionLabel(CurrentLanguage.l10n.appearance, palette),
           _sectionCard(
             palette,
             child: Padding(
@@ -251,7 +251,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       Icon(Icons.dark_mode_outlined, color: palette.accent),
                       const SizedBox(width: 12),
                       Text(
-                        S.current.appearance,
+                        CurrentLanguage.l10n.appearance,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -266,7 +266,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       _themeOption(
                         mode: ThemeMode.light,
                         icon: Icons.light_mode_outlined,
-                        label: S.current.light,
+                        label: CurrentLanguage.l10n.light,
                         current: currentThemeMode,
                         palette: palette,
                       ),
@@ -274,7 +274,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       _themeOption(
                         mode: ThemeMode.dark,
                         icon: Icons.dark_mode_outlined,
-                        label: S.current.dark,
+                        label: CurrentLanguage.l10n.dark,
                         current: currentThemeMode,
                         palette: palette,
                       ),
@@ -290,7 +290,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    S.current.accentColor,
+                    CurrentLanguage.l10n.accentColor,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -316,21 +316,21 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           ),
           const SizedBox(height: 24),
-          _sectionLabel(S.current.notifications, palette),
+          _sectionLabel(CurrentLanguage.l10n.notifications, palette),
           _sectionCard(
             palette,
             child: SwitchListTile(
               secondary:
                   Icon(Icons.notifications_outlined, color: palette.accent),
               title: Text(
-                S.current.promotionalPopups,
+                CurrentLanguage.l10n.promotionalPopups,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: palette.textPrimary,
                 ),
               ),
               subtitle: Text(
-                S.current.showAdsAndVoucher,
+                CurrentLanguage.l10n.showAdsAndVoucher,
                 style: TextStyle(color: palette.textSecondary),
               ),
               activeThumbColor: palette.accent,
@@ -349,14 +349,14 @@ class _SettingsPageState extends State<SettingsPage> {
             child: SwitchListTile(
               secondary: Icon(Icons.campaign_outlined, color: palette.accent),
               title: Text(
-                S.current.pushNotification,
+                CurrentLanguage.l10n.pushNotification,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: palette.textPrimary,
                 ),
               ),
               subtitle: Text(
-                S.current.getAlertForNew,
+                CurrentLanguage.l10n.getAlertForNew,
                 style: TextStyle(color: palette.textSecondary),
               ),
               activeThumbColor: palette.accent,

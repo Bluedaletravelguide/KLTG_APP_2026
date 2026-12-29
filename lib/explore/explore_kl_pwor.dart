@@ -8,7 +8,7 @@ import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import '../generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import '../widgets/content_safe_area.dart';
 
@@ -66,10 +66,10 @@ class _ExploreKL_PWOR2State extends State<ExploreKL_PWOR2> {
                 indicatorColor: palette.accent,
                 indicatorWeight: 3,
                 tabs: [
-                  Tab(text: S.of(context).muslim),
-                  Tab(text: S.of(context).buddhistTao),
-                  Tab(text: S.of(context).hindu),
-                  Tab(text: S.of(context).others),
+                  Tab(text: AppLocalizations.of(context).muslim),
+                  Tab(text: AppLocalizations.of(context).buddhistTao),
+                  Tab(text: AppLocalizations.of(context).hindu),
+                  Tab(text: AppLocalizations.of(context).others),
                 ],
                 labelColor: palette.textPrimary,
                 unselectedLabelColor: palette.textSecondary,
@@ -85,7 +85,7 @@ class _ExploreKL_PWOR2State extends State<ExploreKL_PWOR2> {
             ),
           ),
           title: Text(
-            S.of(context).placesOfWorship,
+            AppLocalizations.of(context).placesOfWorship,
             style: TextStyle(
               fontFamily: 'Raleway',
               fontWeight: FontWeight.w800,
@@ -139,23 +139,23 @@ class MyList2 extends StatelessWidget {
             details: [
               ContentDetail(
                 icon: Icons.location_on,
-                label: S.of(context).location,
+                label: AppLocalizations.of(context).location,
                 value: item.location,
               ),
               ContentDetail(
                 icon: Icons.access_time,
-                label: S.of(context).operatingHours,
+                label: AppLocalizations.of(context).operatingHours,
                 value: item.hours,
               ),
               ContentDetail(
                 icon: Icons.phone,
-                label: S.of(context).contact,
+                label: AppLocalizations.of(context).contact,
                 value: item.contact,
                 onTap: () => UrlService.callPhone(context, item.contact),
               ),
               ContentDetail(
                 icon: Icons.language,
-                label: S.of(context).website,
+                label: AppLocalizations.of(context).website,
                 value: item.website,
                 onTap: () => UrlService.launchURL(item.website),
               ),

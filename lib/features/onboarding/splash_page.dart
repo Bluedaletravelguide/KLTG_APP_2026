@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/features/onboarding/onboarding_page.dart';
 import 'package:kltheguide/features/onboarding/widgets/songket_pattern.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/l10n/app_languages.dart';
-import 'package:kltheguide/language_selection_page.dart';
+import 'package:kltheguide/features/language/language_page.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 
 /// "Begin your KL journey" (design: docs/design/auth/01_splash.html),
@@ -42,7 +43,7 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final text = AppTextStyles.textTheme;
     final language =
         languageForCode(Localizations.localeOf(context).languageCode);
@@ -76,9 +77,7 @@ class _SplashPageState extends State<SplashPage> {
                           alignment: AlignmentDirectional.centerEnd,
                           child: TextButton.icon(
                             onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const LanguageSelectionPage(),
-                              ),
+                              LanguagePage.route(),
                             ),
                             icon: const Icon(Icons.language, size: 18),
                             label: Text(
@@ -106,7 +105,7 @@ class _SplashPageState extends State<SplashPage> {
                                   Semantics(
                                     header: true,
                                     child: Text(
-                                      BrandConfig.appName,
+                                      AppConfig.appName,
                                       textAlign: TextAlign.center,
                                       style: text.displayMedium?.copyWith(
                                           color: BrandConfig.onNavy),
@@ -117,7 +116,7 @@ class _SplashPageState extends State<SplashPage> {
                                     constraints:
                                         const BoxConstraints(maxWidth: 320),
                                     child: Text(
-                                      s.splashTagline(BrandConfig.cityName),
+                                      s.splashTagline(AppConfig.cityFull),
                                       textAlign: TextAlign.center,
                                       style: text.bodyLarge
                                           ?.copyWith(color: onNavyMuted),
@@ -143,7 +142,7 @@ class _SplashPageState extends State<SplashPage> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  s.splashBegin(BrandConfig.cityShortName),
+                                  s.splashBegin(AppConfig.cityShort),
                                   textAlign: TextAlign.center,
                                 ),
                               ),
@@ -154,7 +153,7 @@ class _SplashPageState extends State<SplashPage> {
                         ),
                         const SizedBox(height: AppSpacing.lg),
                         Text(
-                          BrandConfig.website,
+                          AppConfig.website,
                           textAlign: TextAlign.center,
                           style: text.labelMedium?.copyWith(
                               color: onNavyMuted.withValues(alpha: 0.8)),
@@ -198,7 +197,7 @@ class _LogoTile extends StatelessWidget {
       child: Image.asset(
         BrandConfig.logo,
         fit: BoxFit.contain,
-        semanticLabel: BrandConfig.appName,
+        semanticLabel: AppConfig.appName,
       ),
     );
   }

@@ -4,7 +4,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 // Building blocks shared by Profile and Settings (design:
 // docs/design/profile/18_profile.html).
@@ -47,7 +47,7 @@ class ProfileTopBar extends StatelessWidget {
                 shadowColor: c.shadow.withValues(alpha: 0.3),
                 child: IconButton(
                   icon: Icon(Icons.arrow_back, size: 20, color: c.onSurface),
-                  tooltip: S.of(context).placeBack,
+                  tooltip: AppLocalizations.of(context).placeBack,
                   onPressed: () => Navigator.of(context).maybePop(),
                   constraints: const BoxConstraints.tightFor(
                       width: AppSpacing.minTouch, height: AppSpacing.minTouch),

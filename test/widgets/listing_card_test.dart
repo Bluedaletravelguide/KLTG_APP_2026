@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/trip_planner_service.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
 
 Widget _wrap(Widget child) {
   return MaterialApp(
-    supportedLocales: S.delegate.supportedLocales,
+    supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: const [
-      S.delegate,
+      AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,
       GlobalCupertinoLocalizations.delegate,
@@ -32,7 +32,7 @@ void main() {
     )));
     await tester.pump();
 
-    expect(find.text('Add to Trip'), findsNothing);
+    expect(find.text('Add to trip'), findsNothing);
   });
 
   testWidgets('tapping Add to Trip with no existing days creates Day 1 and confirms',
@@ -44,9 +44,9 @@ void main() {
     )));
     await tester.pump();
 
-    expect(find.text('Add to Trip'), findsOneWidget);
+    expect(find.text('Add to trip'), findsOneWidget);
 
-    await tester.tap(find.text('Add to Trip'));
+    await tester.tap(find.text('Add to trip'));
     await tester.pump();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -67,13 +67,13 @@ void main() {
     )));
     await tester.pump();
 
-    await tester.tap(find.text('Add to Trip'));
+    await tester.tap(find.text('Add to trip'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('Add to which day?'), findsOneWidget);
     expect(find.text('Day 1'), findsOneWidget);
-    expect(find.text('New Day'), findsOneWidget);
+    expect(find.text('New day'), findsOneWidget);
   });
 
   testWidgets('always shows a Share button, even with no category set', (tester) async {

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kltheguide/about_us.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/theme/app_theme.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -30,9 +30,9 @@ Future<void> _pump(WidgetTester tester, {required bool dark}) async {
     theme: AppTheme.light,
     darkTheme: AppTheme.dark,
     themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    supportedLocales: S.delegate.supportedLocales,
+    supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: const [
-      S.delegate,
+      AppLocalizations.delegate,
       GlobalMaterialLocalizations.delegate,
       GlobalWidgetsLocalizations.delegate,
       GlobalCupertinoLocalizations.delegate,

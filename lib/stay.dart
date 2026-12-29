@@ -6,7 +6,7 @@ import 'package:kltheguide/models/listing_item.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'widgets/content_safe_area.dart';
 
@@ -31,7 +31,7 @@ class _StayState extends State<Stay> {
           elevation: 0,
           iconTheme: IconThemeData(color: palette.accent),
           title: Text(
-            S.of(context).placesToStay,
+            AppLocalizations.of(context).placesToStay,
             style: TextStyle(
               fontFamily: 'Raleway',
               fontWeight: FontWeight.w800,
@@ -60,10 +60,10 @@ class _StayState extends State<Stay> {
                   fontSize: 14,
                 ),
                 tabs: [
-                  Tab(text: S.of(context).topPlacesToStay),
-                  Tab(text: S.of(context).hotels),
-                  Tab(text: S.of(context).budgetHotels),
-                  Tab(text: S.of(context).backpackersLodge),
+                  Tab(text: AppLocalizations.of(context).topPlacesToStay),
+                  Tab(text: AppLocalizations.of(context).hotels),
+                  Tab(text: AppLocalizations.of(context).budgetHotels),
+                  Tab(text: AppLocalizations.of(context).backpackersLodge),
                 ],
               ),
             ),

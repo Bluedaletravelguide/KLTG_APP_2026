@@ -143,6 +143,19 @@ class ExploreViewModel extends ChangeNotifier {
   /// Same as [refresh]; for the error view's button.
   Future<void> retry() => refresh();
 
+  /// Asks the server again in the new language: now for the selected chip,
+  /// and for the others when they are next shown.
+  void languageChanged() {
+    final shown = {for (final source in _chip.sources) source.id};
+    _sources.removeWhere((id, state) {
+      if (shown.contains(id)) return false;
+      state.sub?.cancel();
+      if (!state.finished.isCompleted) state.finished.complete();
+      return true;
+    });
+    refresh();
+  }
+
   void _ensureLoaded(List<ExploreSource> sources) {
     for (final source in sources) {
       if (!_sources.containsKey(source.id)) _start(source);

@@ -1,3 +1,5 @@
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -14,10 +16,10 @@ class TravelBuddySheet extends StatelessWidget {
   const TravelBuddySheet({super.key});
 
   /// Quick replies from the design. Each opens the chat and sends it.
-  static const quickReplies = [
-    'Plan 2-day KL itinerary',
-    'Best halal supper spots',
-  ];
+  static List<String> quickReplies(AppLocalizations l) => [
+        l.buddyReplyItinerary(AppConfig.cityShort),
+        l.buddyReplySupper,
+      ];
 
   /// Shows the sheet over the whole app (bottom bar included).
   static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
@@ -36,7 +38,10 @@ class TravelBuddySheet extends StatelessWidget {
     final auth = context.watch<AuthViewModel>();
     final firstName =
         auth.isAuthenticated ? (auth.member?.firstName ?? '').trim() : '';
-    final hello = firstName.isEmpty ? 'Hi there!' : 'Hi $firstName!';
+    final s = context.l10n;
+    final hello =
+        firstName.isEmpty ? s.buddyHello : s.buddyHelloName(firstName);
+    final replies = quickReplies(s);
 
     void openChat([String? message]) {
       final navigator = Navigator.of(context);
@@ -84,16 +89,16 @@ class TravelBuddySheet extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Travel Buddy AI',
+                        Text(s.buddyTitle,
                             style: text.titleMedium?.copyWith(color: c.onSurface)),
-                        Text('Ask anything about KL',
+                        Text(s.buddySubtitle(AppConfig.cityShort),
                             style: text.labelMedium
                                 ?.copyWith(color: c.onSurfaceVariant)),
                       ],
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Close Travel Buddy',
+                    tooltip: s.buddyClose,
                     icon: Icon(Icons.close, color: c.onSurface),
                     constraints: const BoxConstraints.tightFor(
                       width: AppSpacing.minTouch,
@@ -113,8 +118,7 @@ class TravelBuddySheet extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
                 child: Text(
-                  '$hello Looking for dinner near Bukit Bintang tonight, '
-                  'or planning a half-day trip to Batu Caves?',
+                  '$hello ${s.buddyPrompt}',
                   style: text.bodyMedium?.copyWith(color: c.onSurface),
                 ),
               ),
@@ -123,15 +127,15 @@ class TravelBuddySheet extends StatelessWidget {
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: [
-                  for (var i = 0; i < quickReplies.length; i++)
+                  for (var i = 0; i < replies.length; i++)
                     _QuickReply(
-                      label: quickReplies[i],
+                      label: replies[i],
                       background:
                           i.isEven ? c.primaryContainer : c.secondaryContainer,
                       foreground: i.isEven
                           ? c.onPrimaryContainer
                           : c.onSecondaryContainer,
-                      onTap: () => openChat(quickReplies[i]),
+                      onTap: () => openChat(replies[i]),
                     ),
                 ],
               ),
@@ -146,7 +150,7 @@ class TravelBuddySheet extends StatelessWidget {
                 ),
                 onPressed: openChat,
                 icon: const Icon(Icons.chat_bubble_outline, size: 18),
-                label: const Text('Open chat'),
+                label: Text(s.buddyOpenChat),
               ),
             ],
           ),

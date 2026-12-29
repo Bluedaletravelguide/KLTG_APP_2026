@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -123,7 +124,7 @@ class _TabButton extends StatelessWidget {
       container: true,
       selected: selected,
       button: true,
-      label: tab.label,
+      label: tab.label(context.l10n),
       onTap: onTap,
       excludeSemantics: true,
       child: InkResponse(
@@ -152,7 +153,7 @@ class _TabButton extends StatelessWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    tab.label,
+                    tab.label(context.l10n),
                     maxLines: 1,
                     style: AppTextStyles.textTheme.labelMedium?.copyWith(
                       color: labelColor,

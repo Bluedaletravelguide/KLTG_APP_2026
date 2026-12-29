@@ -1,3 +1,7 @@
+import 'package:kltheguide/core/widgets/language_reload.dart';
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/basket_page.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -46,8 +50,6 @@ const double _kEast = 22.90;
 const double _kOtherPeninsular = 159.90;
 const double _kOtherEast = 179.90;
 
-const List<String> _defaultShipping = ['INCLUDED SHIPPING'];
-const List<String> _otherBooksShipping = ['INCLUDED SHIPPING + FREE DVD'];
 
 class ShopCategory {
   final String name;
@@ -55,7 +57,7 @@ class ShopCategory {
   final String desc;
   final double peninsularPrice;
   final double eastPrice;
-  final List<String> shippingLines;
+  final bool freeDvd;
   final int? latestYears;
 
   const ShopCategory({
@@ -64,7 +66,7 @@ class ShopCategory {
     required this.desc,
     this.peninsularPrice = _kPeninsular,
     this.eastPrice = _kEast,
-    this.shippingLines = _defaultShipping,
+    this.freeDvd = false,
     this.latestYears,
   });
 
@@ -161,7 +163,7 @@ const List<ShopCategory> _categories = [
     desc: 'Discover more helpful guides and ebooks for your next adventure.',
     peninsularPrice: _kOtherPeninsular,
     eastPrice: _kOtherEast,
-    shippingLines: _otherBooksShipping,
+    freeDvd: true,
   ),
 ];
 
@@ -188,9 +190,9 @@ class BookShop extends StatelessWidget {
   ) async {
     if (item.id <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content:
-              Text('Book ID is missing. Update the appEbook API response.'),
+              Text(context.l10n.printCannotOrder),
         ),
       );
       return;
@@ -211,7 +213,7 @@ class BookShop extends StatelessWidget {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: const Text('Order Received', textAlign: TextAlign.center),
+        title: Text(ctx.l10n.orderReceived, textAlign: TextAlign.center),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -219,8 +221,8 @@ class BookShop extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            const Text(
-              'For any enquiries, please email us at enquiry@bluedale.com.my.',
+            Text(
+              ctx.l10n.orderEnquiries(AppConfig.orderEmail),
               textAlign: TextAlign.center,
             ),
           ],
@@ -229,7 +231,7 @@ class BookShop extends StatelessWidget {
         actions: [
           FilledButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('OK'),
+            child: Text(ctx.l10n.actionOk),
           ),
         ],
       ),
@@ -247,7 +249,7 @@ class BookShop extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          'Book Shop',
+          context.l10n.shopTitle,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -261,7 +263,7 @@ class BookShop extends StatelessWidget {
             builder: (context, _) {
               final count = BookBasketService.instance.itemCount;
               return IconButton(
-                tooltip: 'Open basket',
+                tooltip: context.l10n.basketOpen,
                 onPressed: () => _openBasket(context),
                 icon: Badge(
                   isLabelVisible: count > 0,
@@ -381,7 +383,10 @@ class _CategorySectionState extends State<_CategorySection> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LanguageReload(onChanged: _retry, child: _content(context));
+
+  Widget _content(BuildContext context) {
     final palette = widget.palette;
 
     return FutureBuilder<List<ShopItem>>(
@@ -401,13 +406,15 @@ class _CategorySectionState extends State<_CategorySection> {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
               children: [
-                Text(
-                  'Could not load books.',
-                  style: TextStyle(color: palette.textSecondary),
+                Flexible(
+                  child: Text(
+                    context.l10n.shopLoadFailed,
+                    style: TextStyle(color: palette.textSecondary),
+                  ),
                 ),
                 TextButton(
                   onPressed: _retry,
-                  child: Text('Retry', style: TextStyle(color: palette.accent)),
+                  child: Text(context.l10n.exploreRetry, style: TextStyle(color: palette.accent)),
                 ),
               ],
             ),
@@ -462,8 +469,8 @@ class _ShopCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool inStock = item.stockQuantity > 0;
     final priceLines = [
-      'Peninsular - RM ${category.peninsularPrice.toStringAsFixed(2)}',
-      'East Malaysia - RM ${category.eastPrice.toStringAsFixed(2)}',
+      '${context.l10n.regionPeninsular} - ${AppFormats.money(category.peninsularPrice)}',
+      '${context.l10n.regionEast} - ${AppFormats.money(category.eastPrice)}',
     ];
 
     return SizedBox(
@@ -539,9 +546,11 @@ class _ShopCard extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 4),
-              for (final line in category.shippingLines)
                 Text(
-                  line,
+                  (category.freeDvd
+                          ? context.l10n.printShippingDvd
+                          : context.l10n.printShipping)
+                      .toUpperCase(),
                   style: const TextStyle(
                     color: Color(0xFF228B22),
                     fontSize: 10,
@@ -551,7 +560,9 @@ class _ShopCard extends StatelessWidget {
                 ),
               const SizedBox(height: 4),
               Text(
-                inStock ? '${item.stockQuantity} books left' : 'Sold out',
+                inStock
+                    ? context.l10n.printInStock(item.stockQuantity)
+                    : context.l10n.printSoldOut,
                 style: TextStyle(
                   color: inStock ? palette.textSecondary : Colors.red,
                   fontSize: 11,
@@ -573,7 +584,12 @@ class _ShopCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    inStock ? 'ADD TO BASKET' : 'SOLD OUT',
+                    (inStock
+                            ? context.l10n.printAddToBasket
+                            : context.l10n.printSoldOut)
+                        .toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w900,

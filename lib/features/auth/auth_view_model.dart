@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -557,10 +558,9 @@ class AuthViewModel extends ChangeNotifier {
   static String? messageFor(Exception error) => switch (error) {
         AuthCancelledException() => null,
         ApiException(isConnectivityProblem: true) =>
-          'No internet connection. Please try again.',
+          CurrentLanguage.l10n.authOffline,
         ApiException(:final message) => message,
-        FormatException() => 'Unexpected response from server.',
-        _ => 'Something went wrong. Please try again.',
+        _ => CurrentLanguage.l10n.errorGeneric,
       };
 
   void _notify() {

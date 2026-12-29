@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 
 /// KL The Guide logo (artwork is 2:1), aspect ratio kept. In dark mode it
@@ -46,11 +47,11 @@ class KlLogo extends StatelessWidget {
 
     final tap = onTap;
     if (tap == null) {
-      return Semantics(label: 'KL The Guide', image: true, child: padded);
+      return Semantics(label: AppConfig.appName, image: true, child: padded);
     }
     return Semantics(
       button: true,
-      label: 'KL The Guide',
+      label: AppConfig.appName,
       hint: tapHint,
       excludeSemantics: true,
       child: InkWell(

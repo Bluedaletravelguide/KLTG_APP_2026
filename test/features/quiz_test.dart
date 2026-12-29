@@ -19,7 +19,7 @@ import 'package:kltheguide/features/passport/points_view_model.dart';
 import 'package:kltheguide/features/quiz/daily_quiz_view_model.dart';
 import 'package:kltheguide/features/quiz/widgets/home_quiz_card.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_celebration.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 const _member = Member(
@@ -244,12 +244,12 @@ void main() {
       child: MaterialApp(
         theme: ThemeData(brightness: brightness),
         localizationsDelegates: const [
-          S.delegate,
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (_, child) => MediaQuery.withClampedTextScaling(
             minScaleFactor: textScale,
             maxScaleFactor: textScale,

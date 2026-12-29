@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -97,7 +98,7 @@ class HomeSectionHeader extends StatelessWidget {
                       padding:
                           const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
                     ),
-                    child: const Text('See all'),
+                    child: Text(context.l10n.homeSeeAll),
                   ),
               ],
             ),

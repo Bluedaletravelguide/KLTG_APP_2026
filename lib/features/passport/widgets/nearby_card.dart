@@ -7,7 +7,7 @@ import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/passport/passport_view_model.dart';
 import 'package:kltheguide/features/passport/widgets/check_in_widgets.dart';
 import 'package:kltheguide/features/passport/widgets/passport_panel.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Members: the nearest stamp or partner still to collect with "Check in" when close
 /// enough, or what is missing to find it (permission, location off).
@@ -19,7 +19,7 @@ class NearbyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return switch (vm.nearbyStatus) {
       NearbyStatus.idle => const SizedBox.shrink(),
       NearbyStatus.needsPermission => _LocationCard(
@@ -82,7 +82,7 @@ class _Nearest extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final near = nearby.isWithinReach;
@@ -174,7 +174,7 @@ class _LocationCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(S.of(context).passportLocationTitle,
+          Text(AppLocalizations.of(context).passportLocationTitle,
               style: style.titleMedium?.copyWith(color: c.onSurface)),
           const SizedBox(height: AppSpacing.xs),
           Text(text,

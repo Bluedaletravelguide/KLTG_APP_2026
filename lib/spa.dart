@@ -6,7 +6,7 @@ import 'package:kltheguide/models/listing_item.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'widgets/content_safe_area.dart';
 
@@ -29,7 +29,7 @@ class _SpaState extends State<Spa> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).spaTime,
+          AppLocalizations.of(context).spaTime,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,

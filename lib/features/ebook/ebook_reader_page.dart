@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -107,7 +108,7 @@ class _ReaderViewState extends State<_ReaderView> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Signed in, but the full book could not load: $error'),
+          content: Text(context.l10n.ebookUpgradeFailed(error)),
         ));
       });
     }
@@ -128,7 +129,7 @@ class _ReaderViewState extends State<_ReaderView> {
                 ReaderStatus.loading => _LoadingView(
                     cover: vm.book.image, progress: vm.progress),
                 ReaderStatus.error => _ErrorView(
-                    message: vm.errorMessage ?? 'Could not open this book.',
+                    message: vm.errorMessage ?? context.l10n.ebookOpenFailed,
                     onRetry: vm.retry),
                 ReaderStatus.ready => Stack(
                     children: [
@@ -191,7 +192,7 @@ class _TopBar extends StatelessWidget {
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Back to E-Books',
+            tooltip: context.l10n.ebookBack,
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.arrow_back, size: 20),
             color: c.onSurface,
@@ -211,7 +212,7 @@ class _TopBar extends StatelessWidget {
           ),
           if (indicator != null)
             Semantics(
-              label: 'Page $indicator',
+              label: context.l10n.ebookPage(indicator!),
               button: onIndicatorTap != null,
               excludeSemantics: true,
               child: InkWell(
@@ -257,7 +258,7 @@ class _SavingLine extends StatelessWidget {
       builder: (context, value, _) {
         if (value >= 1) return const SizedBox.shrink();
         return Semantics(
-          label: 'Saving for offline reading, ${(value * 100).round()}%',
+          label: context.l10n.ebookSaving((value * 100).round()),
           child: LinearProgressIndicator(
             value: value,
             minHeight: 2,
@@ -280,7 +281,7 @@ class _PdfPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tokenColors;
     return Semantics(
-      label: 'Page $pageNumber',
+      label: context.l10n.ebookPage('$pageNumber'),
       child: InteractiveViewer(
         maxScale: 4,
         child: Padding(
@@ -332,8 +333,10 @@ class _BottomControls extends StatelessWidget {
         ),
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          OutlinedButton.icon(
+          Flexible(
+              child: OutlinedButton.icon(
             onPressed: canGoBack ? onPrevious : null,
             style: OutlinedButton.styleFrom(
               foregroundColor: c.onSurface,
@@ -343,24 +346,28 @@ class _BottomControls extends StatelessWidget {
               textStyle: AppTextStyles.textTheme.labelMedium,
             ),
             icon: const Icon(Icons.chevron_left, size: 20),
-            label: const Text('Previous'),
-          ),
-          const Spacer(),
-          FilledButton(
+            label: Text(context.l10n.ebookPrevious, textAlign: TextAlign.center),
+          )),
+          const SizedBox(width: AppSpacing.sm),
+          Flexible(
+              child: FilledButton(
             onPressed: onNext,
             style: navyPillStyle().copyWith(
               textStyle: WidgetStatePropertyAll(
                   AppTextStyles.textTheme.labelMedium),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Next page'),
+                Flexible(
+                  child: Text(context.l10n.ebookNext,
+                      textAlign: TextAlign.center),
+                ),
                 SizedBox(width: 4),
                 Icon(Icons.chevron_right, size: 20),
               ],
             ),
-          ),
+          )),
         ],
       ),
     );
@@ -378,7 +385,9 @@ class _LoadingView extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tokenColors;
     final percent = progress == null ? null : (progress! * 100).clamp(0, 100).round();
-    final label = percent == null ? 'Loading…' : 'Loading $percent%';
+    final label = percent == null
+        ? context.l10n.loading
+        : context.l10n.ebookLoading(percent);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.section),
@@ -442,7 +451,7 @@ class _ErrorView extends StatelessWidget {
             FilledButton(
               onPressed: onRetry,
               style: navyPillStyle(),
-              child: const Text('Try again'),
+              child: Text(context.l10n.exploreRetry),
             ),
           ],
         ),
@@ -477,7 +486,7 @@ class _UpgradeBanner extends StatelessWidget {
             Expanded(
               child: Semantics(
                 liveRegion: true,
-                child: Text('Unlocking the full book…$percent',
+                child: Text('${context.l10n.ebookUnlocking}$percent',
                     style: AppTextStyles.textTheme.bodyMedium
                         ?.copyWith(color: c.onInverseSurface)),
               ),

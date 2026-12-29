@@ -1,4 +1,5 @@
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Where an Explore source's items come from.
 enum ExploreSourceKind {
@@ -24,13 +25,13 @@ class ExploreSource {
         category = null;
 
   static final highlights =
-      ExploreSource._special(ExploreSourceKind.highlights, (s) => s.klHighlights);
+      ExploreSource._special(ExploreSourceKind.highlights, (s) => s.cityHighlights(AppConfig.cityShort));
   static final blog = ExploreSource._special(ExploreSourceKind.blog, (s) => s.blog);
 
   final ExploreSourceKind kind;
   final String action;
   final String? category;
-  final String Function(S s) label;
+  final String Function(AppLocalizations s) label;
 
   /// Unique per request: used for state and cache keys.
   String get id => switch (kind) {
@@ -48,7 +49,7 @@ class ExploreChip {
 
   /// Stable id, used to open Explore on this chip (see [ExploreTarget]).
   final String id;
-  final String Function(S s) label;
+  final String Function(AppLocalizations s) label;
   final List<ExploreSource> sources;
 
   static const allId = 'all';
@@ -71,10 +72,10 @@ enum ExploreTab {
   stay,
   blog;
 
-  String label(S s) => switch (this) {
-        highlights => s.klHighlights,
-        exploreKl => s.exploreKL,
-        beyondKl => s.beyondKL,
+  String label(AppLocalizations s) => switch (this) {
+        highlights => s.cityHighlights(AppConfig.cityShort),
+        exploreKl => s.cityExplore(AppConfig.cityShort),
+        beyondKl => s.cityBeyond(AppConfig.cityShort),
         medical => s.medicalTourism,
         shop => s.shopLikeLocals,
         spa => s.spaTime,
@@ -143,15 +144,15 @@ class ExploreTarget {
   String toString() => 'ExploreTarget(${tab.name}, $chipId)';
 }
 
-ExploreSource _l(String action, String Function(S s) label, {String? category}) =>
+ExploreSource _l(String action, String Function(AppLocalizations s) label, {String? category}) =>
     ExploreSource.listing(action, label, category: category);
 
-ExploreChip _single(String id, String action, String Function(S s) label) =>
+ExploreChip _single(String id, String action, String Function(AppLocalizations s) label) =>
     ExploreChip(id, label, [_l(action, label)]);
 
 final Map<ExploreTab, List<ExploreChip>> _chips = {
   ExploreTab.highlights: [
-    ExploreChip('highlights', (s) => s.klHighlights, [ExploreSource.highlights]),
+    ExploreChip('highlights', (s) => s.cityHighlights(AppConfig.cityShort), [ExploreSource.highlights]),
   ],
   // Old hub order (explore_kl_hub.dart).
   ExploreTab.exploreKl: [
@@ -173,11 +174,11 @@ final Map<ExploreTab, List<ExploreChip>> _chips = {
       _l('appExploreKL_NL', (s) => s.bars, category: 'bars'),
       _l('appExploreKL_NL', (s) => s.nightMarket, category: 'nm'),
     ]),
-    _single('kl4k', 'appExploreKL_KL4K', (s) => s.kl4Kids),
+    _single('kl4k', 'appExploreKL_KL4K', (s) => s.cityKids(AppConfig.cityShort)),
     ExploreChip('ss', (s) => s.sightseeing, [
       _l('appExploreKL_SS', (s) => s.mustVisit, category: 'mv'),
       _l('appExploreKL_SS', (s) => s.museums, category: 'mm'),
-      _l('appExploreKL_SS', (s) => s.klArtScene, category: 'art'),
+      _l('appExploreKL_SS', (s) => s.cityArtScene(AppConfig.cityShort), category: 'art'),
     ]),
     _single('parks', 'appExploreKL_P', (s) => s.parks),
   ],

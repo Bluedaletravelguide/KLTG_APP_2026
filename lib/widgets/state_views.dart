@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 
@@ -36,7 +37,7 @@ class ErrorStateView extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(context.l10n.exploreRetry),
               style: ElevatedButton.styleFrom(
                 backgroundColor: palette.accent,
                 foregroundColor: Colors.white,
@@ -54,12 +55,13 @@ class ErrorStateView extends StatelessWidget {
 /// RefreshIndicator wrapping it can still register a pull gesture even
 /// when there's no content to fill the viewport.
 class EmptyStateView extends StatelessWidget {
-  final String message;
+  /// Null: "Nothing here yet."
+  final String? message;
   final IconData icon;
 
   const EmptyStateView({
     super.key,
-    this.message = 'Nothing here yet.',
+    this.message,
     this.icon = Icons.inbox_outlined,
   });
 
@@ -82,7 +84,7 @@ class EmptyStateView extends StatelessWidget {
                       Icon(icon, size: 48, color: palette.textSecondary),
                       const SizedBox(height: 12),
                       Text(
-                        message,
+                        message ?? context.l10n.emptyDefault,
                         textAlign: TextAlign.center,
                         style: TextStyle(color: palette.textSecondary),
                       ),

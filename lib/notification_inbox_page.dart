@@ -1,3 +1,5 @@
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/models/notification_record.dart';
@@ -22,11 +24,12 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
 
   String _relativeTime(DateTime time) {
     final diff = DateTime.now().difference(time);
-    if (diff.inMinutes < 1) return 'Just now';
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-    if (diff.inHours < 24) return '${diff.inHours}h ago';
-    if (diff.inDays < 7) return '${diff.inDays}d ago';
-    return '${time.day}/${time.month}/${time.year}';
+    final l = context.l10n;
+    if (diff.inMinutes < 1) return l.timeJustNow;
+    if (diff.inMinutes < 60) return l.timeMinutesAgo(diff.inMinutes);
+    if (diff.inHours < 24) return l.timeHoursAgo(diff.inHours);
+    if (diff.inDays < 7) return l.timeDaysAgo(diff.inDays);
+    return AppFormats.date(l, time);
   }
 
   @override
@@ -40,7 +43,7 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          'Notifications',
+          context.l10n.notifications,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -52,7 +55,7 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
           ValueListenableBuilder<List<NotificationRecord>>(
             valueListenable: NotificationInboxService.items,
             builder: (context, items, _) => IconButton(
-              tooltip: 'Clear all',
+              tooltip: context.l10n.notificationsClear,
               icon: Icon(Icons.delete_sweep_outlined, color: palette.accent),
               onPressed: items.isEmpty ? null : () => NotificationInboxService.clear(),
             ),
@@ -63,9 +66,9 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
         valueListenable: NotificationInboxService.items,
         builder: (context, items, _) {
           if (items.isEmpty) {
-            return const EmptyStateView(
+            return EmptyStateView(
               icon: Icons.notifications_none_rounded,
-              message: "You're all caught up — no notifications yet.",
+              message: context.l10n.notificationsEmpty,
             );
           }
           return ListView.separated(
@@ -97,7 +100,7 @@ class _NotificationInboxPageState extends State<NotificationInboxPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            item.title.isEmpty ? '(No title)' : item.title,
+                            item.title.isEmpty ? context.l10n.notificationsNoTitle : item.title,
                             style: TextStyle(
                               fontWeight: FontWeight.w700,
                               color: palette.textPrimary,

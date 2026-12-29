@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/core/json.dart';
 import 'package:kltheguide/core/result.dart';
 import 'package:kltheguide/data/models/daily_quiz.dart';
@@ -50,8 +51,8 @@ class QuizRepository {
     int? notReadyStatus,
   }) async {
     if (!_api.hasAuthToken) {
-      return const Result.error(ApiException(
-          ApiErrorKind.http, 'Please sign in first.',
+      return Result.error(ApiException(
+          ApiErrorKind.http, CurrentLanguage.l10n.errorSignInFirst,
           statusCode: 401));
     }
     final ApiResponse response;
@@ -79,9 +80,7 @@ class QuizRepository {
       response.isSuccess ? ApiErrorKind.server : ApiErrorKind.http,
       serverMessage.isNotEmpty
           ? serverMessage
-          : json == null
-              ? 'Unexpected response from server (HTTP ${response.statusCode}).'
-              : 'Request failed (HTTP ${response.statusCode}).',
+          : CurrentLanguage.l10n.errorServer(response.statusCode),
       statusCode: response.statusCode,
     ));
   }

@@ -1,4 +1,6 @@
 // lib/pages/travel_buddy_page.dart
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/url_service.dart';
@@ -20,14 +22,19 @@ class TravelBuddyPage extends StatefulWidget {
 class _TravelBuddyPageState extends State<TravelBuddyPage> {
   final _ctrl = TextEditingController();
   final _scrollCtrl = ScrollController();
-  final _msgs = <_Msg>[
-    _Msg(
-      text:
-          "Hi there! 👋 I'm Travel Buddy, your friendly travel guide! Ask me about KL's amazing food, exciting sights, or help you plan your perfect day!",
-      fromBot: true,
-      quickReplies: ['Top attractions', 'Best food', 'Getting around'],
-    ),
+  final _msgs = <_Msg>[];
+
+  /// The offline answers' own quick replies, in English as they are matched
+  /// there, and in the app's language as shown.
+  static const _englishReplies = [
+    'Top attractions',
+    'Best food',
+    'Getting around',
   ];
+  List<String> get _translatedReplies {
+    final l = context.l10n;
+    return [l.buddyReplyAttractions, l.buddyReplyFood, l.buddyReplyTransport];
+  }
 
   // Cached Q&A list: dynamic-generator entries plus static entries fetched
   // from the backend. Falls back to just the dynamic entries if the fetch
@@ -51,6 +58,17 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
         if (mounted) _send(first);
       });
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_msgs.isNotEmpty) return;
+    _msgs.add(_Msg(
+      text: context.l10n.buddyGreeting(AppConfig.cityShort),
+      fromBot: true,
+      quickReplies: _translatedReplies,
+    ));
   }
 
   Future<List<QA>> _loadQAList() async {
@@ -119,8 +137,17 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
       // AI call failed (offline, quota, etc.) — fall back to the local
       // keyword-matching engine so the bot still responds.
       final qaList = await (_qaFuture ??= _loadQAList());
-      final reply = respondTo(text, qaList, isNight: _isNightNow());
-      final quickReplies = getQuickReplies(text, qaList);
+      if (!mounted) return ('', const <String>[]);
+      final translated = _translatedReplies;
+      final i = translated.indexOf(text);
+      final question = i < 0 ? text : _englishReplies[i];
+      final reply = respondTo(question, qaList, isNight: _isNightNow());
+      final quickReplies = [
+        for (final r in getQuickReplies(question, qaList))
+          _englishReplies.contains(r)
+              ? translated[_englishReplies.indexOf(r)]
+              : r,
+      ];
       return (reply, quickReplies);
     }
   }
@@ -178,11 +205,12 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
             // Mascot Avatar
             _buildBotAvatar(height: 40),
             const SizedBox(width: 12),
-            Column(
+            Expanded(
+                child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Travel Buddy",
+                  context.l10n.buddyName,
                   style: TextStyle(
                     fontFamily: 'Raleway',
                     fontWeight: FontWeight.w800,
@@ -191,14 +219,16 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
                   ),
                 ),
                 Text(
-                  "Always here to help! 😊",
+                  context.l10n.buddyTagline,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: palette.textSecondary,
                     fontSize: 12,
                   ),
                 ),
               ],
-            ),
+            )),
           ],
         ),
       ),
@@ -426,12 +456,14 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
                       color: Colors.blue,
                     ),
                   if (isLink) const SizedBox(width: 4),
-                  Text(
-                    text,
-                    style: TextStyle(
-                      color: isLink ? Colors.blue[700] : palette.accent,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
+                  Flexible(
+                    child: Text(
+                      text,
+                      style: TextStyle(
+                        color: isLink ? Colors.blue[700] : palette.accent,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ],
@@ -478,7 +510,7 @@ class _TravelBuddyPageState extends State<TravelBuddyPage> {
                   textCapitalization: TextCapitalization.sentences,
                   style: TextStyle(color: palette.textPrimary),
                   decoration: InputDecoration(
-                    hintText: "Ask about food, places, or activities...",
+                    hintText: context.l10n.buddyInputHint,
                     hintStyle: TextStyle(
                       color: palette.textSecondary,
                       fontSize: 14,

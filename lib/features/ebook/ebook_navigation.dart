@@ -1,3 +1,5 @@
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -54,7 +56,7 @@ Future<void> showOrderReceived(BuildContext context, String message) {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.xl),
       ),
-      title: Text('Order received',
+      title: Text(dialogContext.l10n.orderReceived,
           textAlign: TextAlign.center,
           style: text.headlineMedium?.copyWith(color: c.onSurface)),
       content: Column(
@@ -68,7 +70,7 @@ Future<void> showOrderReceived(BuildContext context, String message) {
               style: text.bodyMedium?.copyWith(color: c.onSurface)),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'For any enquiries, please email us at enquiry@bluedale.com.my.',
+            dialogContext.l10n.orderEnquiries(AppConfig.orderEmail),
             textAlign: TextAlign.center,
             style: text.bodySmall?.copyWith(color: c.onSurfaceVariant),
           ),
@@ -79,7 +81,7 @@ Future<void> showOrderReceived(BuildContext context, String message) {
         FilledButton(
           onPressed: () => Navigator.pop(dialogContext),
           style: navyPillStyle(),
-          child: const Text('OK'),
+          child: Text(dialogContext.l10n.actionOk),
         ),
       ],
     ),

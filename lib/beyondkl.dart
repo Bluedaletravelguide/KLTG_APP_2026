@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
@@ -10,7 +11,7 @@ import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/services/url_service.dart';
 
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'package:kltheguide/widgets/responsive_grid.dart';
 import 'widgets/content_safe_area.dart';
@@ -85,13 +86,13 @@ class _ViewMapChip extends StatelessWidget {
           ),
         ],
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.location_on, color: Colors.white, size: 16),
           SizedBox(width: 4),
           Text(
-            'View Map',
+            context.l10n.placeOpenInMaps,
             style: TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,
@@ -119,16 +120,16 @@ class _ViewOnMapButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(vertical: 14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.map_outlined, color: Colors.white, size: 20),
-                SizedBox(width: 10),
+                const Icon(Icons.map_outlined, color: Colors.white, size: 20),
+                const SizedBox(width: 10),
                 Text(
-                  'View on Map',
-                  style: TextStyle(
+                  context.l10n.placeOpenInMaps,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -150,30 +151,30 @@ class _ViewOnMapButton extends StatelessWidget {
 class BeyondKL extends StatelessWidget {
   final List<Map<String, dynamic>> dataList = [
     {
-      "name": S.current.islands,
+      "name": CurrentLanguage.l10n.islands,
       "image":
           "https://www.kltheguide.com.my/assets/img/beyondkl/ISLAND-01.jpg",
       "icon": Icons.beach_access,
     },
     {
-      "name": S.current.hillStation,
+      "name": CurrentLanguage.l10n.hillStation,
       "image":
           "https://www.kltheguide.com.my/assets/img/beyondkl/HILL-STATION-01.jpg",
       "icon": Icons.landscape,
     },
     {
-      "name": S.current.waterfall,
+      "name": CurrentLanguage.l10n.waterfall,
       "image":
           "https://www.kltheguide.com.my/assets/img/beyondkl/WATERFALL-01.jpg",
       "icon": Icons.water,
     },
     {
-      "name": S.current.hiking,
+      "name": CurrentLanguage.l10n.hiking,
       "image": "https://www.kltheguide.com.my/assets/img/beyondkl/HIKING.jpg",
       "icon": Icons.hiking,
     },
     {
-      "name": S.current.extremeSports,
+      "name": CurrentLanguage.l10n.extremeSports,
       "image":
           "https://www.kltheguide.com.my/assets/img/beyondkl/EXTREME-SPORT-2.webp",
       "icon": Icons.sports_motorsports,
@@ -193,7 +194,7 @@ class BeyondKL extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).beyondKL,
+          AppLocalizations.of(context).cityBeyond(AppConfig.cityShort),
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -387,7 +388,7 @@ class BeyondKL_I extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _BeyondKLPage(
         action: 'appBeyondKL_i',
-        title: S.of(context).islands,
+        title: AppLocalizations.of(context).islands,
       );
 }
 
@@ -397,7 +398,7 @@ class BeyondKL_HS extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _BeyondKLPage(
         action: 'appBeyondKL_hs',
-        title: S.of(context).hillStation,
+        title: AppLocalizations.of(context).hillStation,
       );
 }
 
@@ -407,7 +408,7 @@ class BeyondKL_W extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _BeyondKLPage(
         action: 'appBeyondKL_w',
-        title: S.of(context).waterfall,
+        title: AppLocalizations.of(context).waterfall,
       );
 }
 
@@ -417,7 +418,7 @@ class BeyondKL_H extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _BeyondKLPage(
         action: 'appBeyondKL_h',
-        title: S.of(context).hiking,
+        title: AppLocalizations.of(context).hiking,
       );
 }
 
@@ -427,6 +428,6 @@ class BeyondKL_ES extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _BeyondKLPage(
         action: 'appBeyondKL_es',
-        title: S.of(context).extremeSports,
+        title: AppLocalizations.of(context).extremeSports,
       );
 }

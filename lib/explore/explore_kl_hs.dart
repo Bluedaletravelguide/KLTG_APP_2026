@@ -9,7 +9,7 @@ import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'package:kltheguide/widgets/location_detail_row.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import '../generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import '../widgets/content_safe_area.dart';
 
 class MyList extends StatelessWidget {
@@ -95,7 +95,7 @@ class _ExploreKL_HS2 extends State<ExploreKL_HS2> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).historicalSites,
+          AppLocalizations.of(context).historicalSites,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,

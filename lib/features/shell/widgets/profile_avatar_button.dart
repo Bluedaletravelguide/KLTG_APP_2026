@@ -7,7 +7,7 @@ import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/member.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/profile/profile_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The round profile button at the top right (design: 44px, 2px light
@@ -29,7 +29,7 @@ class ProfileAvatarButton extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: S.of(context).profileTitle,
+      label: AppLocalizations.of(context).profileTitle,
       excludeSemantics: true,
       child: Material(
         type: MaterialType.circle,

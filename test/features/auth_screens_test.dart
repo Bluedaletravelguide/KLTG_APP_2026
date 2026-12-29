@@ -13,7 +13,7 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/forgot_password_view_model.dart';
 import 'package:kltheguide/features/auth/verify_email_view_model.dart';
 import 'package:kltheguide/features/home/widgets/verify_email_banner.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 Member _member({bool verified = true, bool hasPassword = true}) => Member(
@@ -413,12 +413,12 @@ void main() {
         ],
         child: MaterialApp(
           localizationsDelegates: const [
-            S.delegate,
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: body ??
                 Builder(

@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -154,8 +155,8 @@ class RewardRepository {
     Duration? timeout,
   }) async {
     if (member && !_api.hasAuthToken) {
-      return const Result.error(ApiException(
-          ApiErrorKind.http, 'Please sign in first.',
+      return Result.error(ApiException(
+          ApiErrorKind.http, CurrentLanguage.l10n.errorSignInFirst,
           statusCode: 401));
     }
     final ApiResponse response;
@@ -186,7 +187,7 @@ class RewardRepository {
       response.isSuccess ? ApiErrorKind.server : ApiErrorKind.http,
       message.isNotEmpty
           ? message
-          : 'Request failed (HTTP ${response.statusCode}).',
+          : CurrentLanguage.l10n.errorServer(response.statusCode),
       statusCode: response.statusCode,
     ));
   }

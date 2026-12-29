@@ -1,3 +1,6 @@
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -58,7 +61,7 @@ class HomeHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('KL The Guide',
+                    Text(AppConfig.appName,
                         style: text.labelMedium?.copyWith(color: c.secondary)),
                     if (!below) greetingText,
                   ],
@@ -97,7 +100,8 @@ class HomeWeatherChip extends StatelessWidget {
     final c = context.tokenColors;
     final temp = '${weather.temperatureC.round()}°C';
     return Semantics(
-      label: 'Kuala Lumpur weather: $temp, ${weather.description}',
+      label: context.l10n.homeWeather(AppConfig.cityFull, temp,
+          weatherName(context.l10n, weather.description)),
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -134,7 +138,9 @@ class _NotificationBell extends StatelessWidget {
       valueListenable: NotificationInboxService.hasUnread,
       builder: (context, unread, _) => Semantics(
         button: true,
-        label: unread ? 'Notifications, unread' : 'Notifications',
+        label: unread
+            ? context.l10n.notificationsUnread
+            : context.l10n.notifications,
         excludeSemantics: true,
         child: Material(
           type: MaterialType.circle,
@@ -185,20 +191,21 @@ class HomeSearchBar extends StatefulWidget {
   const HomeSearchBar({
     super.key,
     required this.onSearch,
-    this.hintText = 'Search Nasi Lemak, Batu Caves, events...',
+    this.hintText,
     this.fieldLabel,
     this.buttonIcon = Icons.arrow_forward,
-    this.buttonLabel = 'Search',
+    this.buttonLabel,
     this.boxShadow,
   });
 
   final ValueChanged<String> onSearch;
-  final String hintText;
+  /// Null: the default hint.
+  final String? hintText;
 
   /// Accessibility label for the field; the hint is read when null.
   final String? fieldLabel;
   final IconData buttonIcon;
-  final String buttonLabel;
+  final String? buttonLabel;
 
   /// Null: the shared card shadow.
   final List<BoxShadow>? boxShadow;
@@ -257,7 +264,7 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
-                  hintText: widget.hintText,
+                  hintText: widget.hintText ?? context.l10n.homeSearchHint,
                   hintStyle:
                       text.bodyMedium?.copyWith(color: c.onSurfaceVariant),
                 ),
@@ -266,7 +273,7 @@ class _HomeSearchBarState extends State<HomeSearchBar> {
           ),
           Semantics(
             button: true,
-            label: widget.buttonLabel,
+            label: widget.buttonLabel ?? context.l10n.homeSearch,
             excludeSemantics: true,
             child: Material(
               color: extra.accent,

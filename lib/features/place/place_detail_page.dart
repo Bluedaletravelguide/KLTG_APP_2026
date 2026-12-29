@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/category_names.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -9,7 +10,7 @@ import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/place/place_detail_view_model.dart';
 import 'package:kltheguide/features/place/widgets/add_to_trip_sheet.dart';
 import 'package:kltheguide/features/place/widgets/place_sections.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/features/trip/my_trip_page.dart';
 import 'package:provider/provider.dart';
@@ -56,7 +57,7 @@ class _PlaceDetailView extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<PlaceDetailViewModel>();
     final place = vm.place;
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
 
@@ -118,7 +119,8 @@ class _PlaceDetailView extends StatelessWidget {
               images: place.images,
               imageIndex: vm.imageIndex,
               onImageChanged: vm.showImage,
-              chipLabel: place.chipLabel,
+              chipLabel:
+                  place.chipLabel((category) => categoryName(s, category)),
               title: place.title,
               isSaved: vm.isSaved,
               onBack: () => Navigator.of(context).maybePop(),
@@ -173,7 +175,7 @@ class _PlaceDetailView extends StatelessWidget {
 
   Future<void> _toggleSave(
       BuildContext context, PlaceDetailViewModel vm) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final saved = await vm.toggleSaved();
     messenger
@@ -187,7 +189,7 @@ class _PlaceDetailView extends StatelessWidget {
 
   Future<void> _addToTrip(
       BuildContext context, PlaceDetailViewModel vm) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context, rootNavigator: true);
     final shell = MyTripPage.maybeShell(context);
@@ -202,8 +204,8 @@ class _PlaceDetailView extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: Text(result.added
-            ? s.placeAddedToDay(result.dayLabel)
-            : s.placeAlreadyInDay(result.dayLabel)),
+            ? s.placeAddedToDay(s.tripDay(result.dayIndex + 1))
+            : s.placeAlreadyInDay(s.tripDay(result.dayIndex + 1))),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 4),
         action: SnackBarAction(

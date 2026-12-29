@@ -1,3 +1,5 @@
+import 'package:kltheguide/core/widgets/language_reload.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -41,17 +43,20 @@ class _EbookView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mode = context.select<EbookLibraryViewModel, EbookMode>((vm) => vm.mode);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const _Header(),
-        Expanded(
-          child: IndexedStack(
-            index: mode.index,
-            children: const [ReadFreeView(), BuyPrintView()],
+    return LanguageReload(
+      onChanged: context.read<EbookLibraryViewModel>().load,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const _Header(),
+          Expanded(
+            child: IndexedStack(
+              index: mode.index,
+              children: const [ReadFreeView(), BuyPrintView()],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -83,7 +88,7 @@ class _Header extends StatelessWidget {
                 child: Semantics(
                   header: true,
                   child: Text(
-                    'E-Books',
+                    context.l10n.ebookTitle,
                     style: AppTextStyles.textTheme.headlineLarge
                         ?.copyWith(color: c.onSurface),
                   ),
@@ -163,8 +168,8 @@ class _SegmentedControl extends StatelessWidget {
       ),
       child: Row(
         children: [
-          segment(EbookMode.readFree, 'Read free'),
-          segment(EbookMode.buyPrint, 'Buy print'),
+          segment(EbookMode.readFree, context.l10n.ebookReadFree),
+          segment(EbookMode.buyPrint, context.l10n.ebookBuyPrint),
         ],
       ),
     );

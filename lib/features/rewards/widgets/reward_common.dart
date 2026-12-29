@@ -5,7 +5,7 @@ import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 const rewardSheetShape = RoundedRectangleBorder(
     borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xxl)));
@@ -109,7 +109,7 @@ class RewardMessage extends StatelessWidget {
             OutlinedButton(
               onPressed: onRetry,
               style: rewardOutlinedButton(context),
-              child: Text(S.of(context).exploreRetry),
+              child: Text(AppLocalizations.of(context).exploreRetry),
             ),
           ],
         ],

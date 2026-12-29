@@ -29,6 +29,7 @@ class EventDetailViewModel extends ChangeNotifier {
   TripItem get tripItem => TripItem(
         title: event.title,
         imageUrl: event.thumbUrl,
+        // Shown translated: see `categoryName`.
         category: event.category.isEmpty ? 'Event' : event.category,
         description: event.description,
         address: event.venue,

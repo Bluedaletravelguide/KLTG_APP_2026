@@ -4,7 +4,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/daily_quiz.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// The week's 7 days (Mon–Sun): played days filled, today outlined.
 class QuizWeekDots extends StatelessWidget {
@@ -14,7 +14,7 @@ class QuizWeekDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;

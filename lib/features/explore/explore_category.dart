@@ -1,6 +1,7 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/features/explore/explore_catalog.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// The categories on Home's "Browse by category" tiles. Each opens the
 /// Explore tab on its [tab] (see `ShellViewModel.openExplore`).
@@ -26,10 +27,10 @@ enum ExploreCategory {
 
   /// Short label for tiles (localised where the app has a string).
   String label(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return switch (this) {
-      exploreKl => s.exploreKL,
-      beyondKl => s.beyondKL,
+      exploreKl => s.cityExplore(AppConfig.cityShort),
+      beyondKl => s.cityBeyond(AppConfig.cityShort),
       shop => s.shopLikeLocals,
       spa => s.spaTime,
       stay => s.placesToStay,

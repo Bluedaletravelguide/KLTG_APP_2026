@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -53,8 +54,8 @@ class ReadFreeView extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
           ],
           if (hero == null && sections.isEmpty && !vm.isLoading)
-            const EbookEmptyView(
-              message: 'No e-books to read yet. Please check back soon.',
+            EbookEmptyView(
+              message: context.l10n.ebookNoneToRead,
             ),
         ],
       ),
@@ -81,8 +82,7 @@ class _GuestStrip extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              'Preview the first $pages pages of any book. '
-              'Sign in free to read them all.',
+              context.l10n.ebookGuestPreview(pages),
               style: text.bodyMedium?.copyWith(color: c.onPrimaryContainer),
             ),
           ),
@@ -100,7 +100,7 @@ class _GuestStrip extends StatelessWidget {
               textStyle: text.labelMedium,
               elevation: 1,
             ),
-            child: const Text('Sign in'),
+            child: Text(context.l10n.authSignIn),
           ),
         ],
       ),
@@ -121,14 +121,14 @@ class _LatestEditionCard extends StatelessWidget {
       child: EbookCover(
         url: book.image,
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        semanticLabel: '${book.title} cover',
+        semanticLabel: context.l10n.ebookCoverOf(book.title),
       ),
     );
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const EbookBadge(
-          label: 'Latest edition',
+        EbookBadge(
+          label: context.l10n.ebookLatestEdition,
           background: BrandConfig.orange,
           foreground: BrandConfig.onOrange,
         ),
@@ -145,13 +145,13 @@ class _LatestEditionCard extends StatelessWidget {
           onPressed: () => openEbookReader(context, book),
           style: orangePillStyle(),
           icon: const Icon(Icons.menu_book, size: 18),
-          label: const Text('Read now'),
+          label: Text(context.l10n.ebookReadNow),
         ),
       ],
     );
     return Semantics(
       container: true,
-      label: 'Latest edition',
+      label: context.l10n.ebookLatestEdition,
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
@@ -258,7 +258,9 @@ class _CategorySectionState extends State<_CategorySection> {
                       c.brightness == Brightness.dark ? c.primary : BrandConfig.navy,
                   textStyle: text.labelLarge,
                 ),
-                child: Text(_expanded ? 'Show less' : 'Show all ${books.length}'),
+                child: Text(_expanded
+                    ? context.l10n.showLess
+                    : context.l10n.ebookShowAll(books.length)),
               ),
             ),
         ],
@@ -277,7 +279,7 @@ class _CoverTile extends StatelessWidget {
     final c = context.tokenColors;
     return Semantics(
       button: true,
-      label: 'Read ${book.title}',
+      label: context.l10n.ebookReadTitle(book.title),
       excludeSemantics: true,
       child: Material(
         color: ebookCardColor(context),

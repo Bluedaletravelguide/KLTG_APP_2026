@@ -1,3 +1,6 @@
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:html/parser.dart' as html_parser;
 import 'package:kltheguide/widgets/ad_overlap.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
@@ -10,7 +13,6 @@ import 'package:http/http.dart' as http;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:intl/intl.dart';
 import 'package:kltheguide/services/cache_service.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
@@ -108,7 +110,7 @@ class _BlogListScreenState extends State<BlogListScreen> {
 
   String formatDate(String rawDate) {
     final parsedDate = DateTime.parse(rawDate);
-    final formattedDate = DateFormat('d MMMM y').format(parsedDate);
+    final formattedDate = AppFormats.longDate(CurrentLanguage.l10n, parsedDate);
     return formattedDate;
   }
 
@@ -731,7 +733,11 @@ class _ArticlePageState extends State<ArticlePage> {
               color: Colors.white,
             ),
             const SizedBox(width: 12),
-            Text(nowBookmarked ? 'Bookmark added' : 'Bookmark removed'),
+            Flexible(
+              child: Text(nowBookmarked
+                  ? context.l10n.bookmarkAdded
+                  : context.l10n.bookmarkRemoved),
+            ),
           ],
         ),
         backgroundColor: palette.accent,
@@ -776,15 +782,15 @@ class _ArticlePageState extends State<ArticlePage> {
     String? publishedDate;
     try {
       publishedDate =
-          DateFormat('d MMMM y').format(DateTime.parse(article['published']));
+          AppFormats.longDate(context.l10n, DateTime.parse(article['published']));
     } catch (_) {
       publishedDate = null;
     }
 
     final byline = [
       if (publishedDate != null) publishedDate,
-      '$_readMinutes min read',
-      if (author != null) 'By $author',
+      context.l10n.articleReadMinutes(_readMinutes),
+      if (author != null) context.l10n.articleBy(author),
     ].join('   •   ');
 
     final hasImage = imageUrl != null;
@@ -835,7 +841,7 @@ class _ArticlePageState extends State<ArticlePage> {
                                 color: palette.accent, size: 20),
                             const SizedBox(width: 12),
                             Text(
-                              'Open in Browser',
+                              context.l10n.articleOpenInBrowser,
                               style: TextStyle(
                                   fontSize: 15, color: palette.textPrimary),
                             ),
@@ -896,7 +902,7 @@ class _ArticlePageState extends State<ArticlePage> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                'KL THE GUIDE',
+                                AppConfig.appName.toUpperCase(),
                                 style: TextStyle(
                                   fontFamily: 'Raleway',
                                   fontWeight: FontWeight.w800,
@@ -947,7 +953,7 @@ class _ArticlePageState extends State<ArticlePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'KL THE GUIDE',
+                          AppConfig.appName.toUpperCase(),
                           style: TextStyle(
                             fontFamily: 'Raleway',
                             fontWeight: FontWeight.w800,
@@ -994,7 +1000,7 @@ class _ArticlePageState extends State<ArticlePage> {
                       return Html(
                         data: content.isNotEmpty
                             ? content
-                            : '<p>No content available.</p>',
+                            : '<p>${context.l10n.articleEmpty}</p>',
                         style: {
                           "body": Style(
                             margin: Margins.zero,
@@ -1125,7 +1131,7 @@ class _ArticlePageState extends State<ArticlePage> {
                             color: palette.textPrimary, size: 22),
                         const SizedBox(height: 4),
                         Text(
-                          'Share',
+                          context.l10n.eventsShare,
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
@@ -1155,7 +1161,9 @@ class _ArticlePageState extends State<ArticlePage> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          _bookmarked ? 'Saved' : 'Save',
+                          _bookmarked
+                              ? context.l10n.placeSavedToast
+                              : context.l10n.actionSave,
                           style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,

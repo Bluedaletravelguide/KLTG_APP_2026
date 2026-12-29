@@ -1,16 +1,16 @@
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/stamp_place.dart';
 import 'package:kltheguide/features/passport/passport_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// "45 m", or "1.2 km" from a kilometre up.
-String distanceLabel(S s, num metres) => metres.round() < 1000
-    ? s.passportMetres(metres.round())
-    : s.passportKilometres(NumberFormat('0.0').format(metres / 1000));
+String distanceLabel(AppLocalizations s, num metres) =>
+    AppFormats.distance(s, metres);
 
 /// The orange "Check in" button; a spinner while the server decides.
 class CheckInButton extends StatelessWidget {
@@ -31,7 +31,7 @@ class CheckInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final extra = context.tokenExtraColors;
     final retry = switch (vm.failure?.problem) {
       CheckInProblem.offline || CheckInProblem.other => true,
@@ -71,7 +71,7 @@ class CheckInFailureView extends StatelessWidget {
 
   final PassportViewModel vm;
 
-  static String _text(S s, CheckInFailure f) => switch (f.problem) {
+  static String _text(AppLocalizations s, CheckInFailure f) => switch (f.problem) {
         CheckInProblem.tooFar => s.passportTooFar(
             distanceLabel(s, f.distanceM!), distanceLabel(s, f.radiusM!)),
         CheckInProblem.inaccurate => s.passportInaccurate,
@@ -95,7 +95,7 @@ class CheckInFailureView extends StatelessWidget {
   Widget build(BuildContext context) {
     final failure = vm.failure;
     if (failure == null) return const SizedBox.shrink();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final info = failure.problem == CheckInProblem.alreadyStamped ||
         failure.problem == CheckInProblem.alreadyEarned;

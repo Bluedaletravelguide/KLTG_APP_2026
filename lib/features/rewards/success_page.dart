@@ -13,7 +13,7 @@ import 'package:kltheguide/features/rewards/widgets/collect_section.dart';
 import 'package:kltheguide/features/rewards/widgets/gift_box.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
 import 'package:kltheguide/features/rewards/widgets/voucher_card.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// After redeeming (design: docs/design/rewards/
 /// 14c_mystery_voucher_reveal.html): the chosen voucher is printed like a
@@ -109,7 +109,7 @@ class _SuccessPageState extends State<SuccessPage>
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final claim = widget.result.claim;
     final playing = _controller.isAnimating;
@@ -218,7 +218,7 @@ class _PrintedTicket extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                 ),
                 child: Text(
-                  S.of(context).rewardsStatusReserved.toUpperCase(),
+                  AppLocalizations.of(context).rewardsStatusReserved.toUpperCase(),
                   style: AppTextStyles.monoMedium.copyWith(
                     color: c.secondary,
                     fontSize: 18,
@@ -271,7 +271,7 @@ class _Stage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final text = AppTextStyles.textTheme;
     final balance = result.balance;
     return GiftCard(

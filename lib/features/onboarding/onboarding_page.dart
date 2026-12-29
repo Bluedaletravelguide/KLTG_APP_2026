@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/config/onboarding_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -8,7 +9,7 @@ import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
 import 'package:kltheguide/features/onboarding/launch_flow_view_model.dart';
 import 'package:kltheguide/features/onboarding/widgets/songket_pattern.dart';
 import 'package:kltheguide/features/shell/shell_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Onboarding (design: docs/design/auth/02_onboarding.html), first launch
@@ -51,18 +52,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
     super.dispose();
   }
 
-  List<_SlideText> _texts(S s) => [
+  List<_SlideText> _texts(AppLocalizations s) => [
         (
-          title: s.onboardingSlide1Title(BrandConfig.cityShortName),
-          body: s.onboardingSlide1Body(BrandConfig.cityName),
+          title: s.onboardingSlide1Title(AppConfig.cityShort),
+          body: s.onboardingSlide1Body(AppConfig.cityFull),
         ),
         (
-          title: s.onboardingSlide2Title(BrandConfig.cityShortName),
+          title: s.onboardingSlide2Title(AppConfig.cityShort),
           body: s.onboardingSlide2Body,
         ),
         (
           title: s.onboardingSlide3Title,
-          body: s.onboardingSlide3Body(BrandConfig.appName),
+          body: s.onboardingSlide3Body(AppConfig.appName),
         ),
       ];
 
@@ -90,7 +91,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final texts = _texts(s);
@@ -127,7 +128,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
-                          child: Text(BrandConfig.appName,
+                          child: Text(AppConfig.appName,
                               style: text.labelLarge
                                   ?.copyWith(color: c.primary)),
                         ),
@@ -350,7 +351,7 @@ class _Dots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,

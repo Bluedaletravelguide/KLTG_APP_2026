@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
@@ -166,7 +167,7 @@ class PartnerBadge extends StatelessWidget {
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: _Ribbon(
-                      label: stampDateLabel(at), color: color, unit: unit),
+                      label: stampDateLabel(context.l10n, at), color: color, unit: unit),
                 ),
             ],
           ),

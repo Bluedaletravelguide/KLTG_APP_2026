@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -9,7 +10,7 @@ import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/quiz/daily_quiz_view_model.dart';
 import 'package:kltheguide/features/quiz/quiz_page.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_week_dots.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Home's "Daily KL Quiz" card for members: this week's days, today's
@@ -29,7 +30,7 @@ class HomeQuizCard extends StatelessWidget {
     final vm = context.watch<DailyQuizViewModel>();
     if (vm.status == DailyQuizStatus.notReady) return const SizedBox.shrink();
 
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final quiz = vm.quiz;
@@ -96,11 +97,11 @@ class GuestQuizCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return _QuizCard(children: [
       const SizedBox(height: AppSpacing.sm),
       Text(
-        s.quizGuestTeaser(BrandConfig.cityShortName),
+        s.quizGuestTeaser(AppConfig.cityShort),
         style: AppTextStyles.textTheme.bodyMedium
             ?.copyWith(color: context.tokenColors.onSurfaceVariant),
       ),
@@ -119,7 +120,7 @@ class _QuizCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     return Padding(
@@ -135,16 +136,19 @@ class _QuizCard extends StatelessWidget {
                 Icon(Icons.quiz_outlined, size: 22, color: c.secondary),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text(s.guestDailyQuiz,
+                  child: Text(s.guestDailyQuiz(AppConfig.cityShort),
                       style: AppTextStyles.textTheme.titleMedium
                           ?.copyWith(color: c.onSurface)),
                 ),
                 if (points != null)
-                  HomeChip(
-                    label: s.quizPoints(points!.total),
-                    background: extra.accent,
-                    foreground: extra.onAccent,
-                    mono: true,
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 140),
+                    child: HomeChip(
+                      label: s.quizPoints(points!.total),
+                      background: extra.accent,
+                      foreground: extra.onAccent,
+                      mono: true,
+                    ),
                   ),
               ],
             ),

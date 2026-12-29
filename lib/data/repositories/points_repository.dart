@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/core/json.dart';
 import 'package:kltheguide/core/result.dart';
 import 'package:kltheguide/data/models/points_entry.dart';
@@ -50,8 +51,8 @@ class PointsRepository {
   /// carries the server's `error` message as-is, and the HTTP status.
   Future<Result<JsonMap>> _send(Map<String, String> fields) async {
     if (!_api.hasAuthToken) {
-      return const Result.error(ApiException(
-          ApiErrorKind.http, 'Please sign in first.',
+      return Result.error(ApiException(
+          ApiErrorKind.http, CurrentLanguage.l10n.errorSignInFirst,
           statusCode: 401));
     }
     final ApiResponse response;
@@ -73,9 +74,7 @@ class PointsRepository {
       response.isSuccess ? ApiErrorKind.server : ApiErrorKind.http,
       (serverMessage != null && serverMessage.isNotEmpty)
           ? serverMessage
-          : json == null
-              ? 'Unexpected response from server (HTTP ${response.statusCode}).'
-              : 'Request failed (HTTP ${response.statusCode}).',
+          : CurrentLanguage.l10n.errorServer(response.statusCode),
       statusCode: response.statusCode,
     ));
   }

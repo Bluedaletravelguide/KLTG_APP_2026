@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/features/shell/widgets/profile_avatar_button.dart';
@@ -50,7 +51,7 @@ class ShellTopBar extends StatelessWidget {
       titleSpacing: AppSpacing.md,
       title: onLogoTap == null
           ? KlLogo(height: logo)
-          : KlLogo(height: logo, onTap: onLogoTap, tapHint: 'Scroll to top'),
+          : KlLogo(height: logo, onTap: onLogoTap, tapHint: context.l10n.scrollToTop),
       actions: [
         AppBarMore(iconColor: palette.accent),
         const Padding(

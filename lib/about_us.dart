@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:kltheguide/home_page_v2.dart';
@@ -6,7 +7,7 @@ import 'package:kltheguide/theme/app_icons.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'services/api_service.dart';
 import 'widgets/api_future_view.dart';
 import 'widgets/content_safe_area.dart';
@@ -30,7 +31,7 @@ class AboutUsPage extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).aboutUs,
+          AppLocalizations.of(context).aboutUs,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -65,7 +66,7 @@ class AboutUsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'KL The Guide',
+                      AppConfig.appName,
                       style: TextStyle(
                         fontFamily: 'Raleway',
                         fontWeight: FontWeight.w900,
@@ -96,7 +97,7 @@ class AboutUsPage extends StatelessWidget {
                   children: [
                     _buildSectionHeader(
                       icon: Icons.business_rounded,
-                      title: S.of(context).ourCompany,
+                      title: AppLocalizations.of(context).ourCompany,
                       palette: palette,
                     ),
                     const SizedBox(height: 16),
@@ -109,7 +110,7 @@ class AboutUsPage extends StatelessWidget {
                         boxShadow: context.cardShadow,
                       ),
                       child: Text(
-                        S.of(context).ourCompanyDescription,
+                        AppLocalizations.of(context).ourCompanyDescription(AppConfig.appName, AppConfig.cityFull),
                         textAlign: TextAlign.justify,
                         style: TextStyle(
                           fontSize: 16,
@@ -131,7 +132,7 @@ class AboutUsPage extends StatelessWidget {
                   children: [
                     _buildSectionHeader(
                       icon: Icons.share_rounded,
-                      title: S.of(context).findUs,
+                      title: AppLocalizations.of(context).findUs,
                       palette: palette,
                     ),
                     const SizedBox(height: 20),
@@ -161,7 +162,7 @@ class AboutUsPage extends StatelessWidget {
                         _buildSocialMediaButton(
                           icon: Icons.public,
                           colors: cards.website,
-                          label: 'Website',
+                          label: context.l10n.website,
                           url: field(info, 'website_url'),
                         ),
                       ],
@@ -207,7 +208,7 @@ class AboutUsPage extends StatelessWidget {
                                 color: Colors.red.shade400),
                             const SizedBox(width: 8),
                             Text(
-                              S.of(context).errorLoadingVersion,
+                              AppLocalizations.of(context).errorLoadingVersion,
                               style: TextStyle(color: Colors.red.shade400),
                             ),
                           ],
@@ -235,7 +236,7 @@ class AboutUsPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              S.of(context).appVersion(appVersion, buildNumber),
+                              AppLocalizations.of(context).appVersion(appVersion, buildNumber),
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
@@ -256,7 +257,7 @@ class AboutUsPage extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      '© ${DateTime.now().year} KL The Guide',
+                      '© ${DateTime.now().year} ${AppConfig.appName}',
                       style: TextStyle(
                         fontSize: 12,
                         color: palette.textSecondary,
@@ -264,7 +265,7 @@ class AboutUsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'All Rights Reserved',
+                      context.l10n.aboutRightsReserved,
                       style: TextStyle(
                         fontSize: 12,
                         color: palette.textSecondary,
@@ -301,14 +302,16 @@ class AboutUsPage extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Text(
-          title,
-          style: TextStyle(
-            fontFamily: 'Raleway',
-            fontSize: 24,
-            fontWeight: FontWeight.w800,
-            color: palette.textPrimary,
-            letterSpacing: 0.3,
+        Flexible(
+          child: Text(
+            title,
+            style: TextStyle(
+              fontFamily: 'Raleway',
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+              color: palette.textPrimary,
+              letterSpacing: 0.3,
+            ),
           ),
         ),
       ],

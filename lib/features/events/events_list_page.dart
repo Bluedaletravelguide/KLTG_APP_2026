@@ -3,6 +3,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
+import 'package:kltheguide/core/widgets/language_reload.dart';
 import 'package:kltheguide/data/repositories/push_repository.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/events/event_detail_page.dart';
@@ -10,7 +11,7 @@ import 'package:kltheguide/features/events/event_format.dart';
 import 'package:kltheguide/features/events/weekly_events_view_model.dart';
 import 'package:kltheguide/features/events/widgets/event_poster.dart';
 import 'package:kltheguide/features/events/widgets/event_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The "Get alerts when new free events are posted?" question, asked once,
@@ -59,7 +60,7 @@ class _EventsListPageState extends State<EventsListPage> {
   Future<void> _maybeAskForAlerts() async {
     if (!mounted || !context.read<WeeklyEventsViewModel>().isMember) return;
     if (!await _prompt.shouldAsk() || !mounted) return;
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final allow = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -86,7 +87,7 @@ class _EventsListPageState extends State<EventsListPage> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<WeeklyEventsViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
 
     return Scaffold(
@@ -96,21 +97,24 @@ class _EventsListPageState extends State<EventsListPage> {
         backgroundColor: c.surface,
         surfaceTintColor: Colors.transparent,
       ),
-      body: SafeArea(
-        top: false,
-        bottom: false, // scrolls behind the dock
-        child: !vm.isMember
-            ? _MembersOnly(onSignIn: () => showSignIn(context))
-            : RefreshIndicator(
-                onRefresh: vm.refresh,
-                child: _body(context, vm),
-              ),
+      body: LanguageReload(
+        onChanged: vm.refresh,
+        child: SafeArea(
+          top: false,
+          bottom: false, // scrolls behind the dock
+          child: !vm.isMember
+              ? _MembersOnly(onSignIn: () => showSignIn(context))
+              : RefreshIndicator(
+                  onRefresh: vm.refresh,
+                  child: _body(context, vm),
+                ),
+        ),
       ),
     );
   }
 
   Widget _body(BuildContext context, WeeklyEventsViewModel vm) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     switch (vm.status) {
       case EventsStatus.loading:
         return const Center(child: CircularProgressIndicator());
@@ -235,7 +239,7 @@ class _MembersOnly extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return _Message(
       icon: Icons.lock_outline,
       text: '${s.eventsMembersOnly}\n${s.eventsGuestCountBody}',

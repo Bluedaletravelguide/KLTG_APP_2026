@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kltheguide/data/repositories/trip_repository.dart';
 import 'package:kltheguide/data/services/reminder_scheduler.dart';
@@ -45,6 +46,11 @@ class TripReminderSync {
     await _queue;
   }
 
+  /// Schedules every reminder again in the app's new language.
+  void languageChanged() {
+    if (_started && !_disposed) _onChanged();
+  }
+
   void _onChanged() {
     final next = remindersIn(_repository.days.value);
     final previous = _current;
@@ -70,14 +76,14 @@ class TripReminderSync {
 
   /// Every reminder in [days], by item id.
   static Map<String, TripReminder> remindersIn(List<TripDay> days) => {
-        for (final day in days)
+        for (final (i, day) in days.indexed)
           for (final item in day.items)
             if (item.reminderAt != null && item.id.isNotEmpty)
               item.id: TripReminder(
                 itemId: item.id,
                 at: item.reminderAt!,
                 title: item.title,
-                dayLabel: day.label,
+                dayLabel: CurrentLanguage.l10n.tripDay(i + 1),
               ),
       };
 

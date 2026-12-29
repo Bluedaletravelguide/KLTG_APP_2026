@@ -1,3 +1,5 @@
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -8,7 +10,7 @@ import 'package:kltheguide/features/explore/explore_catalog.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
 import 'package:kltheguide/features/trip/trip_view_model.dart';
 import 'package:kltheguide/features/trip/widgets/trip_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/models/trip_day.dart';
 import 'package:kltheguide/models/trip_item.dart';
 import 'package:provider/provider.dart';
@@ -94,7 +96,7 @@ class MyTripPage extends StatelessWidget {
       bottomNavigationBar: day == null
           ? null
           : TripTotalBar(
-              dayLabel: day.label,
+              dayLabel: context.l10n.tripDay(vm.selectedDay + 1),
               dayTotal: vm.dayTotal(vm.selectedDay),
               tripTotal: vm.days.length > 1 ? vm.tripTotal : null,
             ),
@@ -170,7 +172,7 @@ class _TripMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vm = context.read<TripViewModel>();
     final c = context.tokenColors;
     return Material(
@@ -198,7 +200,7 @@ class _TripMenu extends StatelessWidget {
             value: _MenuAction.removeDay,
             child: ListTile(
               leading: Icon(Icons.delete_outline, color: c.error),
-              title: Text(s.tripRemoveDay(vm.days[dayIndex].label),
+              title: Text(s.tripRemoveDay(s.tripDay(dayIndex + 1)),
                   style: TextStyle(color: c.error)),
               contentPadding: EdgeInsets.zero,
             ),
@@ -209,18 +211,18 @@ class _TripMenu extends StatelessWidget {
   }
 
   static Future<void> _share(BuildContext context, List<TripDay> days) {
-    final s = S.of(context);
-    final buffer = StringBuffer(s.tripShareHeading);
-    for (final day in days) {
+    final s = AppLocalizations.of(context);
+    final buffer = StringBuffer(s.tripShareHeading(AppConfig.appName));
+    for (final (i, day) in days.indexed) {
       buffer
         ..writeln()
         ..writeln()
-        ..write(day.label);
+        ..write(s.tripDay(i + 1));
       for (final item in day.items) {
         final time = item.scheduledMinutes == null
             ? ''
             : '${formatMinutes(context, item.scheduledMinutes!)} — ';
-        final category = item.category.isEmpty ? '' : ' (${item.category})';
+        final category = item.category.isEmpty ? '' : ' (${categoryName(s, item.category)})';
         final cost = item.estimatedCost == null
             ? ''
             : ' · ${formatRm(item.estimatedCost!)}';
@@ -230,7 +232,7 @@ class _TripMenu extends StatelessWidget {
       }
     }
     return SharePlus.instance.share(
-      ShareParams(text: buffer.toString(), subject: s.tripShareHeading),
+      ShareParams(text: buffer.toString(), subject: s.tripShareHeading(AppConfig.appName)),
     );
   }
 
@@ -239,12 +241,12 @@ class _TripMenu extends StatelessWidget {
     TripViewModel vm,
     int index,
   ) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final day = vm.days[index];
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(s.tripRemoveDay(day.label)),
+        title: Text(s.tripRemoveDay(s.tripDay(index + 1))),
         content: Text(s.tripRemoveDayBody(day.items.length)),
         actions: [
           TextButton(
@@ -269,7 +271,7 @@ enum _ItemAction { cost, reminder, clearReminder, move, remove }
 /// The item sheet and what its rows do.
 abstract final class _ItemActions {
   static Future<void> open(BuildContext context, TripItem item) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final reminder = item.reminderAt;
@@ -354,7 +356,7 @@ abstract final class _ItemActions {
   }
 
   static Future<void> remove(BuildContext context, TripItem item) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vm = context.read<TripViewModel>();
     final messenger = ScaffoldMessenger.of(context);
     final removed = await vm.removeItem(item);
@@ -399,7 +401,7 @@ abstract final class _ItemActions {
     TripItem item,
     DateTime? at,
   ) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vm = context.read<TripViewModel>();
     final messenger = ScaffoldMessenger.of(context);
     final when = at == null ? '' : formatReminder(context, at);
@@ -419,13 +421,13 @@ abstract final class _ItemActions {
           ReminderOutcome.set => s.tripReminderSet(when),
           ReminderOutcome.cleared => s.tripReminderRemoved,
           ReminderOutcome.inPast => s.tripReminderPast,
-          ReminderOutcome.permissionDenied => s.tripReminderDenied,
+          ReminderOutcome.permissionDenied => s.tripReminderDenied(AppConfig.appName),
         }),
       ));
   }
 
   static Future<void> _move(BuildContext context, TripItem item) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vm = context.read<TripViewModel>();
     final messenger = ScaffoldMessenger.of(context);
     final from = vm.selectedDay;
@@ -464,7 +466,7 @@ abstract final class _ItemActions {
     final moved = to < 0
         ? await vm.moveItemToNewDay(item)
         : await vm.moveItem(item, to);
-    final label = to < 0 ? vm.days.last.label : vm.days[to].label;
+    final label = s.tripDay(to < 0 ? vm.days.length : to + 1);
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
@@ -476,12 +478,12 @@ abstract final class _ItemActions {
 
   static Widget _dayTile(
       BuildContext context, TripDay day, int index, TripItem item) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final taken = day.items.any((i) => i.dedupeKey == item.dedupeKey);
     return ListTile(
       enabled: !taken,
       leading: const Icon(Icons.calendar_today_outlined),
-      title: Text(day.label),
+      title: Text(s.tripDay(index + 1)),
       subtitle: Text(taken ? s.placeAlreadyAdded : s.placeDayCount(day.items.length)),
       onTap: () => Navigator.of(context).pop(index),
     );
@@ -504,7 +506,10 @@ class _CostDialogState extends State<_CostDialog> {
   late final _controller = TextEditingController(
     text: widget.initial == null
         ? ''
-        : formatRm(widget.initial!).substring(3).replaceAll(',', ''),
+        : widget.initial!
+            .toStringAsFixed(widget.initial! == widget.initial!.roundToDouble()
+                ? 0
+                : 2),
   );
 
   @override
@@ -520,7 +525,7 @@ class _CostDialogState extends State<_CostDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(s.tripCostTitle),
       content: Form(

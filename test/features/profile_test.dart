@@ -1,3 +1,4 @@
+import 'package:kltheguide/features/language/locale_view_model.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -19,7 +20,7 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/passport/points_view_model.dart';
 import 'package:kltheguide/features/passport/stamp_count_view_model.dart';
 import 'package:kltheguide/features/profile/profile_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -142,6 +143,7 @@ void main() {
     await tester.pumpWidget(MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: auth),
+        ChangeNotifierProvider(create: (_) => LocaleViewModel()),
         ChangeNotifierProvider(
             create: (_) =>
                 PointsViewModel(repository: points, auth: auth)..init()),
@@ -154,12 +156,12 @@ void main() {
       child: MaterialApp(
         theme: ThemeData(brightness: brightness),
         localizationsDelegates: const [
-          S.delegate,
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: const ProfilePage(),
       ),
     ));

@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/constants/app_colors.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/theme/app_surface.dart';
 
@@ -220,8 +220,8 @@ class _ContentCardState extends State<ContentCard> {
                 ),
                 child: Text(
                   !hasDetailPage && _expanded
-                      ? S.of(context).showLess
-                      : S.of(context).readMore,
+                      ? AppLocalizations.of(context).showLess
+                      : AppLocalizations.of(context).readMore,
                 ),
               ),
           ],

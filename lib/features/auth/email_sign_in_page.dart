@@ -9,7 +9,7 @@ import 'package:kltheguide/features/auth/create_account_page.dart';
 import 'package:kltheguide/features/auth/forgot_password_page.dart';
 import 'package:kltheguide/features/auth/google_sign_in_button.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 enum _Action { email, google }
@@ -43,16 +43,16 @@ class _EmailSignInPageState extends State<EmailSignInPage> {
     super.dispose();
   }
 
-  String? _emailError(S s) =>
+  String? _emailError(AppLocalizations s) =>
       _submitted && !AuthValidators.isValidEmail(_email.text)
           ? s.authEmailInvalid
           : null;
 
-  String? _passwordError(S s) =>
+  String? _passwordError(AppLocalizations s) =>
       _submitted && _password.text.isEmpty ? s.authPasswordRequired : null;
 
   Future<void> _signIn() async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     setState(() => _submitted = true);
     if (_emailError(s) != null || _passwordError(s) != null) return;
     FocusScope.of(context).unfocus();
@@ -95,7 +95,7 @@ class _EmailSignInPageState extends State<EmailSignInPage> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final auth = context.watch<AuthViewModel>();
     final busy = auth.isLoading;

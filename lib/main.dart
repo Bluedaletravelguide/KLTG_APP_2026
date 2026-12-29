@@ -14,8 +14,8 @@ import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:kltheguide/voucher.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'generated/l10n.dart';
+
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:kltheguide/maps_page.dart';
 import 'package:kltheguide/data/services/launch_flow_store.dart';
@@ -29,13 +29,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kltheguide/core/theme/font_licenses.dart';
 import 'package:kltheguide/theme/app_theme.dart';
 import 'package:kltheguide/services/url_service.dart';
-import 'package:kltheguide/services/locale_service.dart';
+import 'package:kltheguide/features/language/locale_view_model.dart';
 import 'package:kltheguide/services/theme_service.dart';
 import 'package:kltheguide/services/accent_color_service.dart';
 import 'package:kltheguide/services/preferences_service.dart';
 import 'package:kltheguide/settings_page.dart';
 import 'package:kltheguide/widgets/purchase_book_popup.dart';
-import 'package:kltheguide/constants/app_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/services/app_open_ad_manager.dart';
@@ -54,6 +54,7 @@ import 'package:kltheguide/features/passport/stamp_count_view_model.dart';
 import 'package:kltheguide/features/quiz/daily_quiz_view_model.dart';
 import 'package:kltheguide/features/trip/trip_view_model.dart';
 import 'package:pdfrx/pdfrx.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
 
@@ -87,7 +88,10 @@ void main() async {
 
   await FlutterDownloader.initialize(debug: true, ignoreSsl: true);
 
-  final savedLocale = await LocaleService.loadSavedLocale();
+  // Dates outside the widgets too, e.g. in notifications.
+  await initializeDateFormatting();
+  // Also sets the language of API calls and notifications.
+  final localeViewModel = await LocaleViewModel.load();
   final savedThemeMode = await ThemeService.loadSavedThemeMode();
   final savedAccentPreset = await AccentColorService.loadSavedAccentPreset();
 
@@ -96,6 +100,7 @@ void main() async {
     // created until a view model reads it), then app-wide view models.
     providers: [
       ...buildDataProviders(analytics: analytics),
+      ChangeNotifierProvider<LocaleViewModel>.value(value: localeViewModel),
       ChangeNotifierProvider<LaunchFlowViewModel>.value(value: launchFlow),
       // Not lazy: created at launch so the saved-session check runs once.
       ChangeNotifierProvider<AuthViewModel>(
@@ -148,15 +153,20 @@ void main() async {
       // Not lazy: loads the trip and reschedules its saved reminders at
       // launch; My Trip and Place Detail share it.
       ChangeNotifierProvider<TripViewModel>(
-        create: (context) => TripViewModel(
-          repository: context.read(),
-          reminders: context.read(),
-        )..init(),
+        create: (context) {
+          final trip = TripViewModel(
+            repository: context.read(),
+            reminders: context.read(),
+          )..init();
+          // Both live as long as the app.
+          localeViewModel.addListener(trip.languageChanged);
+          return trip;
+        },
         lazy: false,
       ),
     ],
     child: MyApp(
-      initialLocale: savedLocale,
+
       initialThemeMode: savedThemeMode,
       initialAccentPreset: savedAccentPreset,
       showOnboarding: launchFlow.isFirstLaunch,
@@ -183,14 +193,14 @@ void main() async {
 class MyApp extends StatefulWidget {
   const MyApp({
     super.key,
-    this.initialLocale,
+
     this.initialThemeMode,
     this.initialAccentPreset,
     this.showOnboarding = false,
     this.analyticsObserver,
   });
 
-  final Locale? initialLocale;
+
   final ThemeMode? initialThemeMode;
   final AccentPreset? initialAccentPreset;
 
@@ -201,10 +211,6 @@ class MyApp extends StatefulWidget {
   /// Logs a `screen_view` for every named route.
   final NavigatorObserver? analyticsObserver;
 
-  static void setLocale(BuildContext context, Locale newLocale) {
-    _MyAppState? state = context.findAncestorStateOfType<_MyAppState>();
-    state?.changeLocale(newLocale);
-  }
 
   static void setThemeMode(BuildContext context, ThemeMode newMode) {
     _MyAppState? state = context.findAncestorStateOfType<_MyAppState>();
@@ -231,7 +237,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  Locale? _locale;
+
   ThemeMode _themeMode = ThemeMode.system;
   AccentPreset _accentPreset = AccentPreset.blue;
   // Physical-copy popup on every page the user opens (see
@@ -244,7 +250,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    _locale = widget.initialLocale;
+
     _themeMode = widget.initialThemeMode ?? ThemeMode.system;
     _accentPreset = widget.initialAccentPreset ?? AccentPreset.blue;
   }
@@ -256,12 +262,6 @@ class _MyAppState extends State<MyApp> {
     super.dispose();
   }
 
-  void changeLocale(Locale locale) {
-    setState(() {
-      _locale = locale;
-    });
-    LocaleService.saveLocale(locale);
-  }
 
   void changeThemeMode(ThemeMode mode) {
     setState(() {
@@ -282,19 +282,15 @@ class _MyAppState extends State<MyApp> {
     return AccentScope(
       preset: _accentPreset,
       child: MaterialApp(
-        title: 'KL The Guide',
+        title: AppConfig.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
         themeMode: _themeMode,
-        locale: _locale,
-        supportedLocales: S.delegate.supportedLocales,
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
+        // Chosen in Settings, or the phone's: see LocaleViewModel.
+        locale: context.watch<LocaleViewModel>().language.locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         // home: const Scaffold(body: SkylineBackground()),
         // The native splash stays only until this first frame (no extra
         // delay). First launch: "Begin your KL journey" -> Onboarding ->
@@ -712,7 +708,7 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
             IconButton(
               icon: const Icon(Icons.settings_outlined),
               color: homePalette.accent,
-              tooltip: S.of(context).settings,
+              tooltip: AppLocalizations.of(context).settings,
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const SettingsPage()),
               ),
@@ -754,12 +750,12 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
               NavigationDestination(
                 selectedIcon: Icon(Icons.home),
                 icon: Icon(Icons.home_outlined),
-                label: S.of(context).home,
+                label: AppLocalizations.of(context).home,
               ),
               NavigationDestination(
                 selectedIcon: Icon(Icons.article),
                 icon: Icon(Icons.article_outlined),
-                label: S.of(context).blog,
+                label: AppLocalizations.of(context).blog,
               ),
               NavigationDestination(
                 selectedIcon: Icon(Icons.map),
@@ -770,12 +766,12 @@ class _MyHomePageState extends State<MyHomePage> with WidgetsBindingObserver {
               NavigationDestination(
                 selectedIcon: Icon(Icons.menu_book),
                 icon: Icon(Icons.menu_book_outlined),
-                label: S.of(context).ebook,
+                label: AppLocalizations.of(context).ebook,
               ),
               NavigationDestination(
                 selectedIcon: Icon(Icons.discount),
                 icon: Icon(Icons.discount_outlined),
-                label: S.of(context).Contest,
+                label: AppLocalizations.of(context).contest,
               ),
             ],
           ),

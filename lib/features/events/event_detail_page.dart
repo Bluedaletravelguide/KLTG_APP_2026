@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -13,7 +14,7 @@ import 'package:kltheguide/features/events/widgets/event_widgets.dart';
 import 'package:kltheguide/features/place/widgets/add_to_trip_sheet.dart';
 import 'package:kltheguide/features/place/widgets/place_sections.dart';
 import 'package:kltheguide/features/trip/my_trip_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -61,7 +62,7 @@ class _EventDetailView extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<EventDetailViewModel>();
     final event = vm.event;
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final format = EventFormat(context, BrandConfig.cityNow());
@@ -190,7 +191,7 @@ class _EventDetailView extends StatelessWidget {
 
   Future<void> _share(
       BuildContext context, WeeklyEvent event, EventFormat format) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final lines = [
       event.title,
       '${format.longDate(event.day)} · ${format.timeRange(event)}',
@@ -198,7 +199,7 @@ class _EventDetailView extends StatelessWidget {
       s.eventsFreeEntry,
       if (event.mapsUri != null) event.mapsUri.toString(),
       '',
-      '${BrandConfig.appName} · ${BrandConfig.website}',
+      '${AppConfig.appName} · ${AppConfig.website}',
     ];
     return SharePlus.instance.share(
       ShareParams(text: lines.join('\n'), subject: event.title),
@@ -206,7 +207,7 @@ class _EventDetailView extends StatelessWidget {
   }
 
   Future<void> _addToTrip(BuildContext context, EventDetailViewModel vm) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context, rootNavigator: true);
     final shell = MyTripPage.maybeShell(context);
@@ -221,8 +222,8 @@ class _EventDetailView extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: Text(result.added
-            ? s.placeAddedToDay(result.dayLabel)
-            : s.placeAlreadyInDay(result.dayLabel)),
+            ? s.placeAddedToDay(s.tripDay(result.dayIndex + 1))
+            : s.placeAlreadyInDay(s.tripDay(result.dayIndex + 1))),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 4),
         action: SnackBarAction(

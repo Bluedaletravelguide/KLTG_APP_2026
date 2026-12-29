@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kltheguide/core/result.dart';
 import 'package:kltheguide/data/services/api_exception.dart';
+import 'package:kltheguide/data/services/api_language.dart';
 
 /// The raw answer to a request: status code and body, not yet decoded.
 class ApiResponse {
@@ -27,6 +28,9 @@ class ApiResponse {
 /// `token` POST field (some hosts strip the header). [getJson] never sends
 /// it, as it calls third-party APIs. A 401 answer to a request that carried
 /// the token is announced on [unauthorized].
+///
+/// Language: every backend request also carries the app's language as a
+/// `lang` POST field and an `Accept-Language` header ([getJson] doesn't).
 ///
 /// No method throws: every failure (no connection, timeout, non-2xx status,
 /// malformed JSON) comes back as a `Result.error` holding an [ApiException].
@@ -99,7 +103,11 @@ class ApiClient {
     Duration? timeout,
   }) {
     final withToken = sendToken && hasAuthToken;
-    final allFields = withToken ? {...fields, 'token': authToken!} : fields;
+    final allFields = {
+      ...fields,
+      ...apiLanguageFields,
+      if (withToken) 'token': authToken!,
+    };
     final headers = _headers(withToken);
     final Object body;
     if (listFields.isEmpty) {
@@ -127,6 +135,7 @@ class ApiClient {
     final request = http.MultipartRequest('POST', baseUri)
       ..headers.addAll(_headers(withToken))
       ..fields.addAll(fields)
+      ..fields.addAll(apiLanguageFields)
       ..files.addAll(files);
     if (withToken) request.fields['token'] = authToken!;
     return _guard(
@@ -172,6 +181,7 @@ class ApiClient {
 
   Map<String, String> _headers(bool withToken) => {
         ...defaultHeaders,
+        ...apiLanguageHeaders,
         if (withToken) 'Authorization': 'Bearer $authToken',
       };
 

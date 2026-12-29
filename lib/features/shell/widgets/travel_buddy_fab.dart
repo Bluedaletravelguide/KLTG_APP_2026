@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
@@ -15,10 +16,10 @@ class TravelBuddyFab extends StatelessWidget {
   Widget build(BuildContext context) {
     final extra = context.tokenExtraColors;
     return Tooltip(
-      message: 'Open Travel Buddy',
+      message: context.l10n.buddyOpen,
       child: Semantics(
         button: true,
-        label: 'Open Travel Buddy',
+        label: context.l10n.buddyOpen,
         excludeSemantics: true,
         child: Material(
           color: extra.accent,

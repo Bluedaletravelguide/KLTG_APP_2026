@@ -5,7 +5,7 @@ import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/google_sign_in_button.dart';
 import 'package:kltheguide/features/auth/sign_in_prompt.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The "Sign in to unlock" bottom sheet for a locked feature (design:
@@ -63,7 +63,7 @@ class _SignInSheetState extends State<_SignInSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final auth = context.watch<AuthViewModel>();

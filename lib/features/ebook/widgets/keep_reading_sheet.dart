@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -114,12 +115,12 @@ class _KeepReadingSheetState extends State<_KeepReadingSheet> {
                     children: [
                       Semantics(
                         header: true,
-                        child: Text('Keep reading for free',
+                        child: Text(context.l10n.ebookKeepReading,
                             style: text.headlineMedium
                                 ?.copyWith(color: c.onSurface)),
                       ),
                       const SizedBox(height: AppSpacing.xs),
-                      Text('Sign in to read the whole book',
+                      Text(context.l10n.ebookSignInToRead,
                           style: text.bodyMedium
                               ?.copyWith(color: c.onSurfaceVariant)),
                     ],
@@ -152,7 +153,7 @@ class _KeepReadingSheetState extends State<_KeepReadingSheet> {
                 side: BorderSide(color: c.outlineVariant),
                 textStyle: text.labelLarge,
               ),
-              child: const Text('Sign in with email'),
+              child: Text(context.l10n.authContinueWithEmail),
             ),
             const SizedBox(height: AppSpacing.xs),
             TextButton(
@@ -162,7 +163,7 @@ class _KeepReadingSheetState extends State<_KeepReadingSheet> {
                 minimumSize: const Size.fromHeight(AppSpacing.minTouch),
                 textStyle: text.labelLarge,
               ),
-              child: const Text('Not now'),
+              child: Text(context.l10n.guestNotNow),
             ),
           ],
         ),

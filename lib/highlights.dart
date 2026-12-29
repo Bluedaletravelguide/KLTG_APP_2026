@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
@@ -7,7 +8,7 @@ import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/content_card.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'services/api_service.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'widgets/content_safe_area.dart';
@@ -46,7 +47,7 @@ class GlancePage extends StatelessWidget {
       backgroundColor: palette.background,
       appBar: _subPageAppBar(
         context: context,
-        title: S.of(context).klAtAGlance,
+        title: AppLocalizations.of(context).cityGlance(AppConfig.cityShort),
         palette: palette,
       ),
       body: ContentSafeArea(child: TopBannerAdLayout(
@@ -100,7 +101,7 @@ class GlancePage extends StatelessWidget {
                   left: 20,
                   right: 20,
                   child: Text(
-                    S.of(context).klAtAGlance,
+                    AppLocalizations.of(context).cityGlance(AppConfig.cityShort),
                     style: const TextStyle(
                       fontFamily: 'Raleway',
                       fontSize: 28,
@@ -137,7 +138,7 @@ class GlancePage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          S.of(context).klDescription1,
+                          AppLocalizations.of(context).glanceBody1(AppConfig.cityFull, AppConfig.cityShort),
                           textAlign: TextAlign.justify,
                           style: TextStyle(
                             fontSize: 16,
@@ -147,7 +148,7 @@ class GlancePage extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          S.of(context).klDescription2,
+                          AppLocalizations.of(context).glanceBody2(AppConfig.cityFull, AppConfig.cityShort),
                           textAlign: TextAlign.justify,
                           style: TextStyle(
                             fontSize: 16,
@@ -194,7 +195,7 @@ class GetAround extends StatelessWidget {
       backgroundColor: palette.background,
       appBar: _subPageAppBar(
         context: context,
-        title: S.of(context).gettingAroundKL,
+        title: AppLocalizations.of(context).cityGettingAround(AppConfig.cityShort),
         palette: palette,
       ),
       body: ContentSafeArea(child: TopBannerAdLayout(
@@ -220,29 +221,29 @@ class MyList extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<ItemData> items = [
       ItemData(
-        S.of(this.context).lrtTitle,
+        AppLocalizations.of(this.context).lrtTitle,
         field(images, 'lrt'),
-        S.of(this.context).lrtDescription,
+        AppLocalizations.of(this.context).lrtDescription(AppConfig.cityFull),
       ),
       ItemData(
-        S.of(this.context).mrtTitle,
+        AppLocalizations.of(this.context).mrtTitle,
         field(images, 'mrt'),
-        S.of(this.context).mrtDescription,
+        AppLocalizations.of(this.context).mrtDescription,
       ),
       ItemData(
-        S.of(this.context).ktmKomuterTitle,
+        AppLocalizations.of(this.context).ktmKomuterTitle,
         field(images, 'ktm'),
-        S.of(this.context).ktmKomuterDescription,
+        AppLocalizations.of(this.context).ktmKomuterDescription,
       ),
       ItemData(
-        S.of(this.context).klMonorailTitle,
+        AppLocalizations.of(this.context).klMonorailTitle,
         field(images, 'monorail'),
-        S.of(this.context).klMonorailDescription,
+        AppLocalizations.of(this.context).klMonorailDescription(AppConfig.cityFull),
       ),
       ItemData(
-        S.of(this.context).rapidKLBusTitle,
+        AppLocalizations.of(this.context).rapidKLBusTitle,
         field(images, 'bus'),
-        S.of(this.context).rapidKLBusDescription,
+        AppLocalizations.of(this.context).rapidKLBusDescription,
       ),
     ];
 
@@ -309,7 +310,7 @@ class TravelTips extends StatelessWidget {
       backgroundColor: palette.background,
       appBar: _subPageAppBar(
         context: context,
-        title: S.of(context).travelTips,
+        title: AppLocalizations.of(context).travelTips,
         palette: palette,
       ),
       body: ContentSafeArea(child: TopBannerAdLayout(
@@ -392,13 +393,13 @@ class MyList2 extends StatelessWidget {
   String _getLocalizedTitle(int index, BuildContext context) {
     switch (index) {
       case 0:
-        return S.of(context).weatherTitle;
+        return AppLocalizations.of(context).weatherTitle;
       case 1:
-        return S.of(context).timeZoneTitle;
+        return AppLocalizations.of(context).timeZoneTitle;
       case 2:
-        return S.of(context).currencyTitle;
+        return AppLocalizations.of(context).currencyTitle;
       case 3:
-        return S.of(context).visaAndPassportTitle;
+        return AppLocalizations.of(context).visaAndPassportTitle;
       default:
         return '';
     }
@@ -407,13 +408,13 @@ class MyList2 extends StatelessWidget {
   String _getLocalizedContent(int index, BuildContext context) {
     switch (index) {
       case 0:
-        return S.of(context).weatherDescription;
+        return AppLocalizations.of(context).weatherDescription(AppConfig.cityShort);
       case 1:
-        return S.of(context).timeZoneDescription;
+        return AppLocalizations.of(context).timeZoneDescription;
       case 2:
-        return S.of(context).currencyDescription;
+        return AppLocalizations.of(context).currencyDescription;
       case 3:
-        return S.of(context).visaAndPassportDescription;
+        return AppLocalizations.of(context).visaAndPassportDescription;
       default:
         return '';
     }

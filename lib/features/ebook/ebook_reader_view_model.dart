@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -232,8 +233,7 @@ class EbookReaderViewModel extends ChangeNotifier {
 
   static String _message(Exception error) => switch (error) {
         EbookFileException(:final message) => message,
-        PdfException() => 'This book could not be opened.',
-        _ => 'Could not open this book. Please try again.',
+        _ => CurrentLanguage.l10n.ebookOpenFailed,
       };
 
   void _notify() {

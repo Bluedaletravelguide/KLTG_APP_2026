@@ -7,7 +7,7 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/email_sign_in_page.dart';
 import 'package:kltheguide/features/auth/google_sign_in_button.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Which button started the running request, so only it shows a spinner.
@@ -47,15 +47,15 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
     super.dispose();
   }
 
-  String? _nameError(S s) =>
+  String? _nameError(AppLocalizations s) =>
       _submitted && _name.text.trim().isEmpty ? s.authNameRequired : null;
 
-  String? _emailError(S s) =>
+  String? _emailError(AppLocalizations s) =>
       _submitted && !AuthValidators.isValidEmail(_email.text)
           ? s.authEmailInvalid
           : null;
 
-  String? _passwordError(S s) {
+  String? _passwordError(AppLocalizations s) {
     if (!_submitted) return null;
     return switch (AuthValidators.checkNewPassword(_password.text)) {
       null => null,
@@ -65,7 +65,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
   }
 
   Future<void> _create() async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     setState(() => _submitted = true);
     if (_nameError(s) != null ||
         _emailError(s) != null ||
@@ -106,7 +106,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final auth = context.watch<AuthViewModel>();
     final busy = auth.isLoading;
     final failure = _action != null && !busy ? auth.failure : null;

@@ -1,0 +1,2108 @@
+{
+  "@@locale": "en",
+  "showLess": "Show Less",
+  "readMore": "Read More",
+  "pickALanguage": "Pick a Language",
+  "settings": "Settings",
+  "language": "Language",
+  "appearance": "Appearance",
+  "light": "Light",
+  "dark": "Dark",
+  "accentColor": "Accent Color",
+  "notifications": "Notifications",
+  "promotionalPopups": "Promotional Popups",
+  "showAdsAndVoucher": "Show ad and voucher popups on launch",
+  "pushNotification": "Push Notifications",
+  "getAlertForNew": "Get alerts for new vouchers, events, and updates",
+  "home": "Home",
+  "blog": "Blog",
+  "ebook": "E-Book",
+  "aboutUs": "About Us",
+  "contactUs": "Contact Us",
+  "updateAvailable": "A new version of the app is available. Please update to enjoy new features.",
+  "recommendations": "Recommendations",
+  "shopLikeLocals": "Shop Like Locals",
+  "placesToStay": "Places To Stay",
+  "spaTime": "Spa Time",
+  "medicalTourism": "Medical Tourism",
+  "travelTips": "Travel Tips",
+  "ourCompany": "Our Company",
+  "findUs": "Find Us",
+  "appVersion": "App Version: {version}+{buildNumber}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "buildNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "errorLoadingVersion": "Error loading version",
+  "islands": "Islands",
+  "hillStation": "Hill Station",
+  "waterfall": "Waterfall",
+  "hiking": "Hiking",
+  "extremeSports": "Extreme Sports",
+  "email": "Email",
+  "whatsapp": "Whatsapp",
+  "phone": "Phone",
+  "address": "Address",
+  "whatToDo": "What To Do",
+  "loading": "Loading...",
+  "details": "Details",
+  "historicalSites": "Historical Sites",
+  "parks": "Parks",
+  "contact": "Contact",
+  "placesOfWorship": "Places Of Worship",
+  "muslim": "Muslim",
+  "buddhistTao": "Buddhist/Tao",
+  "hindu": "Hindu",
+  "others": "Others",
+  "whatToEat": "What To Eat",
+  "streetFood": "Street Food",
+  "cafes": "Cafes",
+  "restaurants": "Restaurants",
+  "location": "Location",
+  "operatingHours": "Operating Hours",
+  "website": "Website",
+  "nightLife": "Night Life",
+  "bars": "Bars",
+  "nightMarket": "Night Market",
+  "sightseeing": "Sightseeing",
+  "mustVisit": "Must Visit",
+  "museums": "Museums",
+  "lrtTitle": "Light Rail Transit (LRT)",
+  "mrtTitle": "Mass Rapid Transit (MRT)",
+  "mrtDescription": "The Mass Rapid Transit (MRT) is divided into two lines; the first is the Sungai Buloh-Kajang line that is 51km-long with 31 stations along its route. All the stations start operating at 6.00 am daily. Closing times vary based on respective stations. A single journey is priced at RM1.20 and upwards. Helpline: 1800-82-6868",
+  "ktmKomuterTitle": "KTM Komuter",
+  "ktmKomuterDescription": "The oldest rail system in Malaysia, the KTM is catered more for the locals rather than tourists. It acts as a cheaper travel alternative to longer destinations. The lines are divided into two: Rawang - Pelabuhan Klang and Batu Caves - Seremban. Helpline: 03-2267 1200",
+  "klMonorailTitle": "KL Monorail",
+  "rapidKLBusTitle": "RapidKL Bus",
+  "rapidKLBusDescription": "The RapidKL Bus is commonly seen at most train stations and usually acts as a transit-based mode of transportation for passengers to directly get to their preferred destinations. Each trip on the bus can cost up to RM5.00 per trip which can be paid by using exact change or through tapping your Touch n’ Go card upon entry and exit. Helpline: 03-7885 2585",
+  "weatherTitle": "Weather",
+  "timeZoneTitle": "Time Zone",
+  "timeZoneDescription": "Standard Malaysian time is 8 hours ahead of GMT (GMT +8).",
+  "currencyTitle": "Currency",
+  "currencyDescription": "Malaysia’s currency unit is divided into two. The term Ringgit Malaysia (RM) is used to refer to paper money. The denominations are RM1, RM5, RM10, RM 20, RM 50 and RM100. Whereas the coins are referred to as sen (cents). The denominations are 5 sen, 10 sen, 20 sen and 50 sen.",
+  "visaAndPassportTitle": "Visa and Passport",
+  "visaAndPassportDescription": "Passports must be valid for at least 6 months at the time of entry. Visa requirements vary from time to time, so it is best to check with the Malaysian embassy or consulate or the Immigration Department website.",
+  "healthcare": "Healthcare",
+  "dental": "Dental",
+  "dermatologist": "Dermatologist",
+  "ophthalmologist": "Ophthalmologist",
+  "plasticSurgery": "Plastic Surgery",
+  "placesToShop": "Places To Shop",
+  "topPlacesToStay": "Top Places to Stay",
+  "hotels": "Hotels",
+  "budgetHotels": "Budget Hotels",
+  "backpackersLodge": "Backpackers Lodge",
+  "upcomingEvents": "Upcoming Events",
+  "error": "An error occurred",
+  "vouchers": "Vouchers",
+  "maps": "Maps",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "greetingGuestName": "traveller",
+  "greetingWithName": "{greeting}, {name}",
+  "@greetingWithName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreAll": "All",
+  "exploreMyTrip": "My Trip",
+  "exploreCategories": "Explore categories",
+  "exploreEmpty": "Nothing here yet. Pull down to refresh.",
+  "exploreOffline": "You're offline. Showing saved places.",
+  "exploreLoadError": "Couldn't load places. Check your connection and try again.",
+  "exploreRetry": "Try again",
+  "guestMode": "Guest Mode",
+  "guestExplorerName": "Explorer",
+  "guestSearchHint": "Search places, food, events...",
+  "guestBecomeMember": "Become a member, it's free",
+  "guestMemberPitch": "Free to join. Landmark stamps and a daily quiz are coming soon.",
+  "continueWithGoogle": "Continue with Google",
+  "guestPreviewTitle": "Free & Member Preview",
+  "guestPreviewHint": "Tap locked item",
+  "guestOpenForGuests": "Open for guests",
+  "guestSignInToUnlock": "Sign in to unlock",
+  "guestUnlockFeature": "Sign in free to unlock {feature}.",
+  "@guestUnlockFeature": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "guestOtherSignIn": "Other sign-in options",
+  "guestNotNow": "Not now",
+  "placeBack": "Back",
+  "placeSave": "Save place",
+  "placeUnsave": "Remove from saved",
+  "placeSavedToast": "Saved",
+  "placeRemovedToast": "Removed from saved",
+  "placeOpenNow": "Open now",
+  "placeClosed": "Closed",
+  "placeOpenInMaps": "Open in Maps",
+  "placeAddToTrip": "Add to My Trip",
+  "placeChooseDay": "Add to which day?",
+  "placeNewDay": "New day",
+  "placeDayCount": "{count, plural, =0{No places yet} =1{1 place} other{{count} places}}",
+  "@placeDayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "placeAlreadyAdded": "Already added",
+  "placeAddedToDay": "Added to {day}",
+  "@placeAddedToDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeAlreadyInDay": "Already in {day}",
+  "@placeAlreadyInDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "placeViewTrip": "View trip",
+  "placePhotoOf": "Photo {current} of {total}",
+  "@placePhotoOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tripAddDay": "Add day",
+  "tripDayTotal": "Estimated {day} total",
+  "@tripDayTotal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTotal": "Trip total {amount}",
+  "@tripTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tripEmptyTitle": "Your trip is empty",
+  "tripEmptyBody": "Open any place and tap Add to My Trip to plan your days here.",
+  "tripDayEmpty": "Nothing planned for this day yet.",
+  "tripExplorePlaces": "Explore places",
+  "tripAddCost": "Add cost",
+  "tripCostTitle": "Estimated cost",
+  "tripCostInvalid": "Enter an amount like 25 or 25.50",
+  "tripCostTooLarge": "That amount is too large",
+  "tripSetReminder": "Set reminder",
+  "tripChangeReminder": "Change reminder",
+  "tripRemoveReminder": "Remove reminder",
+  "tripReminderOn": "Reminder {time}",
+  "@tripReminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReminderSet": "Reminder set for {time}",
+  "@tripReminderSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReminderRemoved": "Reminder removed",
+  "tripReminderPast": "Choose a time in the future",
+  "tripReminderBody": "On your trip plan: {day}",
+  "@tripReminderBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReminderChannel": "Trip reminders",
+  "tripMoveToDay": "Move to another day",
+  "tripChooseDay": "Move to which day?",
+  "tripMovedTo": "Moved to {day}",
+  "@tripMovedTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRemoveItem": "Remove from trip",
+  "tripRemoved": "Removed {title}",
+  "@tripRemoved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRemoveDay": "Remove {day}",
+  "@tripRemoveDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRemoveDayBody": "{count, plural, =0{This day has no places.} =1{This removes 1 place from your trip.} other{This removes {count} places from your trip.}}",
+  "@tripRemoveDayBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripShare": "Share trip",
+  "tripReorder": "Drag to reorder",
+  "tripMore": "More options",
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+  "actionClear": "Clear",
+  "actionRemove": "Remove",
+  "actionUndo": "Undo",
+  "actionSettings": "Settings",
+  "profileTitle": "Profile",
+  "profileMyTrip": "My Trip itinerary",
+  "profilePrivacy": "Privacy settings",
+  "profilePrivacyHint": "Manage how ads use your data",
+  "profilePrivacyNotNeeded": "No privacy choices are needed for your region.",
+  "profileDeleteAccount": "Delete account",
+  "deleteAccountWarningTitle": "This can't be undone",
+  "deleteAccountWarningBody": "Once your account is deleted it can't be recovered. To use member features again you'll need to create a new account.",
+  "deleteAccountWhatHeading": "What gets deleted",
+  "deleteAccountItemProfile": "Your account and profile: name, email, age group, country and interests",
+  "deleteAccountItemSignIn": "Signing in to this account with email, Google or Apple",
+  "deleteAccountKept": "Trips and bookmarks saved on this device stay on this device.",
+  "deleteAccountPasswordHelper": "Enter your password to confirm.",
+  "deleteAccountNewsletter": "Also stop the {newsletter}",
+  "@deleteAccountNewsletter": {
+    "placeholders": {
+      "newsletter": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountButton": "Delete my account",
+  "deleteAccountDeleting": "Deleting your account…",
+  "deleteAccountConfirmTitle": "Delete your account?",
+  "deleteAccountConfirmBody": "Your account will be deleted permanently. This can't be undone.",
+  "deleteAccountConfirmAction": "Delete",
+  "deleteAccountWebLink": "You can also delete your account on the web",
+  "deleteAccountDone": "Your account has been deleted",
+  "deleteAccountWrongPassword": "Incorrect password. Please try again.",
+  "deleteAccountSessionExpired": "Your session has expired. Please sign in again.",
+  "deleteAccountFailed": "Your account couldn't be deleted. Please try again.",
+  "splashTagline": "The Ultimate {city} Companion",
+  "@splashTagline": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "splashBegin": "Begin your {city} journey",
+  "@splashBegin": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get started",
+  "onboardingSlideOf": "Slide {index} of {total}",
+  "@onboardingSlideOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingSlide1Title": "Discover {city} like a local",
+  "@onboardingSlide1Title": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSlide1Body": "Curated heritage lanes, late-night Jalan Alor eats, urban spas, and weekend events across {city}.",
+  "@onboardingSlide1Body": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSlide2Title": "Plan your days in {city}",
+  "@onboardingSlide2Title": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSlide2Body": "Find places in Explore, check the details, and add them to My Trip, day by day, with times and reminders.",
+  "onboardingSlide3Title": "Read the guide, ask Travel Buddy",
+  "onboardingSlide3Body": "Read the {appName} e-books in the app, and ask Travel Buddy, our AI assistant, for quick travel tips.",
+  "@onboardingSlide3Body": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "profileComingSoon": "Coming soon",
+  "profileLogout": "Log out",
+  "profileLogoutTitle": "Log out?",
+  "profileLogoutBody": "Your saved places and trip stay on this device.",
+  "profileEdit": "Edit profile",
+  "profileUpdated": "Profile updated",
+  "profileDisplayName": "Display name",
+  "profileDisplayNameRequired": "Please enter a display name",
+  "profileAgeGroup": "Age group",
+  "profileAgeRequired": "Please choose your age group",
+  "profileAgeBelow18": "Below 18",
+  "profileCountry": "Country",
+  "profileCountryRequired": "Please select your country",
+  "profileSearchCountry": "Search countries",
+  "profileNoCountry": "No countries found",
+  "profileState": "State (optional)",
+  "profileStateNone": "Not specified",
+  "profileInterests": "Interests",
+  "profileInterestsHint": "Pick as many as you like",
+  "profileInterestFood": "Food",
+  "profileInterestShopping": "Shopping",
+  "profileInterestAttractions": "Attractions",
+  "profileInterestEvents": "Events",
+  "profileInterestNature": "Nature",
+  "profileInterestCulture": "Culture",
+  "profileInterestNightlife": "Nightlife",
+  "profilePointsStamps": "{points} pts · {stamps} Stamps",
+  "@profilePointsStamps": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "stamps": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSavedPlaces": "Saved places ({count})",
+  "@profileSavedPlaces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileDarkMode": "Dark mode",
+  "authFreeMembership": "Free membership",
+  "authSignInTitle": "Sign in to {appName}",
+  "@authSignInTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "authSignInSubtitle": "Free for everyone visiting {city}",
+  "@authSignInSubtitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "authBenefitStampsTitle": "Collect landmark stamps",
+  "authBenefitStampsBody": "Check in at {city} landmarks to fill your Passport.",
+  "@authBenefitStampsBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "authBenefitQuizTitle": "Daily {city} quiz",
+  "@authBenefitQuizTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "authBenefitQuizBody": "Test what you know about {city} every day.",
+  "@authBenefitQuizBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "authBenefitNewsTitle": "Monthly {city} updates",
+  "@authBenefitNewsTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "authBenefitNewsBody": "New places and events by email, only if you opt in.",
+  "authSignInWithApple": "Sign in with Apple",
+  "authContinueWithEmail": "Continue with email",
+  "authExploreAsGuest": "Explore as guest",
+  "authLegal": "By continuing, you agree to {company}'s {terms} and {privacy}.",
+  "@authLegal": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "authTermsOfUse": "Terms of Use",
+  "authPrivacyPolicy": "Privacy Policy",
+  "authBack": "Back",
+  "authCreateTitle": "Create your free account",
+  "authCreateSubtitle": "Save your profile and be ready for Passport stamps and the daily quiz when they launch.",
+  "authFullName": "Full name",
+  "authFullNameHint": "Your name",
+  "authEmail": "Email",
+  "authPassword": "Password",
+  "authCreatePasswordHint": "Create a password",
+  "authPasswordHint": "Enter your password",
+  "authPasswordRule": "At least 8 characters",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authCreateAccount": "Create account",
+  "authCreatingAccount": "Creating account…",
+  "authOr": "or",
+  "authHaveAccount": "Already have an account? Sign in",
+  "authEmailTaken": "This email is already registered.",
+  "authSignIn": "Sign in",
+  "authSigningIn": "Signing in…",
+  "authNameRequired": "Please enter your name.",
+  "authEmailInvalid": "Enter a valid email address.",
+  "authPasswordTooShort": "Use at least 8 characters.",
+  "authPasswordTooLong": "This password is too long.",
+  "authPasswordRequired": "Enter your password.",
+  "authOffline": "No internet connection. Please try again.",
+  "authWelcomeBackTitle": "Welcome back",
+  "authWelcomeBackSubtitle": "Sign in with the email and password you signed up with.",
+  "authForgotPassword": "Forgot password?",
+  "authWrongCredentials": "Incorrect email or password.",
+  "authUsesGoogle": "This account uses Google sign-in.",
+  "authNewHere": "New here? Create an account",
+  "authResetTitle": "Reset your password",
+  "authResetSubtitle": "Enter the email you signed up with and we'll send you a reset link.",
+  "authSendResetLink": "Send reset link",
+  "authSending": "Sending…",
+  "authCheckInbox": "Check your inbox",
+  "authResetSentTo": "If an account exists for {email}, we've sent a reset link. Check your inbox and spam folder.",
+  "@authResetSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authResetCreateAccount": "Create an account",
+  "authBackToSignIn": "Back to sign in",
+  "authResendLink": "Resend link",
+  "authResendLinkIn": "Resend link in {time}",
+  "@authResendLinkIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authLinkResent": "We sent the link again.",
+  "authWelcomeGreeting": "{greeting}, {name}!",
+  "@authWelcomeGreeting": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "authWelcomeGreetingNoName": "{greeting}!",
+  "@authWelcomeGreetingNoName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      }
+    }
+  },
+  "authWelcomeBody": "Your account is ready. Start exploring {city}.",
+  "@authWelcomeBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "authComingForMembers": "Coming soon for members",
+  "authStampWelcome": "WELCOME",
+  "authStampMember": "MEMBER",
+  "authStartExploring": "Start exploring",
+  "authVerifyBanner": "Please verify your email — check your inbox.",
+  "authResend": "Resend",
+  "authVerifySent": "Verification email sent. Check your inbox.",
+  "authEmailVerified": "Email verified ✓",
+  "authVerifyTitle": "Verify your email",
+  "authVerifyBody": "We sent a link to {email}. Tap it to confirm your account.",
+  "@authVerifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authOpenEmailApp": "Open email app",
+  "authIveVerified": "I've verified",
+  "authChecking": "Checking…",
+  "authNotVerifiedYet": "Not verified yet — check your inbox and spam folder.",
+  "authResendEmail": "Resend email",
+  "authResendEmailIn": "Resend email in {time}",
+  "@authResendEmailIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authSkipForNow": "Skip for now",
+  "authDismiss": "Dismiss",
+  "authSignInOrJoin": "Sign in or join free",
+  "guestEbooksFreeTitle": "Read every e-book for free",
+  "guestReadEbooks": "Read e-books",
+  "eventsThisWeekTitle": "This week in {city}",
+  "@eventsThisWeekTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsAllTitle": "Free events this week",
+  "eventsToday": "Today",
+  "eventsTomorrow": "Tomorrow",
+  "eventsAllDay": "All day",
+  "eventsFreeEntry": "Free entry",
+  "eventsEmpty": "New free events every Thursday",
+  "eventsLoadFailed": "Couldn't load events. Check your connection and try again.",
+  "eventsRetry": "Try again",
+  "eventsGuestCount": "{count, plural, =1{1 free event this week} other{{count} free events this week}}",
+  "@eventsGuestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsGuestCountBody": "Sign in free to see dates, venues and details.",
+  "eventsGuestNoCount": "Free events in {city} every week.",
+  "@eventsGuestNoCount": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsGuestNoCountBody": "Sign in free to unlock them.",
+  "eventsMembersOnly": "Free events are for members",
+  "eventsShare": "Share",
+  "eventsAbout": "About this event",
+  "eventsAlertsTitle": "Get alerts when new free events are posted?",
+  "eventsAlertsBody": "We'll send you one notification a week when new free events are up. You can turn it off in Settings.",
+  "eventsAlertsAllow": "Allow",
+  "eventsAlertsNotNow": "Not now",
+  "eventsTonight": "Tonight",
+  "eventsFree": "Free",
+  "eventsPosterCredit": "Poster: {credit}",
+  "@eventsPosterCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsPosterOf": "Poster for {title}",
+  "@eventsPosterOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsOpenPoster": "Open poster full screen",
+  "eventsClosePoster": "Close",
+  "quizPoints": "+{points} pts",
+  "@quizPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizDayBonus": "Day {day} bonus +{points}",
+  "@quizDayBonus": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizPlay": "Play today's quiz",
+  "quizContinue": "Continue",
+  "quizDone": "Done for today ✓",
+  "quizTomorrow": "Come back tomorrow for a new quiz.",
+  "quizNewWeekTomorrow": "A new week starts tomorrow at Day 1.",
+  "quizGuestTeaser": "Play a 3-question {city} quiz every day and earn points. Sign in free to play.",
+  "@quizGuestTeaser": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "quizLoadFailed": "Couldn't load today's quiz. Check your connection and try again.",
+  "quizNotReady": "Today's quiz isn't ready yet. Please check back later.",
+  "quizStep": "Question {number} of {total}",
+  "@quizStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizTryAgain": "Not quite — try again.",
+  "quizSpotOn": "Spot on!",
+  "quizNext": "Next question",
+  "quizSeeResult": "See result",
+  "quizBackHome": "Back to Home",
+  "quizClose": "Close quiz",
+  "quizLeaveTitle": "Leave the quiz?",
+  "quizLeaveBody": "You can continue later today.",
+  "quizLeave": "Leave",
+  "quizKeepPlaying": "Keep playing",
+  "quizFirstTry": "{score} of {total} on the first try",
+  "@quizFirstTry": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizPointsEarned": "Points earned",
+  "quizPointsBalance": "Points balance",
+  "quizBalanceValue": "{points} pts",
+  "@quizBalanceValue": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "quizThisWeek": "This week",
+  "quizNextBonus": "{days, plural, =1{Play 1 more day} other{Play {days} more days}} this week for +{points} at Day {day}",
+  "@quizNextBonus": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "quizWeekFailed": "Couldn't load this week.",
+  "quizWrongAnswer": "Wrong answer",
+  "quizCorrectAnswer": "Correct answer",
+  "quizDayPlayed": "Played",
+  "passportOf": "{name}'s Passport",
+  "@passportOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "passportYours": "Your Passport",
+  "passportPoints": "{points} pts",
+  "@passportPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "passportProgress": "{collected} of {total} {city} Stamps collected",
+  "@passportProgress": {
+    "placeholders": {
+      "collected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "passportPercent": "{percent}%",
+  "@passportPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "passportStamps": "Stamps",
+  "passportLocked": "Locked",
+  "passportCollected": "Collected",
+  "passportCollectedOn": "Collected on {date}",
+  "@passportCollectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "passportCheckIn": "Check in",
+  "passportOpenMaps": "Open in Google Maps",
+  "passportGuestBanner": "Sign in free to collect stamps and earn points",
+  "passportLoadFailed": "Couldn't load the Passport. Check your connection and try again.",
+  "passportEmpty": "No stamps to collect yet. Please check back later.",
+  "passportSaved": "You're offline. Showing your last saved stamps.",
+  "passportSavedGuest": "You're offline. Showing the last saved places.",
+  "passportCompleteTitle": "Passport Complete — All {total} {city} Stamps Inked!",
+  "@passportCompleteTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "passportCompleteBonus": "All-stamps bonus: +{points} pts",
+  "@passportCompleteBonus": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "passportGpsNearby": "GPS Nearby · {distance}",
+  "@passportGpsNearby": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "passportNear": "You're near {place}",
+  "@passportNear": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "passportNearest": "Nearest · {distance}",
+  "@passportNearest": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "passportLocating": "Finding stamps and partners near you…",
+  "passportRefreshLocation": "Update my location",
+  "passportLocationWhy": "We use your location only while the Passport is open, to find stamps and partners near you and confirm check-ins.",
+  "passportLocationTitle": "Find stamps and partners near you",
+  "passportUseLocation": "Use my location",
+  "passportLocationDenied": "Without your location we can't confirm you're at a place, so you can't check in yet.",
+  "passportLocationBlocked": "Location is blocked for this app. Allow it in Settings to check in.",
+  "passportOpenSettings": "Open settings",
+  "passportLocationOff": "Your phone's location is off. Turn it on to check in.",
+  "passportTurnOnLocation": "Turn on location",
+  "passportNoFix": "We couldn't find your location. Move to an open area and try again.",
+  "passportTooFar": "You're {distance} away — get within {radius}",
+  "@passportTooFar": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "radius": {
+        "type": "String"
+      }
+    }
+  },
+  "passportInaccurate": "Your location isn't accurate enough. Move to an open area and try again.",
+  "passportApproximate": "The app only has your approximate location. Turn on precise location in Settings to check in.",
+  "passportMock": "Check-in doesn't work with a mock location. Turn off mock location apps and try again.",
+  "passportRateLimited": "Too many check-in attempts. Please wait a few minutes and try again.",
+  "passportNotFound": "This place isn't available for check-in right now.",
+  "passportAlready": "You already have this stamp.",
+  "passportCheckInFailed": "Check-in didn't work. Please try again.",
+  "passportInked": "{place} Inked!",
+  "@passportInked": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "passportEarnedPoints": "+{points} Passport points",
+  "@passportEarnedPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "passportEarned": "You earned {points}.",
+  "@passportEarned": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "passportCollectedCount": "{collected} of {total} stamps collected!",
+  "@passportCollectedCount": {
+    "placeholders": {
+      "collected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "passportStamped": "STAMPED!",
+  "passportNewBalance": "New balance: {points} pts",
+  "@passportNewBalance": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "passportKeepExploring": "Keep exploring",
+  "settingsLicences": "Open-source licences",
+  "passportBadges": "Badges",
+  "passportBadgesProgress": "{collected} of {total} partner badges",
+  "@passportBadgesProgress": {
+    "placeholders": {
+      "collected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "passportBadgesGuestBanner": "Sign in free to earn partner badges",
+  "passportBadgesEmpty": "No partners yet",
+  "passportBadgesLoadFailed": "Couldn't load the partners. Check your connection and try again.",
+  "passportBadgesSaved": "You're offline. Showing your last saved badges.",
+  "passportBadgesAll": "All",
+  "passportKindStamp": "Stamp",
+  "passportKindPartner": "Partner",
+  "passportReadReview": "Read our review",
+  "passportQrOnly": "Check-in here needs a QR code, which the app can't scan yet.",
+  "passportAlreadyEarned": "You already have this badge.",
+  "passportBadgeEarned": "Badge earned · +{points} pts",
+  "@passportBadgeEarned": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsTitle": "Rewards",
+  "rewardsMyVouchers": "My vouchers",
+  "rewardsBalance": "Points balance",
+  "rewardsPointsHistory": "Points history",
+  "rewardsPoints": "{points} pts",
+  "@rewardsPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsRing": "{balance} / {cost} pts",
+  "@rewardsRing": {
+    "placeholders": {
+      "balance": {
+        "type": "int"
+      },
+      "cost": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsReady": "Ready to claim!",
+  "rewardsMysteryVoucher": "Mystery Voucher",
+  "rewardsWorth": "worth {value}",
+  "@rewardsWorth": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsOnlyLeft": "Only {count} left",
+  "@rewardsOnlyLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsInside": "What's inside? Find out when you claim it.",
+  "rewardsSmallPrint": "Limited quantity · Collect at the {appName} office · T&C apply",
+  "@rewardsSmallPrint": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsViewTerms": "View T&C",
+  "rewardsTermsTitle": "Rewards T&C",
+  "rewardsTermsMissing": "The T&C can't be shown right now. Please ask our office before you redeem.",
+  "rewardsGotIt": "Got it",
+  "rewardsPointsToGo": "{points} more pts to go",
+  "@rewardsPointsToGo": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsSoldOut": "Sold out",
+  "rewardsJustSoldOut": "Sorry, this voucher has just run out. No points were taken.",
+  "rewardsRedeemNow": "Redeem now",
+  "rewardsNoItems": "Vouchers coming soon",
+  "rewardsAllClaimed": "All claimed — more coming soon",
+  "rewardsChooseTitle": "Choose your {value} voucher",
+  "@rewardsChooseTitle": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsChooseTitlePlain": "Choose your voucher",
+  "rewardsWillUse": "{points} pts will be used",
+  "@rewardsWillUse": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsChoose": "Choose",
+  "rewardsConfirmUse": "Use {points} pts for {voucher} at {partner}?",
+  "@rewardsConfirmUse": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "voucher": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsItemsFailed": "Couldn't load the vouchers. Check your connection and try again.",
+  "rewardsUnanswered": "We didn't get an answer for “{voucher}”. It may already be yours: check My vouchers before you choose another one.",
+  "@rewardsUnanswered": {
+    "placeholders": {
+      "voucher": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsSignInToRedeem": "Sign in to redeem",
+  "rewardsGoOnline": "Go online to redeem",
+  "rewardsTeaser": "Mystery reward",
+  "rewardsRevealingSoon": "Revealing soon",
+  "rewardsEmpty": "Rewards are coming soon — keep collecting points",
+  "rewardsLoadFailed": "Couldn't load the rewards. Check your connection and try again.",
+  "rewardsSaved": "You're offline. Showing the last saved rewards.",
+  "rewardsHowToEarn": "How to earn points",
+  "rewardsEarnQuiz": "Daily quiz",
+  "rewardsEarnStamps": "{city} stamps",
+  "@rewardsEarnStamps": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsEarnBadges": "Partner badges",
+  "rewardsConfirmTitle": "Redeem {title} for {points} pts?",
+  "@rewardsConfirmTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsConfirmBody": "You'll collect it at our office.",
+  "rewardsAgree": "I agree to the T&C",
+  "rewardsCancel": "Cancel",
+  "rewardsRedeem": "Redeem",
+  "rewardsNotEnough": "You need {points} more pts to redeem this.",
+  "@rewardsNotEnough": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsNotEnoughPlain": "You don't have enough points for this voucher.",
+  "rewardsTermsNeeded": "Please agree to the T&C first.",
+  "rewardsUnavailable": "This voucher isn't available any more.",
+  "rewardsNoAnswer": "We didn't get an answer. Check your connection and try again — you won't be charged twice.",
+  "rewardsRedeemFailed": "That didn't work. Please try again.",
+  "rewardsReplay": "Replay",
+  "rewardsSkip": "Skip animation",
+  "rewardsYourVoucher": "Your voucher",
+  "rewardsRedeemed": "Voucher redeemed",
+  "rewardsReserved": "Your voucher is reserved!",
+  "rewardsSpent": "−{points} pts",
+  "@rewardsSpent": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsSpentBalance": "−{points} pts · New balance {balance} pts",
+  "@rewardsSpentBalance": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "balance": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardsHowToUse": "How to use",
+  "rewardsPartnerUntil": "Use at the partner until {date}",
+  "@rewardsPartnerUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsCollectTitle": "Collect it at our office",
+  "rewardsClaimCode": "Claim code",
+  "rewardsCopyCode": "Copy claim code",
+  "rewardsCodeCopied": "Claim code copied",
+  "rewardsCollectBy": "Collect at our office by {date}",
+  "@rewardsCollectBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsCollectByShort": "Collect by {date}",
+  "@rewardsCollectByShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsBringId": "Bring this claim code and your IC/passport.",
+  "rewardsCallUs": "Call us",
+  "rewardsOfficeMissing": "The office details can't be shown right now.",
+  "rewardsViewVouchers": "View in My vouchers",
+  "rewardsDone": "Done",
+  "rewardsOfficeDetails": "Office details",
+  "rewardsStatusReserved": "Reserved",
+  "rewardsStatusCollected": "Collected",
+  "rewardsStatusExpired": "Expired",
+  "rewardsStatusCancelled": "Cancelled",
+  "rewardsCollectedOn": "Collected {date}",
+  "@rewardsCollectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsNotCollected": "Not collected by {date}",
+  "@rewardsNotCollected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsCancelledRefunded": "Cancelled — points refunded",
+  "rewardsVouchersEmpty": "No vouchers yet. Redeem your points for a reward and it will show here.",
+  "rewardsVouchersFailed": "Couldn't load your vouchers. Check your connection and try again.",
+  "rewardsVouchersSaved": "You're offline. Showing your last saved vouchers.",
+  "rewardsHistoryEmpty": "No points yet. Play the daily quiz or check in to earn some.",
+  "rewardsHistoryFailed": "Couldn't load your points history. Check your connection and try again.",
+  "rewardsHistorySaved": "You're offline. Showing your last saved points history.",
+  "rewardsHistoryMore": "Show more",
+  "rewardsSourceQuiz": "Daily quiz",
+  "rewardsSourceQuizBonus": "Quiz streak bonus",
+  "rewardsSourceStamp": "{city} stamp",
+  "@rewardsSourceStamp": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "rewardsSourceStampBonus": "All-stamps bonus",
+  "rewardsSourceBadge": "Partner badge",
+  "rewardsSourceRedeem": "Reward redeemed",
+  "rewardsSourceRefund": "Reward refund",
+  "rewardsSourceOther": "Points",
+  "cityHighlights": "{city} Highlights",
+  "@cityHighlights": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityExplore": "Explore {city}",
+  "@cityExplore": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityBeyond": "Beyond {city}",
+  "@cityBeyond": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityGlance": "{city} @ A Glance",
+  "@cityGlance": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityGettingAround": "Getting Around {city}",
+  "@cityGettingAround": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityKids": "{city} 4 Kids",
+  "@cityKids": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "cityArtScene": "{city} Art Scene",
+  "@cityArtScene": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "guestSearchLabel": "Search {cityFull}",
+  "@guestSearchLabel": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "guestDailyQuiz": "Daily {city} Quiz",
+  "@guestDailyQuiz": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "guestEbooksLabel": "{appName} E-Books",
+  "@guestEbooksLabel": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTitle": "My {city} Trip",
+  "@tripTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "tripReminderDenied": "Notifications are off for {appName}",
+  "@tripReminderDenied": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "tripShareHeading": "My Trip — {appName}",
+  "@tripShareHeading": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMemberFallback": "{program} member",
+  "@profileMemberFallback": {
+    "placeholders": {
+      "program": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNewsletter": "Send me monthly {city} updates",
+  "@profileNewsletter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "careerOpportunity": "Career Opportunity",
+  "contest": "Contest",
+  "ourCompanyDescription": "{appName} is a quarterly guidebook, first published in August 2007. We are a free travel guidebook that helps travellers make their travel plans around Malaysia's capital city, {cityFull}. {appName} includes travel tips, places to explore, kid-friendly locations, hotels, and more. With {appName}, navigating the city becomes easier.",
+  "@ourCompanyDescription": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "glanceBody1": "{cityFull} city centre ({city}) is renowned for its tall, futuristic skyscrapers and modern structures. Yet, to experience {city}, you are going to have to walk through its streets and roads to appreciate {city} at its best. That's how you're going to be able to smell the food from the hawker stalls, appreciate the murals on some of the older buildings. The more you walk, the more you will come to realise that {city} is not just about concrete skyscrapers, but is a work of architectural art. Sauntering along the streets, you would be able to take in the sights of {city} better.",
+  "@glanceBody1": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "glanceBody2": "{city}'s establishment was almost an accident. In 1857, 87 Chinese prospectors, looking for tin, arrived at the meeting point of the Klang and Gombak rivers and set up camp, naming the place {cityFull}, meaning 'muddy confluence'.",
+  "@glanceBody2": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "lrtDescription": "The Light Rail Transit (LRT) is one of the most commonly used public rail transport. The LRT is divided into two lines: Ampang/Sri Petaling and Kelana Jaya. This is the best means of transport if you are thinking of visiting places that aren’t within walking distance of {cityFull} city centre. Helpline: 03-7885 2585",
+  "@lrtDescription": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "klMonorailDescription": "The KL Monorail is a simple yet well-connected train system which runs between {cityFull}’s transport hub KL Sentral and Titiwangsa in the heart of the city. It acts as a bridge between {cityFull} city centre and the inner areas of the city. The KL Monorail starts operations at 6.00 am and ceases at 12.00 am. Helpline: 03-2267 9888",
+  "@klMonorailDescription": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherDescription": "The climate in {city} is quite humid all year-round. Anyone travelling to {city} must always be ready for rains at any time of the year. Regardless, the best time to visit {city} is from May-July or December-February. The weather can be pretty hot between March - April. Due to the forest fires from Sumatera which typically happens between June - August, the dust particles may cast a haze over {city} thus making it not an ideal time to visit the city.",
+  "@weatherDescription": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutRightsReserved": "All Rights Reserved",
+  "contactIntro": "We're here to help you",
+  "languageSystem": "System default",
+  "bookmarkAdded": "Bookmark added",
+  "bookmarkRemoved": "Bookmark removed",
+  "articleReadMinutes": "{minutes} min read",
+  "@articleReadMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "articleBy": "By {author}",
+  "@articleBy": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "articleOpenInBrowser": "Open in browser",
+  "articleEmpty": "No content available.",
+  "savedEmptyTitle": "Nothing saved yet",
+  "savedEmptyBody": "Tap the bookmark icon on a place or blog post to save it here.",
+  "tabHome": "Home",
+  "tabExplore": "Explore",
+  "tabPassport": "Passport",
+  "tabMaps": "Maps",
+  "tabEbook": "E-Book",
+  "mapsLocationOff": "Turn on location services to find your position.",
+  "mapsLocationDenied": "Location permission is required to show your position.",
+  "mapsFindingLocation": "Finding your location…",
+  "mapsLocationFailed": "Could not determine your location. Try again.",
+  "mapsSubtitle": "Find landmarks around {cityFull}",
+  "@mapsSubtitle": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsSearchHint": "Search landmarks",
+  "mapsNoLandmarks": "No landmarks found",
+  "mapsZoomIn": "Zoom in",
+  "mapsZoomOut": "Zoom out",
+  "mapsMyLocation": "My location",
+  "mapsNearby": "Nearby",
+  "mapsResetView": "Reset view",
+  "mapsSelectedLandmark": "Selected landmark",
+  "mapsViewDetails": "View details",
+  "mapsOpenFailed": "Could not open Google Maps.",
+  "landmarkTowers": "Towers",
+  "landmarkMosques": "Mosques",
+  "landmarkHinduTemples": "Hindu temples",
+  "landmarkChineseTemples": "Chinese temples",
+  "landmarkMarkets": "Markets",
+  "landmarkFoodStreets": "Food streets",
+  "landmarkNeighbourhoods": "Neighbourhoods",
+  "landmarkTransit": "Transit",
+  "landmarkBusiness": "Business",
+  "landmarkStadiums": "Stadiums",
+  "landmarkConcertHalls": "Concert halls",
+  "landmarkHistoric": "Historic",
+  "categoryShop": "Shop",
+  "categorySpa": "Spa",
+  "categoryStay": "Stay",
+  "categoryLandmark": "Landmark",
+  "categoryEvent": "Event",
+  "categoryActivity": "Activity",
+  "categoryAttraction": "Attraction",
+  "categoryCafe": "Café",
+  "categoryFestival": "Festival",
+  "categoryGettingAround": "Getting Around",
+  "categoryHotel": "Hotel",
+  "categoryLandmarks": "Landmarks",
+  "categoryLanguage": "Language",
+  "categoryMarket": "Market",
+  "categoryMusic": "Music",
+  "categoryRestaurant": "Restaurant",
+  "categorySports": "Sports",
+  "categoryWorkshop": "Workshop",
+  "categoryCityHeritage": "{city} Heritage",
+  "@categoryCityHeritage": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceMetres": "{metres} m",
+  "@distanceMetres": {
+    "placeholders": {
+      "metres": {
+        "type": "int"
+      }
+    }
+  },
+  "distanceKilometres": "{km} km",
+  "@distanceKilometres": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "searchClear": "Clear search",
+  "searchHint": "Search, or try \"{example}\"",
+  "@searchHint": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNearSpa": "spa near me",
+  "searchNearFood": "food near me",
+  "searchNearShop": "shop near me",
+  "searchNearHotel": "hotel near me",
+  "searchNearThingsToDo": "things to do near me",
+  "searchNearbyNone": "We couldn't find any places near you.",
+  "searchNearbyFailed": "We couldn't load nearby places right now.",
+  "searchShowingInstead": "Showing results for \"{keyword}\" instead.",
+  "@searchShowingInstead": {
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNearbyFinding": "Finding places near you…",
+  "searchLoadFailed": "Could not load search results. Check your connection and try again.",
+  "searchResultCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@searchResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNoResults": "No results for \"{query}\".",
+  "@searchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFindNearby": "Find places near you",
+  "searchFindCategoryNearby": "Find {category} near you",
+  "@searchFindCategoryNearby": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNearMe": "Search near me",
+  "searchNearestInstead": "No places within {km} km. Showing the nearest ones.",
+  "@searchNearestInstead": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNearbyCount": "{count, plural, =1{1 place near you} other{{count} places near you}}",
+  "@searchNearbyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchNearbyCategoryCount": "{count} {category} near you",
+  "@searchNearbyCategoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecent": "Recent searches",
+  "searchNearMeHeading": "Near me",
+  "searchIntro": "Search shops, stays, spas, medical tourism, and Beyond {city} by name.",
+  "@searchIntro": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "searchPlaceSemantics": "{place}, {distance} away. Opens in Google Maps",
+  "@searchPlaceSemantics": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "locationOff": "Location is turned off. Turn on GPS to see places near you.",
+  "locationDenied": "Location permission was denied, so we can't show places near you.",
+  "locationBlocked": "Location access is blocked. Enable it in your phone's Settings to search near you.",
+  "locationFailed": "We couldn't get your location. Please try again.",
+  "buddyName": "Travel Buddy",
+  "buddyTitle": "Travel Buddy AI",
+  "buddySubtitle": "Ask anything about {city}",
+  "@buddySubtitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "buddyTagline": "Always here to help! 😊",
+  "buddyInputHint": "Ask about food, places, or activities…",
+  "buddyGreeting": "Hi there! 👋 I'm Travel Buddy, your friendly travel guide! Ask me about {city}'s amazing food and exciting sights, or let me help you plan your perfect day!",
+  "@buddyGreeting": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "buddyReplyAttractions": "Top attractions",
+  "buddyReplyFood": "Best food",
+  "buddyReplyTransport": "Getting around",
+  "buddyReplyItinerary": "Plan 2-day {city} itinerary",
+  "@buddyReplyItinerary": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "buddyReplySupper": "Best halal supper spots",
+  "buddyHello": "Hi there!",
+  "buddyHelloName": "Hi {name}!",
+  "@buddyHelloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buddyPrompt": "Looking for dinner near Bukit Bintang tonight, or planning a half-day trip to Batu Caves?",
+  "buddyOpen": "Open Travel Buddy",
+  "buddyClose": "Close Travel Buddy",
+  "buddyOpenChat": "Open chat",
+  "updateTitle": "Update required",
+  "updateLater": "Update later",
+  "updateNow": "Update now",
+  "newVouchersTitle": "New vouchers available!",
+  "newVouchersBody": "New vouchers have been added. Check them out!",
+  "newVouchersView": "View",
+  "scrollToTop": "Scroll to top",
+  "homeBanner": "Banner",
+  "homeSeeAll": "See all",
+  "homeWeather": "{cityFull} weather: {temperature}, {conditions}",
+  "@homeWeather": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      },
+      "temperature": {
+        "type": "String"
+      },
+      "conditions": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSearchHint": "Search Nasi Lemak, Batu Caves, events…",
+  "homeSearch": "Search",
+  "homeLatestEbook": "Latest e-book",
+  "homeEbookFree": "Free to read in the app",
+  "homeBrowse": "Browse by category",
+  "homeSuggestedPlans": "Suggested plans",
+  "homeHighlightsBody": "Immerse yourself in the best of {cityFull} with our curated highlights. Start planning your trip today!",
+  "@homeHighlightsBody": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "homeInsiderPicks": "Insider picks",
+  "weatherClear": "Clear sky",
+  "weatherMostlyClear": "Mostly clear",
+  "weatherPartlyCloudy": "Partly cloudy",
+  "weatherOvercast": "Overcast",
+  "weatherFoggy": "Foggy",
+  "weatherDrizzle": "Drizzle",
+  "weatherRainy": "Rainy",
+  "weatherSnowy": "Snowy",
+  "weatherShowers": "Showers",
+  "weatherThunderstorm": "Thunderstorm",
+  "passportCardOpen": "Open",
+  "passportCardGuest": "Collect stamps and points as you explore {cityFull}. Create a free account to start your passport.",
+  "@passportCardGuest": {
+    "placeholders": {
+      "cityFull": {
+        "type": "String"
+      }
+    }
+  },
+  "passportCardSignUp": "Sign up free",
+  "pdfUnavailable": "PDF not available",
+  "pdfLoading": "Loading PDF…",
+  "pdfFailed": "Error loading PDF",
+  "timeJustNow": "Just now",
+  "timeMinutesAgo": "{minutes}m ago",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours}h ago",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{days}d ago",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsUnread": "Notifications, unread",
+  "notificationsClear": "Clear all",
+  "notificationsEmpty": "You're all caught up — no notifications yet.",
+  "notificationsNoTitle": "(No title)",
+  "voucherSpecial": "SPECIAL",
+  "voucherExpires": "Expires: {date}",
+  "@voucherExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherClaim": "Claim voucher",
+  "voucherSubtitle": "Exclusive deals and discounts for you",
+  "voucherLoading": "Loading vouchers…",
+  "voucherLoadFailed": "Could not load vouchers. Check your connection and try again.",
+  "emptyDefault": "Nothing here yet.",
+  "contentLoadFailed": "Could not load content. Check your connection and try again.",
+  "contentSaved": "Showing saved content — you're offline",
+  "contentEnd": "End of content",
+  "contentEndMark": "-END-",
+  "placeAddToTripShort": "Add to trip",
+  "placeShare": "Share this place",
+  "tripDay": "Day {day}",
+  "@tripDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "printPopupTitle": "Prefer the physical copy?",
+  "printPopupBody": "Get the printed guide delivered to you.",
+  "printPopupBuy": "Buy now",
+  "eventsChannel": "Free events",
+  "eventsChannelBody": "New free events each week",
+  "eventsPushTitle": "New free events in {city}",
+  "@eventsPushTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsPushBody": "See what's on this week.",
+  "callUnavailable": "Calling isn't available on this device. Number copied: {number}",
+  "@callUnavailable": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "actionOk": "OK",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorServer": "The server had a problem (error {code}). Please try again.",
+  "@errorServer": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSignInFirst": "Please sign in first.",
+  "errorSignInUnavailable": "{provider} sign-in isn't available on this device.",
+  "@errorSignInUnavailable": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "errorSignInProvider": "{provider} sign-in failed. Please try again.",
+  "@errorSignInProvider": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "ebookTitle": "E-Books",
+  "ebookReadFree": "Read free",
+  "ebookBuyPrint": "Buy print",
+  "ebookReadNow": "Read now",
+  "ebookLoadFailed": "Could not load the e-books. Check your connection and try again.",
+  "ebookOpenFailed": "Could not open this book. Please try again.",
+  "ebookNoEdition": "This book has no e-book edition.",
+  "ebookDownloadFailed": "Could not download this book (error {code}).",
+  "@ebookDownloadFailed": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "ebookPartFailed": "Part of this book could not be downloaded.",
+  "ebookUpgradeFailed": "Signed in, but the full book could not load: {reason}",
+  "@ebookUpgradeFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "ebookKeepReading": "Keep reading for free",
+  "ebookSignInToRead": "Sign in to read the whole book",
+  "ebookNoneToRead": "No e-books to read yet. Please check back soon.",
+  "ebookGuestPreview": "Preview the first {pages} pages of any book. Sign in free to read them all.",
+  "@ebookGuestPreview": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "ebookCoverOf": "{title} cover",
+  "@ebookCoverOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ebookLatestEdition": "Latest edition",
+  "ebookShowAll": "Show all {count}",
+  "@ebookShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ebookReadTitle": "Read {title}",
+  "@ebookReadTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ebookBack": "Back to E-Books",
+  "ebookPage": "Page {page}",
+  "@ebookPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "ebookSaving": "Saving for offline reading, {percent}%",
+  "@ebookSaving": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ebookPrevious": "Previous",
+  "ebookNext": "Next page",
+  "ebookLoading": "Loading {percent}%",
+  "@ebookLoading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ebookUnlocking": "Unlocking the full book…",
+  "printDelivery": "Delivered in Malaysia. Price depends on your delivery region.",
+  "printNone": "No print books available right now.",
+  "printStockLimit": "{count, plural, =1{The only copy in stock is already in your basket.} other{All {count} copies in stock are already in your basket.}}",
+  "@printStockLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printSoldOutTitle": "{title} is sold out.",
+  "@printSoldOutTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "printCannotOrder": "This book can't be ordered in the app yet.",
+  "printSoldOut": "Sold out",
+  "printLatest": "Latest",
+  "printCoverOf": "{title} print edition",
+  "@printCoverOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "printFrom": "from {price}",
+  "@printFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "printAdded": "Added",
+  "printAddToBasket": "Add to basket",
+  "printInStock": "{count, plural, =1{1 in stock} other{{count} in stock}}",
+  "@printInStock": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "printShipping": "Included shipping",
+  "printShippingDvd": "Included shipping + free DVD",
+  "shopTitle": "Book shop",
+  "shopLoadFailed": "Could not load books.",
+  "regionPeninsular": "Peninsular",
+  "regionEast": "East Malaysia",
+  "basketTitle": "Basket",
+  "basketOpen": "Open print basket",
+  "basketItems": "{count, plural, =1{1 item} other{{count} items}}",
+  "@basketItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "basketDelivery": "Delivered in Malaysia. Final shipping is calculated by region at checkout.",
+  "basketSubtotal": "Subtotal",
+  "basketCheckout": "Checkout",
+  "basketContinue": "Continue shopping",
+  "basketRemove": "Remove from basket",
+  "basketRemoveTitle": "Remove {title}",
+  "@basketRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "basketEmpty": "Your basket is empty.",
+  "basketBrowse": "Browse print books",
+  "quantity": "Quantity",
+  "quantityValue": "Quantity: {count}",
+  "@quantityValue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quantityDecrease": "Decrease quantity",
+  "quantityIncrease": "Increase quantity",
+  "quantityNoMore": "No more copies in stock",
+  "orderReceived": "Order received",
+  "orderEnquiries": "For any enquiries, please email us at {email}.",
+  "@orderEnquiries": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutTitle": "Complete your purchase",
+  "checkoutReview": "Review your order",
+  "checkoutReviewHint": "Check your details before sending",
+  "checkoutItems": "Order items",
+  "checkoutTotal": "Order total",
+  "checkoutTotalShort": "Total",
+  "checkoutDelivery": "Delivery details",
+  "checkoutName": "Name",
+  "checkoutReceipt": "Payment receipt",
+  "checkoutEdit": "Edit details",
+  "checkoutConfirm": "Confirm & send",
+  "checkoutUnconfirmed": "The order may have been received. Check your email before trying again.",
+  "checkoutUnconfirmedHelp": "We could not read the server confirmation. Check your inbox or contact {email} before submitting again.",
+  "@checkoutUnconfirmedHelp": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutAbroad": "For purchases outside Malaysia, please email {email}.",
+  "@checkoutAbroad": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutSent": "Your order was submitted successfully.",
+  "checkoutFailed": "Unable to submit order. Check your connection and try again.",
+  "checkoutSending": "Sending receipt…",
+  "checkoutCheckEmail": "Check email before retrying",
+  "checkoutReviewButton": "Review order",
+  "checkoutYourOrder": "Your order",
+  "checkoutYourDetails": "Your details",
+  "checkoutEach": "{price} each",
+  "@checkoutEach": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutEnterPostcode": "Enter postcode",
+  "checkoutPostcode": "Postcode",
+  "checkoutPostcodeInvalid": "Enter a valid 5-digit postcode",
+  "checkoutAddress": "Delivery address",
+  "checkoutState": "State",
+  "checkoutSelectState": "Select your state",
+  "checkoutRequired": "This field is required",
+  "checkoutUpload": "Upload payment receipt",
+  "checkoutUploadHint": "JPG, PNG or PDF · maximum 5 MB",
+  "checkoutReceiptUnreadable": "Could not read the selected file.",
+  "checkoutReceiptTooLarge": "Receipt must be 5 MB or smaller.",
+  "checkoutReceiptNeeded": "Please upload your payment receipt.",
+  "checkoutBankTransfer": "Payment by bank transfer",
+  "checkoutBank": "Bank: {bank}",
+  "@checkoutBank": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutAccountName": "Account name: {name}",
+  "@checkoutAccountName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutAccountNumber": "Account number: {number}",
+  "@checkoutAccountNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

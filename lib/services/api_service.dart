@@ -1,3 +1,4 @@
+import 'package:kltheguide/data/services/api_language.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:kltheguide/models/home_banner.dart';
@@ -22,7 +23,9 @@ Future<List<Map<String, dynamic>>> fetchList(
       final body = <String, String>{action: 'true'};
       if (category != null) body['category'] = category;
       final res = await http
-          .post(Uri.parse(kApiUrl), body: body)
+          .post(Uri.parse(kApiUrl),
+              headers: apiLanguageHeaders,
+              body: {...body, ...apiLanguageFields})
           .timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) {
         throw Exception('API $action failed: ${res.statusCode}');
@@ -54,7 +57,9 @@ Future<Map<String, dynamic>> fetchObject(String action) {
     decode: (raw) => (jsonDecode(raw) as Map).cast<String, dynamic>(),
     fetch: () async {
       final res = await http.post(Uri.parse(kApiUrl),
-          body: {action: 'true'}).timeout(const Duration(seconds: 15));
+          headers: apiLanguageHeaders,
+          body: {action: 'true', ...apiLanguageFields},
+      ).timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) {
         throw Exception('API $action failed: ${res.statusCode}');
       }
@@ -102,7 +107,9 @@ Future<List<Map<String, dynamic>>> fetchRawList(String action) {
     decode: _decodeListCache,
     fetch: () async {
       final res = await http.post(Uri.parse(kApiUrl),
-          body: {action: 'true'}).timeout(const Duration(seconds: 15));
+          headers: apiLanguageHeaders,
+          body: {action: 'true', ...apiLanguageFields},
+      ).timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) {
         throw Exception('API $action failed: ${res.statusCode}');
       }
@@ -130,7 +137,8 @@ Future<Map<String, dynamic>> fetchAdsSettings() async {
 
 Future<Map<String, dynamic>> _loadAdsSettings() async {
   final res = await http.post(Uri.parse(kApiUrl),
-      body: {'appAdsSettings': 'appAdsSettings'}).timeout(
+      headers: apiLanguageHeaders,
+      body: {'appAdsSettings': 'appAdsSettings', ...apiLanguageFields}).timeout(
       const Duration(seconds: 15));
   if (res.statusCode != 200) {
     throw Exception('API appAdsSettings failed: ${res.statusCode}');
@@ -147,7 +155,9 @@ Future<Map<String, dynamic>> _loadAdsSettings() async {
 // image are dropped.
 Future<List<HomeBanner>> fetchHomeBanners() async {
   final res = await http.post(Uri.parse(kApiUrl),
-      body: {'appHomeBanners': '1'}).timeout(const Duration(seconds: 15));
+      headers: apiLanguageHeaders,
+      body: {'appHomeBanners': '1', ...apiLanguageFields},
+      ).timeout(const Duration(seconds: 15));
   if (res.statusCode != 200) {
     throw Exception('API appHomeBanners failed: ${res.statusCode}');
   }
@@ -164,7 +174,8 @@ Future<List<HomeBanner>> fetchHomeBanners() async {
 // handler. Fire and forget: never throws, never blocks the caller.
 void postHomeBannerStat(HomeBanner banner, {required bool clicked}) {
   http
-      .post(Uri.parse(kApiUrl), body: {
+      .post(Uri.parse(kApiUrl), headers: apiLanguageHeaders, body: {
+        ...apiLanguageFields,
         'banner': '1',
         'banner_name': banner.name,
         'banner_filename': banner.filename,
@@ -181,7 +192,9 @@ Future<Map<String, dynamic>> fetchTravelBuddyAI(
   String message,
   List<Map<String, String>> history,
 ) async {
-  final res = await http.post(Uri.parse(kApiUrl), body: {
+  final res =
+      await http.post(Uri.parse(kApiUrl), headers: apiLanguageHeaders, body: {
+    ...apiLanguageFields,
     'appTravelBuddyAI': 'true',
     'message': message,
     'history': jsonEncode(history),
@@ -210,7 +223,9 @@ Future<NearbyPlacesResult> fetchNearbyPlaces({
   double radiusKm = 5,
   int limit = 20,
 }) async {
-  final res = await http.post(Uri.parse(kApiUrl), body: {
+  final res =
+      await http.post(Uri.parse(kApiUrl), headers: apiLanguageHeaders, body: {
+    ...apiLanguageFields,
     'appNearbyPlaces': '1',
     'lat': lat.toString(),
     'lng': lng.toString(),
@@ -267,6 +282,8 @@ Future<CheckoutResult> submitOrder({
       'We could not record your order. Please try again or contact us.';
   try {
     final req = http.MultipartRequest('POST', Uri.parse(kApiUrl))
+      ..headers.addAll(apiLanguageHeaders)
+      ..fields.addAll(apiLanguageFields)
       ..fields['appBookOrder'] = '1'
       ..fields['name'] = name
       ..fields['email'] = email

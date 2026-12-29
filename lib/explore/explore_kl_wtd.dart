@@ -11,7 +11,7 @@ import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import '../generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 import 'package:kltheguide/models/content_item.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
@@ -107,7 +107,7 @@ class DetailPage extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).details,
+          AppLocalizations.of(context).details,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -183,7 +183,7 @@ class DetailPage extends StatelessWidget {
                   if (location != '')
                     _buildInfoCard(
                       icon: Icons.location_on,
-                      label: S.of(context).location,
+                      label: AppLocalizations.of(context).location,
                       value: location,
                       onTap: () => UrlService.launchURL(locationurl),
                       isClickable: true,
@@ -192,7 +192,7 @@ class DetailPage extends StatelessWidget {
                   if (phone != '')
                     _buildInfoCard(
                       icon: Icons.phone,
-                      label: S.of(context).contact,
+                      label: AppLocalizations.of(context).contact,
                       value: phone,
                       onTap: () => UrlService.callPhone(context, phone),
                       isClickable: true,
@@ -201,7 +201,7 @@ class DetailPage extends StatelessWidget {
                   if (hours != '')
                     _buildInfoCard(
                       icon: Icons.access_time,
-                      label: 'Hours',
+                      label: AppLocalizations.of(context).operatingHours,
                       value: hours,
                       onTap: null,
                       isClickable: false,
@@ -210,7 +210,7 @@ class DetailPage extends StatelessWidget {
                   if (website != '')
                     _buildInfoCard(
                       icon: Icons.language,
-                      label: 'Website',
+                      label: AppLocalizations.of(context).website,
                       value: website,
                       onTap: () => UrlService.launchURL(website),
                       isClickable: true,
@@ -318,7 +318,7 @@ class _ExploreKL_WTDState extends State<ExploreKL_WTD> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).whatToDo,
+          AppLocalizations.of(context).whatToDo,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,

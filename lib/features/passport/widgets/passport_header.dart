@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/stamp_place.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// The navy header with the batik pattern, running under the status bar:
 /// whose passport, the points and the progress.
@@ -26,10 +27,10 @@ class PassportHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;
-    final city = s.passportTitle(BrandConfig.cityShortName);
+    final city = AppConfig.passportName;
     final collected = passport?.collected;
     final total = passport?.total ?? 0;
     final title = !isMember
@@ -120,7 +121,7 @@ class _Progress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final style = AppTextStyles.textTheme.labelMedium?.copyWith(
       color: AppColors.light.primaryContainer,
       fontFeatures: const [FontFeature.tabularFigures()],
@@ -131,7 +132,7 @@ class _Progress extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                s.passportProgress(collected, total, BrandConfig.cityShortName),
+                s.passportProgress(collected, total, AppConfig.cityShort),
                 style: style,
               ),
             ),

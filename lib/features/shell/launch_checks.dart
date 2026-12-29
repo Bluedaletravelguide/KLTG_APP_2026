@@ -1,8 +1,9 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:io' show Platform;
 
 import 'package:flutter/material.dart';
 import 'package:in_app_update/in_app_update.dart';
-import 'package:kltheguide/constants/app_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/services/preferences_service.dart';
@@ -93,23 +94,23 @@ abstract final class LaunchChecks {
               child: Icon(Icons.system_update, color: scheme.primary),
             ),
             const SizedBox(width: 12),
-            const Expanded(
+            Expanded(
               child: Text(
-                'Update Required',
+                context.l10n.updateTitle,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
           ],
         ),
-        content: const Text(
-          'A new version of the app is available. Please update to enjoy new features of the app.',
+        content: Text(
+          context.l10n.updateAvailable,
           style: TextStyle(fontSize: 15),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child:
-                Text('Update Later', style: TextStyle(color: Colors.grey[600])),
+                Text(context.l10n.updateLater, style: TextStyle(color: Colors.grey[600])),
           ),
           ElevatedButton(
             onPressed: () {
@@ -125,7 +126,7 @@ abstract final class LaunchChecks {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             ),
-            child: const Text('Update Now'),
+            child: Text(context.l10n.updateNow),
           ),
         ],
       ),
@@ -187,7 +188,7 @@ abstract final class LaunchChecks {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                'New Vouchers Available!',
+                dialogContext.l10n.newVouchersTitle,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -198,14 +199,14 @@ abstract final class LaunchChecks {
           ],
         ),
         content: Text(
-          'New vouchers have been added. Check them out!',
+          dialogContext.l10n.newVouchersBody,
           style: TextStyle(fontSize: 15, color: palette.textSecondary),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
             child:
-                Text('Cancel', style: TextStyle(color: palette.textSecondary)),
+                Text(dialogContext.l10n.actionCancel, style: TextStyle(color: palette.textSecondary)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -222,7 +223,7 @@ abstract final class LaunchChecks {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             ),
-            child: const Text('View'),
+            child: Text(dialogContext.l10n.newVouchersView),
           ),
         ],
       ),

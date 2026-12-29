@@ -1,3 +1,6 @@
+import 'package:kltheguide/services/locale_service.dart';
+import 'package:kltheguide/l10n/app_languages.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -5,7 +8,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:kltheguide/core/config/brand_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/data/services/local_notifications.dart';
 import 'package:kltheguide/firebase_options.dart';
 
@@ -83,6 +86,10 @@ abstract interface class PushMessagingService {
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   if (message.notification != null) return;
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // This runs outside the app: find its language first.
+  CurrentLanguage.code = (await LocaleService.load() ??
+          languageForCode(PlatformDispatcher.instance.locale.languageCode))
+      .code;
   await FcmPushMessagingService.showLocal(FcmPushMessagingService._of(message));
 }
 
@@ -208,12 +215,12 @@ class FcmPushMessagingService implements PushMessagingService {
       status == AuthorizationStatus.authorized ||
       status == AuthorizationStatus.provisional;
 
-  static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
-    PushMessagingService.channelId,
-    'Free events',
-    description: 'New free events each week',
-    importance: Importance.high,
-  );
+  static AndroidNotificationChannel get _channel => AndroidNotificationChannel(
+        PushMessagingService.channelId,
+        CurrentLanguage.l10n.eventsChannel,
+        description: CurrentLanguage.l10n.eventsChannelBody,
+        importance: Importance.high,
+      );
 
   static PushMessage _of(RemoteMessage message) => PushMessage(
         data: {
@@ -249,8 +256,8 @@ class FcmPushMessagingService implements PushMessagingService {
     var title = push.title;
     var body = push.body;
     if ((title == null || title.isEmpty) && push.isWeeklyEvents) {
-      title = 'New free events in ${BrandConfig.cityShortName}';
-      body ??= 'See what\'s on this week.';
+      title = CurrentLanguage.l10n.eventsPushTitle(AppConfig.cityShort);
+      body ??= CurrentLanguage.l10n.eventsPushBody;
     }
     if (title == null || title.isEmpty) return;
     try {

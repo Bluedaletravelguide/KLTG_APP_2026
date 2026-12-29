@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kltheguide/core/config/brand_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
@@ -9,7 +9,7 @@ import 'package:kltheguide/features/passport/points_view_model.dart';
 import 'package:kltheguide/features/quiz/quiz_play_view_model.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_celebration.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_week_dots.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The result: first-try score, points earned and new balance, the week
@@ -21,7 +21,7 @@ class QuizResultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final result = vm.result!;
@@ -55,7 +55,7 @@ class QuizResultView extends StatelessWidget {
               const SizedBox(height: AppSpacing.xl),
               Semantics(
                 header: true,
-                child: Text(BrandConfig.localWellDone,
+                child: Text(AppConfig.localWellDone,
                     textAlign: TextAlign.center,
                     style: text.displayMedium?.copyWith(color: c.onSurface)),
               ),
@@ -169,7 +169,7 @@ class _Week extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final q = quiz;

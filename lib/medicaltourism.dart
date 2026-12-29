@@ -6,7 +6,7 @@ import 'package:kltheguide/models/listing_item.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import 'package:kltheguide/widgets/listing_card.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'widgets/content_safe_area.dart';
 
@@ -44,7 +44,7 @@ class _MedicalTState extends State<MedicalT> {
                       children: [
                         const Icon(Icons.local_hospital, size: 18),
                         const SizedBox(width: 6),
-                        Text(S.of(context).healthcare),
+                        Text(AppLocalizations.of(context).healthcare),
                       ],
                     ),
                   ),
@@ -53,7 +53,7 @@ class _MedicalTState extends State<MedicalT> {
                       children: [
                         const Icon(Icons.medical_services, size: 18),
                         const SizedBox(width: 6),
-                        Text(S.of(context).dental),
+                        Text(AppLocalizations.of(context).dental),
                       ],
                     ),
                   ),
@@ -62,7 +62,7 @@ class _MedicalTState extends State<MedicalT> {
                       children: [
                         const Icon(Icons.face, size: 18),
                         const SizedBox(width: 6),
-                        Text(S.of(context).dermatologist),
+                        Text(AppLocalizations.of(context).dermatologist),
                       ],
                     ),
                   ),
@@ -71,7 +71,7 @@ class _MedicalTState extends State<MedicalT> {
                       children: [
                         const Icon(Icons.visibility, size: 18),
                         const SizedBox(width: 6),
-                        Text(S.of(context).ophthalmologist),
+                        Text(AppLocalizations.of(context).ophthalmologist),
                       ],
                     ),
                   ),
@@ -80,7 +80,7 @@ class _MedicalTState extends State<MedicalT> {
                       children: [
                         const Icon(Icons.healing, size: 18),
                         const SizedBox(width: 6),
-                        Text(S.of(context).plasticSurgery),
+                        Text(AppLocalizations.of(context).plasticSurgery),
                       ],
                     ),
                   ),
@@ -99,7 +99,7 @@ class _MedicalTState extends State<MedicalT> {
             ),
           ),
           title: Text(
-            S.of(context).medicalTourism,
+            AppLocalizations.of(context).medicalTourism,
             style: TextStyle(
               fontFamily: 'Raleway',
               fontWeight: FontWeight.w800,

@@ -5,6 +5,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
+import 'package:kltheguide/core/widgets/language_reload.dart';
 import 'package:kltheguide/data/models/reward.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/rewards/choose_voucher_view_model.dart';
@@ -17,7 +18,7 @@ import 'package:kltheguide/features/rewards/widgets/reward_button.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
 import 'package:kltheguide/features/rewards/widgets/ticket_card.dart';
 import 'package:kltheguide/features/rewards/widgets/voucher_card.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// "Choose your RM100 voucher": the vouchers inside a tier, as the ticket
@@ -78,7 +79,7 @@ class _ChooseVoucherPageState extends State<ChooseVoucherPage> {
   Future<void> _view(RewardItem item, Reward reward) async {
     _rewards.logItemView(reward, item);
     final chosen = await _VoucherSheet.show(context, item,
-        rewardTerms(S.of(context), reward, _rewards.list?.terms));
+        rewardTerms(AppLocalizations.of(context), reward, _rewards.list?.terms));
     if (chosen && mounted) await _choose(item, reward);
   }
 
@@ -104,7 +105,7 @@ class _ChooseVoucherPageState extends State<ChooseVoucherPage> {
   Widget build(BuildContext context) {
     final vm = context.watch<RewardsViewModel>();
     final items = context.watch<ChooseVoucherViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     // The list may have been reloaded since.
@@ -116,56 +117,59 @@ class _ChooseVoucherPageState extends State<ChooseVoucherPage> {
     return Scaffold(
       backgroundColor: c.surface,
       appBar: rewardAppBar(context, s.rewardsTitle),
-      body: RefreshIndicator(
-        onRefresh: items.load,
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.lg,
-              AppSpacing.page, AppSpacing.section),
-          children: [
-            Semantics(
-              header: true,
-              child: Text(
-                  value == null
-                      ? s.rewardsChooseTitlePlain
-                      : s.rewardsChooseTitle(value),
-                  style: text.headlineMedium?.copyWith(color: c.onSurface)),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                if (balance != null)
+      body: LanguageReload(
+        onChanged: items.load,
+        child: RefreshIndicator(
+          onRefresh: items.load,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.lg,
+                AppSpacing.page, AppSpacing.section),
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                    value == null
+                        ? s.rewardsChooseTitlePlain
+                        : s.rewardsChooseTitle(value),
+                    style: text.headlineMedium?.copyWith(color: c.onSurface)),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: [
+                  if (balance != null)
+                    HomeChip(
+                      label: '${s.rewardsBalance}: ${s.rewardsPoints(balance)}',
+                      background: c.primaryContainer,
+                      foreground: c.onPrimaryContainer,
+                    ),
                   HomeChip(
-                    label: '${s.rewardsBalance}: ${s.rewardsPoints(balance)}',
-                    background: c.primaryContainer,
-                    foreground: c.onPrimaryContainer,
+                    label: s.rewardsWillUse(cost),
+                    background: c.secondaryContainer,
+                    foreground: c.onSecondaryContainer,
                   ),
-                HomeChip(
-                  label: s.rewardsWillUse(cost),
-                  background: c.secondaryContainer,
-                  foreground: c.onSecondaryContainer,
-                ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              if (vm.unanswered case final item?) ...[
+                _UnansweredNote(
+                    voucher: item.voucher.title, onOpen: vm.dismissUnanswered),
+                const SizedBox(height: AppSpacing.lg),
               ],
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            if (vm.unanswered case final item?) ...[
-              _UnansweredNote(
-                  voucher: item.voucher.title, onOpen: vm.dismissUnanswered),
-              const SizedBox(height: AppSpacing.lg),
+              if (!vm.isMember)
+                RewardButton(reward: reward)
+              else
+                ..._content(s, items, reward, isBusy: vm.isRedeeming),
             ],
-            if (!vm.isMember)
-              RewardButton(reward: reward)
-            else
-              ..._content(s, items, reward, isBusy: vm.isRedeeming),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  List<Widget> _content(S s, ChooseVoucherViewModel items, Reward reward,
+  List<Widget> _content(AppLocalizations s, ChooseVoucherViewModel items, Reward reward,
       {required bool isBusy}) {
     final list = items.items?.items ?? const [];
     return switch (items.status) {
@@ -208,7 +212,7 @@ class _UnansweredNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -260,7 +264,7 @@ class _VoucherSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     return Column(

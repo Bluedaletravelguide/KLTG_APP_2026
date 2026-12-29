@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -9,7 +10,7 @@ import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// Welcome (design: docs/design/auth/05_welcome_member.html), shown once
@@ -31,14 +32,14 @@ class WelcomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final firstName = context
             .select<AuthViewModel, String?>((auth) => auth.member?.firstName)
             ?.trim() ??
         '';
-    const greeting = BrandConfig.localWelcome;
+    const greeting = AppConfig.localWelcome;
 
     return PopScope(
       // Back does what "Start exploring" does.
@@ -65,7 +66,7 @@ class WelcomePage extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              s.authWelcomeBody(BrandConfig.cityName),
+              s.authWelcomeBody(AppConfig.cityFull),
               textAlign: TextAlign.center,
               style: text.bodyLarge?.copyWith(color: c.onSurfaceVariant),
             ),
@@ -89,12 +90,12 @@ class _ComingSoonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final iconColor =
         c.brightness == Brightness.dark ? c.primary : BrandConfig.navy;
-    const city = BrandConfig.cityShortName;
+    const city = AppConfig.cityShort;
 
     Widget row(IconData icon, String label) => MergeSemantics(
           child: Padding(
@@ -153,7 +154,7 @@ class _WelcomeStamp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final ink = c.brightness == Brightness.dark ? c.primary : BrandConfig.navy;
     final ringText = AppTextStyles.textTheme.labelSmall?.copyWith(
@@ -179,9 +180,7 @@ class _WelcomeStamp extends StatelessWidget {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      s
-                          .authStampPassport(BrandConfig.cityShortName)
-                          .toUpperCase(),
+                      AppConfig.passportName.toUpperCase(),
                       style: ringText?.copyWith(color: ink),
                     ),
                   ),

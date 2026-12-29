@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/models/listing_item.dart';
 import 'package:kltheguide/models/trip_day.dart';
@@ -109,12 +109,14 @@ class ListingCard extends StatelessWidget {
     }
 
     final added = await TripPlannerService.addItem(dayIndex, tripItem);
-    final label = TripPlannerService.days.value[dayIndex].label;
     if (!context.mounted) return;
+    final label = context.l10n.tripDay(dayIndex + 1);
     final palette = HomePalette.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(added ? 'Added to $label' : 'Already in $label'),
+        content: Text(added
+            ? context.l10n.placeAddedToDay(label)
+            : context.l10n.placeAlreadyInDay(label)),
         behavior: SnackBarBehavior.floating,
         backgroundColor: palette.accent,
         duration: const Duration(seconds: 2),
@@ -142,7 +144,7 @@ class ListingCard extends StatelessWidget {
       if (hasMaps)
         _ActionButton(
           icon: Icons.map_outlined,
-          label: S.of(context).maps,
+          label: AppLocalizations.of(context).maps,
           filled: true,
           palette: palette,
           onTap: () => UrlService.launchURL(mapsUrl!),
@@ -150,7 +152,7 @@ class ListingCard extends StatelessWidget {
       if (hasPhone)
         _ActionButton(
           icon: Icons.phone_outlined,
-          label: S.of(context).phone,
+          label: AppLocalizations.of(context).phone,
           filled: !hasMaps,
           palette: palette,
           onTap: () => UrlService.callPhone(context, phone!),
@@ -158,7 +160,7 @@ class ListingCard extends StatelessWidget {
       if (hasWebsite)
         _ActionButton(
           icon: Icons.language_outlined,
-          label: S.of(context).website,
+          label: AppLocalizations.of(context).website,
           filled: !hasMaps && !hasPhone,
           palette: palette,
           onTap: () => UrlService.launchURL(website!),
@@ -166,7 +168,7 @@ class ListingCard extends StatelessWidget {
       if (category != null)
         _ActionButton(
           icon: Icons.card_travel,
-          label: 'Add to Trip',
+          label: context.l10n.placeAddToTripShort,
           filled: !hasMaps && !hasPhone && !hasWebsite,
           palette: palette,
           onTap: () => _addToTrip(context),
@@ -186,7 +188,7 @@ class ListingCard extends StatelessWidget {
           top: 12,
           right: 12,
           child: Tooltip(
-            message: 'Share this place',
+            message: context.l10n.placeShare,
             child: Material(
               color: Colors.black.withValues(alpha: 0.45),
               shape: const CircleBorder(),
@@ -205,12 +207,12 @@ class ListingCard extends StatelessWidget {
       details: [
         ContentDetail(
           icon: Icons.location_on_outlined,
-          label: S.of(context).location,
+          label: AppLocalizations.of(context).location,
           value: address ?? '',
         ),
         ContentDetail(
           icon: Icons.access_time_outlined,
-          label: S.of(context).operatingHours,
+          label: AppLocalizations.of(context).operatingHours,
           value: hours ?? '',
         ),
       ],
@@ -264,12 +266,17 @@ class _ActionButton extends StatelessWidget {
             children: [
               Icon(icon, size: 20, color: filled ? Colors.white : palette.accent),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  color: filled ? Colors.white : palette.accent,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15,
+              Flexible(
+                child: Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: filled ? Colors.white : palette.accent,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
                 ),
               ),
             ],
@@ -304,7 +311,7 @@ class _AddToTripSheet extends StatelessWidget {
         children: [
           const SizedBox(height: 12),
           Text(
-            'Add to which day?',
+            context.l10n.placeChooseDay,
             style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 16,
@@ -315,16 +322,16 @@ class _AddToTripSheet extends StatelessWidget {
           for (var i = 0; i < days.length; i++)
             ListTile(
               leading: Icon(Icons.calendar_today_outlined, color: palette.accent),
-              title: Text(days[i].label, style: TextStyle(color: palette.textPrimary)),
+              title: Text(context.l10n.tripDay(i + 1), style: TextStyle(color: palette.textPrimary)),
               subtitle: Text(
-                '${days[i].items.length} place${days[i].items.length == 1 ? '' : 's'}',
+                context.l10n.placeDayCount(days[i].items.length),
                 style: TextStyle(color: palette.textSecondary),
               ),
               onTap: () => Navigator.of(context).pop(_TripDayChoice.day(i)),
             ),
           ListTile(
             leading: Icon(Icons.add, color: palette.accent),
-            title: Text('New Day', style: TextStyle(color: palette.textPrimary)),
+            title: Text(context.l10n.placeNewDay, style: TextStyle(color: palette.textPrimary)),
             onTap: () => Navigator.of(context).pop(const _TripDayChoice.newDay()),
           ),
           const SizedBox(height: 8),

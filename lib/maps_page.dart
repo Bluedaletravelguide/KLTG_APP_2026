@@ -1,3 +1,6 @@
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -59,40 +62,40 @@ extension on LandmarkCategory {
   }
 
   /// Short human-readable name shown on the category filter chips.
-  String get label {
+  String label(AppLocalizations l) {
     switch (this) {
       case LandmarkCategory.tower:
-        return 'Towers';
+        return l.landmarkTowers;
       case LandmarkCategory.mosque:
-        return 'Mosques';
+        return l.landmarkMosques;
       case LandmarkCategory.hinduTemple:
-        return 'Hindu Temples';
+        return l.landmarkHinduTemples;
       case LandmarkCategory.chineseTemple:
-        return 'Chinese Temples';
+        return l.landmarkChineseTemples;
       case LandmarkCategory.museum:
-        return 'Museums';
+        return l.museums;
       case LandmarkCategory.park:
-        return 'Parks';
+        return l.parks;
       case LandmarkCategory.shopping:
-        return 'Shopping';
+        return l.profileInterestShopping;
       case LandmarkCategory.market:
-        return 'Markets';
+        return l.landmarkMarkets;
       case LandmarkCategory.foodStreet:
-        return 'Food Streets';
+        return l.landmarkFoodStreets;
       case LandmarkCategory.neighborhood:
-        return 'Neighborhoods';
+        return l.landmarkNeighbourhoods;
       case LandmarkCategory.transit:
-        return 'Transit';
+        return l.landmarkTransit;
       case LandmarkCategory.business:
-        return 'Business';
+        return l.landmarkBusiness;
       case LandmarkCategory.stadium:
-        return 'Stadiums';
+        return l.landmarkStadiums;
       case LandmarkCategory.concertHall:
-        return 'Concert Halls';
+        return l.landmarkConcertHalls;
       case LandmarkCategory.attraction:
-        return 'Attractions';
+        return l.profileInterestAttractions;
       case LandmarkCategory.historic:
-        return 'Historic';
+        return l.landmarkHistoric;
     }
   }
 }
@@ -243,6 +246,7 @@ class _MapsPageState extends State<MapsPage> {
   }
 
   Future<void> _goToMyLocation() async {
+    final l10n = context.l10n;
     if (_userPosition != null) {
       _mapController.move(
           LatLng(_userPosition!.latitude, _userPosition!.longitude), 16);
@@ -250,7 +254,7 @@ class _MapsPageState extends State<MapsPage> {
     }
 
     if (!await Geolocator.isLocationServiceEnabled()) {
-      _toast('Turn on location services to find your position.');
+      _toast(l10n.mapsLocationOff);
       return;
     }
     var perm = await Geolocator.checkPermission();
@@ -259,18 +263,18 @@ class _MapsPageState extends State<MapsPage> {
     }
     if (perm == LocationPermission.deniedForever ||
         perm == LocationPermission.denied) {
-      _toast('Location permission is required to show your position.');
+      _toast(l10n.mapsLocationDenied);
       return;
     }
 
-    _toast('Finding your location...');
+    _toast(l10n.mapsFindingLocation);
     await _initLocation();
     if (!mounted || !_isShowing || !_isAppShown) return; // Left Maps meanwhile.
     if (_userPosition != null) {
       _mapController.move(
           LatLng(_userPosition!.latitude, _userPosition!.longitude), 16);
     } else {
-      _toast('Could not determine your location. Try again.');
+      _toast(l10n.mapsLocationFailed);
     }
   }
 
@@ -359,12 +363,14 @@ class _MapsPageState extends State<MapsPage> {
     }
 
     final added = await TripPlannerService.addItem(dayIndex, tripItem);
-    final label = TripPlannerService.days.value[dayIndex].label;
     if (!mounted) return;
+    final label = context.l10n.tripDay(dayIndex + 1);
     final palette = _palette;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(added ? 'Added to $label' : 'Already in $label'),
+        content: Text(added
+            ? context.l10n.placeAddedToDay(label)
+            : context.l10n.placeAlreadyInDay(label)),
         behavior: SnackBarBehavior.floating,
         backgroundColor: palette.accent,
         duration: const Duration(seconds: 2),
@@ -449,7 +455,7 @@ class _MapsPageState extends State<MapsPage> {
                         FilledButton.styleFrom(backgroundColor: palette.accent),
                     onPressed: () => _openInMaps(lm),
                     icon: const Icon(Icons.map),
-                    label: const Text('Open in Maps'),
+                    label: Text(context.l10n.placeOpenInMaps, textAlign: TextAlign.center),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -464,7 +470,7 @@ class _MapsPageState extends State<MapsPage> {
                       _addToTrip(lm);
                     },
                     icon: const Icon(Icons.card_travel),
-                    label: const Text('Add to Trip'),
+                    label: Text(context.l10n.placeAddToTrip, textAlign: TextAlign.center),
                   ),
                 ),
               ],
@@ -475,10 +481,8 @@ class _MapsPageState extends State<MapsPage> {
     );
   }
 
-  String _formatDistance(double meters) {
-    if (meters < 1000) return '${meters.round()} m';
-    return '${(meters / 1000).toStringAsFixed(1)} km';
-  }
+  String _formatDistance(double meters) =>
+      AppFormats.distance(context.l10n, meters);
 
   void _showNearbyList() {
     final withDistance = landmarks
@@ -565,7 +569,7 @@ class _MapsPageState extends State<MapsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Maps',
+                  context.l10n.maps,
                   style: TextStyle(
                     fontFamily: 'Raleway',
                     fontWeight: FontWeight.w900,
@@ -575,7 +579,7 @@ class _MapsPageState extends State<MapsPage> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Find landmarks around Kuala Lumpur',
+                  context.l10n.mapsSubtitle(AppConfig.cityFull),
                   style: TextStyle(
                     fontFamily: 'Raleway',
                     fontSize: 14,
@@ -591,14 +595,14 @@ class _MapsPageState extends State<MapsPage> {
               controller: _searchCtrl,
               style: TextStyle(color: palette.textPrimary),
               decoration: InputDecoration(
-                hintText: 'Search landmarks',
+                hintText: context.l10n.mapsSearchHint,
                 hintStyle: TextStyle(color: palette.textSecondary),
                 prefixIcon: Icon(Icons.search, color: palette.accent),
                 suffixIcon: _searchQuery.isEmpty
                     ? null
                     : IconButton(
                         icon: Icon(Icons.close, color: palette.textSecondary),
-                        tooltip: 'Clear search',
+                        tooltip: context.l10n.searchClear,
                         onPressed: () => setState(() {
                           _searchCtrl.clear();
                           _searchQuery = '';
@@ -635,7 +639,7 @@ class _MapsPageState extends State<MapsPage> {
                     size: 16,
                     color: selected ? Colors.white : palette.textSecondary,
                   ),
-                  label: Text(category.label),
+                  label: Text(category.label(context.l10n)),
                   labelStyle: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -734,7 +738,7 @@ class _MapsPageState extends State<MapsPage> {
                             ? Padding(
                                 padding: const EdgeInsets.all(16),
                                 child: Text(
-                                  'No landmarks found',
+                                  context.l10n.mapsNoLandmarks,
                                   style:
                                       TextStyle(color: palette.textSecondary),
                                 ),
@@ -783,7 +787,7 @@ class _MapsPageState extends State<MapsPage> {
                             IconButton(
                               icon: const Icon(Icons.add),
                               onPressed: () => _zoomBy(1),
-                              tooltip: 'Zoom In',
+                              tooltip: context.l10n.mapsZoomIn,
                               color: palette.accent,
                             ),
                             Container(
@@ -795,7 +799,7 @@ class _MapsPageState extends State<MapsPage> {
                             IconButton(
                               icon: const Icon(Icons.remove),
                               onPressed: () => _zoomBy(-1),
-                              tooltip: 'Zoom Out',
+                              tooltip: context.l10n.mapsZoomOut,
                               color: palette.accent,
                             ),
                           ],
@@ -809,7 +813,7 @@ class _MapsPageState extends State<MapsPage> {
                         child: IconButton(
                           icon: const Icon(Icons.my_location),
                           onPressed: _goToMyLocation,
-                          tooltip: 'My Location',
+                          tooltip: context.l10n.mapsMyLocation,
                           color: palette.accent,
                         ),
                       ),
@@ -821,7 +825,10 @@ class _MapsPageState extends State<MapsPage> {
                 Positioned(
                   bottom: 16 + dock,
                   left: 16,
-                  child: Row(
+                  right: 88, // Clear of the Travel Buddy button.
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
                     children: [
                       Material(
                         elevation: 4,
@@ -843,7 +850,7 @@ class _MapsPageState extends State<MapsPage> {
                                     size: 18, color: palette.accent),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Nearby',
+                                  context.l10n.mapsNearby,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -855,7 +862,6 @@ class _MapsPageState extends State<MapsPage> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 12),
                       Material(
                         elevation: 4,
                         borderRadius: BorderRadius.circular(24),
@@ -876,7 +882,7 @@ class _MapsPageState extends State<MapsPage> {
                                     size: 18, color: palette.accent),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Reset View',
+                                  context.l10n.mapsResetView,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -1024,7 +1030,7 @@ class _SelectedLandmarkCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Selected Landmark',
+                      context.l10n.mapsSelectedLandmark,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -1055,7 +1061,7 @@ class _SelectedLandmarkCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            'View Details',
+                            context.l10n.mapsViewDetails,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -1080,12 +1086,12 @@ class _SelectedLandmarkCard extends StatelessWidget {
               ),
               IconButton(
                 icon: Icon(Icons.card_travel, color: palette.accent),
-                tooltip: 'Add to Trip',
+                tooltip: context.l10n.placeAddToTrip,
                 onPressed: onAddToTrip,
               ),
               IconButton(
                 icon: Icon(Icons.close, color: palette.textSecondary),
-                tooltip: 'Dismiss',
+                tooltip: context.l10n.authDismiss,
                 onPressed: onClose,
               ),
             ],
@@ -1120,7 +1126,7 @@ class _AddToTripSheet extends StatelessWidget {
         children: [
           const SizedBox(height: 12),
           Text(
-            'Add to which day?',
+            context.l10n.placeChooseDay,
             style: TextStyle(
               fontWeight: FontWeight.w700,
               fontSize: 16,
@@ -1132,10 +1138,10 @@ class _AddToTripSheet extends StatelessWidget {
             ListTile(
               leading:
                   Icon(Icons.calendar_today_outlined, color: palette.accent),
-              title: Text(days[i].label,
+              title: Text(context.l10n.tripDay(i + 1),
                   style: TextStyle(color: palette.textPrimary)),
               subtitle: Text(
-                '${days[i].items.length} place${days[i].items.length == 1 ? '' : 's'}',
+                context.l10n.placeDayCount(days[i].items.length),
                 style: TextStyle(color: palette.textSecondary),
               ),
               onTap: () => Navigator.of(context).pop(_TripDayChoice.day(i)),
@@ -1143,7 +1149,7 @@ class _AddToTripSheet extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.add, color: palette.accent),
             title:
-                Text('New Day', style: TextStyle(color: palette.textPrimary)),
+                Text(context.l10n.placeNewDay, style: TextStyle(color: palette.textPrimary)),
             onTap: () =>
                 Navigator.of(context).pop(const _TripDayChoice.newDay()),
           ),

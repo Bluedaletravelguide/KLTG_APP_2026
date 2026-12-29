@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/about_us.dart';
 import 'package:kltheguide/contact_us.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import '../generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 // Search, My Trip, Bookmarks, Notifications, and Travel Tools all moved to
 // a Quick Access row on Home (HomeScreenV2._buildQuickAccess) — Home is
@@ -38,11 +38,11 @@ class AppBarMore extends StatelessWidget {
       elevation: 8,
       offset: const Offset(0, 50),
       onSelected: (value) {
-        if (value == S.of(context).contactUs) {
+        if (value == AppLocalizations.of(context).contactUs) {
           Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => ContactUsPage(),
           ));
-        } else if (value == S.of(context).aboutUs) {
+        } else if (value == AppLocalizations.of(context).aboutUs) {
           Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => AboutUsPage(),
           ));
@@ -54,8 +54,8 @@ class AppBarMore extends StatelessWidget {
         return <PopupMenuEntry<String>>[
           ...extraItems,
           if (extraItems.isNotEmpty) const PopupMenuDivider(height: 1),
-          _menuItem(palette, S.of(context).aboutUs, Icons.info_outline),
-          _menuItem(palette, S.of(context).contactUs, Icons.contact_support_outlined),
+          _menuItem(palette, AppLocalizations.of(context).aboutUs, Icons.info_outline),
+          _menuItem(palette, AppLocalizations.of(context).contactUs, Icons.contact_support_outlined),
         ];
       },
     );

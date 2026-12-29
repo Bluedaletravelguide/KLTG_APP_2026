@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:kltheguide/data/services/local_notifications.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 /// One trip reminder: a local notification for a trip item.
@@ -124,7 +124,7 @@ class LocalReminderScheduler implements ReminderScheduler {
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'trip_reminders',
-          _text((s) => s.tripReminderChannel, 'Trip reminders'),
+          CurrentLanguage.l10n.tripReminderChannel,
           importance: Importance.high,
           priority: Priority.high,
         ),
@@ -132,10 +132,7 @@ class LocalReminderScheduler implements ReminderScheduler {
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       title: reminder.title,
-      body: _text(
-        (s) => s.tripReminderBody(reminder.dayLabel),
-        'On your trip plan: ${reminder.dayLabel}',
-      ),
+      body: CurrentLanguage.l10n.tripReminderBody(reminder.dayLabel),
       payload: '$_payloadPrefix${reminder.itemId}',
     );
   }
@@ -161,12 +158,4 @@ class LocalReminderScheduler implements ReminderScheduler {
     }
   }
 
-  /// The text in the app's language; [fallback] before translations load.
-  static String _text(String Function(S s) pick, String fallback) {
-    try {
-      return pick(S.current);
-    } catch (_) {
-      return fallback;
-    }
-  }
 }

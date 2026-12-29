@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -70,6 +71,7 @@ void main() {
             const MethodChannel('plugins.flutter.io/path_provider'),
             (_) => Completer<Object?>().future);
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: Scaffold(
         // As ShellPage does for its tabs.
         body: ValueListenableBuilder(

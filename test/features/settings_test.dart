@@ -1,13 +1,15 @@
+import 'package:kltheguide/features/language/locale_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/font_licenses.dart';
 import 'package:kltheguide/data/repositories/device_settings_repository.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/settings/settings_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 class _FakeSettings extends Fake implements DeviceSettingsRepository {
@@ -48,10 +50,11 @@ void main() {
         Provider<DeviceSettingsRepository>(
             create: (_) => _FakeSettings()..version = version),
         ListenableProvider<AuthViewModel>(create: (_) => _FakeAuth(member)),
+        ChangeNotifierProvider(create: (_) => LocaleViewModel()),
       ],
       child: const MaterialApp(
         localizationsDelegates: [
-          S.delegate,
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
@@ -74,7 +77,7 @@ void main() {
         (tester) async {
       await open(tester, member: member);
       expect(find.byType(LicensePage), findsOneWidget);
-      expect(find.text(BrandConfig.appName), findsWidgets);
+      expect(find.text(AppConfig.appName), findsWidgets);
       expect(find.text('1.2.3'), findsOneWidget);
       expect(find.image(const AssetImage(BrandConfig.logo)), findsOneWidget);
       await tester.scrollUntilVisible(find.text('JetBrains Mono'), 300,

@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ import 'package:kltheguide/features/profile/profile_view_model.dart';
 import 'package:kltheguide/features/profile/widgets/profile_widgets.dart';
 import 'package:kltheguide/features/settings/settings_page.dart';
 import 'package:kltheguide/features/trip/my_trip_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/main.dart' show MyApp;
 import 'package:provider/provider.dart';
 
@@ -59,7 +60,7 @@ class _ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final auth = context.watch<AuthViewModel>();
     const gap = SizedBox(height: AppSpacing.xl); // gap-5
@@ -116,7 +117,7 @@ class _ProfileView extends StatelessWidget {
 
 /// Opens Edit profile; "Profile updated" once saved.
 Future<void> _editProfile(BuildContext context) async {
-  final s = S.of(context);
+  final s = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   final saved = await Navigator.of(context).push(EditProfilePage.route());
   if (saved == true) {
@@ -138,14 +139,14 @@ class _MemberCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final points = context.watch<PointsViewModel>().balance;
     final stamps = context.watch<StampCountViewModel>().collected;
     final m = member;
     final name = m == null || m.displayName.isEmpty
-        ? s.profileMemberFallback
+        ? s.profileMemberFallback(AppConfig.memberProgramName)
         : m.displayName;
     final picture = m?.picture ?? '';
     final initials = m?.initials ?? '';
@@ -241,7 +242,7 @@ class _GuestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
 
@@ -256,7 +257,7 @@ class _GuestCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            s.guestPassportLabel.toUpperCase(),
+            AppConfig.passportName.toUpperCase(),
             style: text.labelMedium?.copyWith(
                 color: context.tokenExtraColors.accent, letterSpacing: 0.6),
           ),
@@ -292,7 +293,7 @@ class _LinksCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final count = context.select<ProfileViewModel, int?>((vm) => vm.savedCount);
     // "Points history" comes with the Passport feature.
     return ProfileListCard(children: [
@@ -323,7 +324,7 @@ class _PreferencesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final dark = c.brightness == Brightness.dark;
 
@@ -353,7 +354,7 @@ class _LogoutButton extends StatelessWidget {
   final bool busy;
 
   Future<void> _confirm(BuildContext context) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final auth = context.read<AuthViewModel>();
     final confirmed = await showDialog<bool>(
       context: context,
@@ -383,7 +384,7 @@ class _LogoutButton extends StatelessWidget {
     return OutlinedButton.icon(
       onPressed: busy ? null : () => _confirm(context),
       icon: const Icon(Icons.logout, size: 20),
-      label: Text(S.of(context).profileLogout),
+      label: Text(AppLocalizations.of(context).profileLogout),
       style: OutlinedButton.styleFrom(
         foregroundColor: c.error,
         side: BorderSide(color: c.error),

@@ -1,5 +1,6 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:kltheguide/constants/app_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/preferences_service.dart';
 
@@ -10,21 +11,19 @@ const String kPurchaseRoute = '/merchandise';
 /// How long after a page/tab opens before the popup appears.
 const Duration kPhysicalCopyDelay = Duration(milliseconds: 800);
 
-/// Default wording of the physical-copy popup.
-const String kPhysicalCopyTitle = 'Prefer the physical copy?';
-const String kPhysicalCopyMessage = 'Get the printed guide delivered to you.';
 
 /// Reusable "buy the printed guide" (physical copy) dialog, with a close (X)
 /// button and a "Buy Now" button into the existing purchase flow. Defined
 /// once and shown app-wide by [PurchaseBookPopupObserver].
 class PurchaseBookDialog extends StatelessWidget {
-  final String title;
-  final String message;
+  /// Null: the default wording.
+  final String? title;
+  final String? message;
 
   const PurchaseBookDialog({
     super.key,
-    this.title = kPhysicalCopyTitle,
-    this.message = kPhysicalCopyMessage,
+    this.title,
+    this.message,
   });
 
   /// Shows the dialog. Resolves to true if the user tapped "Buy Now" (the
@@ -55,8 +54,8 @@ class PurchaseBookDialog extends StatelessWidget {
 
   static Future<bool> show(
     BuildContext context, {
-    String title = kPhysicalCopyTitle,
-    String message = kPhysicalCopyMessage,
+    String? title,
+    String? message,
   }) async {
     final result = await showDialog<bool>(
       context: context,
@@ -93,7 +92,7 @@ class PurchaseBookDialog extends StatelessWidget {
                 Align(
                   alignment: Alignment.topRight,
                   child: IconButton(
-                    tooltip: 'Close',
+                    tooltip: context.l10n.eventsClosePoster,
                     icon: Icon(Icons.close, color: palette.textSecondary),
                     onPressed: () => Navigator.of(context).pop(false),
                   ),
@@ -117,7 +116,7 @@ class PurchaseBookDialog extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        title,
+                        title ?? context.l10n.printPopupTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Raleway',
@@ -128,7 +127,7 @@ class PurchaseBookDialog extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        message,
+                        message ?? context.l10n.printPopupBody,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 14,
@@ -150,8 +149,8 @@ class PurchaseBookDialog extends StatelessWidget {
                           onPressed: () => Navigator.of(context).pop(true),
                           icon: const Icon(Icons.shopping_cart_outlined,
                               size: 20),
-                          label: const Text(
-                            'Buy Now',
+                          label: Text(
+                            context.l10n.printPopupBuy,
                             style: TextStyle(
                                 fontSize: 15, fontWeight: FontWeight.w700),
                           ),

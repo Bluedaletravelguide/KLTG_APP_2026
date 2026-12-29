@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:kltheguide/core/result.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Read-through offline cache for API responses, backed by
@@ -15,8 +16,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// show a "showing saved content" banner. If nothing was ever saved, the
 /// original error is returned.
 ///
-/// Storage keys are the same as `CacheService`'s (`cache_<key>`), so content
-/// the old pages saved is also available offline to the new repositories.
+/// Everything is saved per app language (`cache_<key>@<language>`), as the
+/// server answers in that language: saved content of another language is
+/// never shown.
 ///
 /// [cacheFirst] is the other strategy: saved content first, then the
 /// network. See its documentation.
@@ -37,14 +39,15 @@ class ResponseCache {
     required String Function(T value) encode,
     required T Function(String raw) decode,
   }) async {
+    final storageKey = _inCurrentLanguage(key);
     final result = await fetch();
     switch (result) {
       case Ok(:final value):
         isServingCachedContent.value = false;
-        unawaited(_write(key, () => encode(value)));
+        unawaited(_write(storageKey, () => encode(value)));
         return result;
       case Error():
-        final raw = await _read(key);
+        final raw = await _read(storageKey);
         if (raw == null) return result;
         try {
           final saved = decode(raw);
@@ -74,7 +77,7 @@ class ResponseCache {
   /// [parse] rejects is treated as a network failure and not saved; saved
   /// content it rejects is ignored.
   ///
-  /// Entries are stored as `cache_cf_<key>`, apart from [readThrough]'s.
+  /// Entries are stored as `cache_cf_<key>@<language>`, apart from [readThrough]'s.
   ///
   /// In a repository:
   ///
@@ -93,10 +96,10 @@ class ResponseCache {
     required Duration maxAge,
     T Function()? fallback,
   }) async* {
-    final storageKey = '$_cacheFirstPrefix$key';
     var emittedCached = false;
 
-    final saved = await _readEntry(storageKey, maxAge);
+    final saved = await _readEntry(
+        _inCurrentLanguage('$_cacheFirstPrefix$key'), maxAge);
     if (saved != null) {
       final cached = Result<Object?>.ok(saved).map(parse);
       if (cached is Ok<T>) {
@@ -105,6 +108,8 @@ class ResponseCache {
       }
     }
 
+    // The language of the request: it may change before the answer comes.
+    final storageKey = _inCurrentLanguage('$_cacheFirstPrefix$key');
     final Result<T> fresh;
     switch (await fetch()) {
       case Ok(:final value):
@@ -134,6 +139,9 @@ class ResponseCache {
   void dispose() => isServingCachedContent.dispose();
 
   static const _cacheFirstPrefix = 'cf_';
+
+  static String _inCurrentLanguage(String key) =>
+      '$key@${CurrentLanguage.code}';
 
   /// [cacheFirst] entries: `{"savedAt": <ms since epoch>, "data": <json>}`.
   Future<void> _writeEntry(String key, Object? json) => _write(

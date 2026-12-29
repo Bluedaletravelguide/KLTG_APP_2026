@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:kltheguide/core/config/brand_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
@@ -15,7 +15,7 @@ import 'package:kltheguide/features/rewards/rewards_view_model.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
 import 'package:kltheguide/features/rewards/widgets/ticket_card.dart';
 import 'package:kltheguide/features/rewards/widgets/tier_card.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The Passport's "Rewards" tab (design:
@@ -51,7 +51,7 @@ class _RewardsTabState extends State<RewardsTab> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<RewardsViewModel>();
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final list = vm.list;
     const gap = SizedBox(height: AppSpacing.xl);
@@ -115,7 +115,7 @@ class _BalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final style = rewardNavyButton().copyWith(
@@ -213,7 +213,7 @@ class _EarnCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final cards = [
@@ -221,7 +221,7 @@ class _EarnCards extends StatelessWidget {
           c.secondaryContainer, c.onSecondaryContainer, onQuiz),
       _card(
           context,
-          s.rewardsEarnStamps(BrandConfig.cityShortName),
+          s.rewardsEarnStamps(AppConfig.cityShort),
           Icons.approval_outlined,
           c.primaryContainer,
           c.onPrimaryContainer,

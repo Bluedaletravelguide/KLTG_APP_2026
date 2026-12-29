@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -10,7 +11,7 @@ import 'package:kltheguide/features/profile/widgets/profile_widgets.dart';
 import 'package:kltheguide/features/settings/delete_account_view_model.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:provider/provider.dart';
 
@@ -58,7 +59,7 @@ class _DeleteAccountViewState extends State<_DeleteAccountView> {
     super.dispose();
   }
 
-  String? _passwordError(S s, DeleteAccountViewModel vm) {
+  String? _passwordError(AppLocalizations s, DeleteAccountViewModel vm) {
     if (!vm.needsPassword) return null;
     if (_submitted && _password.text.isEmpty) return s.authPasswordRequired;
     if (vm.failure == DeleteAccountOutcome.wrongPassword) {
@@ -68,7 +69,7 @@ class _DeleteAccountViewState extends State<_DeleteAccountView> {
   }
 
   Future<void> _delete() async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final vm = context.read<DeleteAccountViewModel>();
     setState(() => _submitted = true);
     if (vm.needsPassword && _password.text.isEmpty) return;
@@ -122,7 +123,7 @@ class _DeleteAccountViewState extends State<_DeleteAccountView> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final vm = context.watch<DeleteAccountViewModel>();
@@ -240,7 +241,7 @@ class _DeleteAccountViewState extends State<_DeleteAccountView> {
                     controlAffinity: ListTileControlAffinity.leading,
                     contentPadding: EdgeInsets.zero,
                     title: Text(
-                      s.deleteAccountNewsletter(BrandConfig.newsletterName),
+                      s.deleteAccountNewsletter(AppConfig.newsletterName),
                       style: text.bodyMedium?.copyWith(color: c.onSurface),
                     ),
                   ),

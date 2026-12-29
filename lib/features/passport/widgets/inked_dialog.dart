@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -9,7 +10,7 @@ import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/passport/widgets/partner_badge.dart';
 import 'package:kltheguide/features/passport/widgets/stamp_badge.dart';
 import 'package:kltheguide/features/quiz/widgets/quiz_celebration.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// After the stamp has landed (design: "Stamped!"): the points, count and
 /// new balance the server sent, and the all-stamps celebration when this
@@ -22,7 +23,7 @@ class InkedDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final complete = result.completesPassport;
@@ -39,7 +40,7 @@ class InkedDialog extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               Text(
                   s.passportCompleteTitle(
-                      result.total!, BrandConfig.cityShortName),
+                      result.total!, AppConfig.cityShort),
                   textAlign: TextAlign.center,
                   style: AppTextStyles.textTheme.titleMedium
                       ?.copyWith(color: c.onSurface)),
@@ -75,7 +76,7 @@ class BadgeEarnedDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     return _EarnedDialog(
@@ -112,7 +113,7 @@ class _EarnedDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     return Dialog(
@@ -166,7 +167,7 @@ class _Earned extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final points = s.passportEarnedPoints(result.stampPoints);
     final sentence = s.passportEarned(points);
@@ -220,7 +221,7 @@ class _StampedMark extends StatelessWidget {
                   children: [
                     Icon(Icons.approval_outlined, size: 34, color: ink),
                     Text(
-                      S.of(context).passportStamped,
+                      AppLocalizations.of(context).passportStamped,
                       style: AppTextStyles.monoMedium.copyWith(
                           color: ink,
                           fontSize: 12,

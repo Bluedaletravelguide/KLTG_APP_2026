@@ -1,23 +1,23 @@
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/stamp_place.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// The check-in day on the city's clock, whatever the phone's time zone.
 DateTime stampCityTime(DateTime utc) =>
     utc.toUtc().add(BrandConfig.cityUtcOffset);
 
 /// "12 NOV".
-String stampDateLabel(DateTime utc) =>
-    DateFormat('d MMM').format(stampCityTime(utc)).toUpperCase();
+String stampDateLabel(AppLocalizations l, DateTime utc) =>
+    AppFormats.dayMonth(l, stampCityTime(utc)).toUpperCase();
 
 /// Up to three initials ("Batu Caves" -> "BC").
 String stampInitials(String name) => name
@@ -102,7 +102,7 @@ class StampBadge extends StatelessWidget {
           Align(
             alignment: const Alignment(0, 0.49),
             child: Text(
-              stampDateLabel(stampedAt),
+              stampDateLabel(context.l10n, stampedAt),
               style: AppTextStyles.monoMedium.copyWith(
                 color: ink,
                 fontSize: size * 10 / 96,
@@ -131,7 +131,7 @@ class StampBadge extends StatelessWidget {
               size: size * 24 / 96, color: c.onSurfaceVariant),
           SizedBox(height: size * 4 / 96),
           Text(
-            S.of(context).passportLocked,
+            AppLocalizations.of(context).passportLocked,
             style: AppTextStyles.textTheme.labelMedium
                 ?.copyWith(color: c.onSurfaceVariant, fontSize: size * 12 / 96),
           ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Generic read-through cache for API responses, backed by [SharedPreferences].
@@ -12,6 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// "offline / showing saved content" banner. If nothing has ever been
 /// cached for [key], the original error is rethrown so the existing
 /// loading/error/retry UI still applies.
+///
+/// Saved per app language (`cache_<key>@<language>`), like `ResponseCache`.
 class CacheService {
   static final ValueNotifier<bool> isServingCachedContent =
       ValueNotifier<bool>(false);
@@ -24,13 +27,15 @@ class CacheService {
     required String Function(T value) encode,
     required T Function(String raw) decode,
   }) async {
+    // The language of the request: it may change before the answer comes.
+    final storageKey = '$key@${CurrentLanguage.code}';
     try {
       final result = await fetch();
       isServingCachedContent.value = false;
-      unawaited(_write(key, encode(result)));
+      unawaited(_write(storageKey, encode(result)));
       return result;
     } catch (error) {
-      final raw = await _read(key);
+      final raw = await _read(storageKey);
       if (raw == null) rethrow;
       isServingCachedContent.value = true;
       return decode(raw);

@@ -1,7 +1,9 @@
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:convert';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
@@ -44,7 +46,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
   String _formatDate(dynamic raw) {
     try {
       final parsed = DateTime.parse(raw.toString());
-      return DateFormat('d MMMM y').format(parsed);
+      return AppFormats.longDate(context.l10n, parsed);
     } catch (_) {
       return '';
     }
@@ -66,7 +68,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Removed from Saved'),
+          content: Text(context.l10n.placeRemovedToast),
           behavior: SnackBarBehavior.floating,
           backgroundColor: palette.accent,
           duration: const Duration(seconds: 2),
@@ -98,7 +100,8 @@ class _BookmarkPageState extends State<BookmarkPage> {
   /// The line under the title: the date for a blog post, "Sub-category ·
   /// Area" for a place.
   String _subtitle(dynamic post) => BookmarkRepository.isPlaceEntry(post)
-      ? Place.fromJson((post as Map).cast<String, dynamic>()).chipLabel
+      ? Place.fromJson((post as Map).cast<String, dynamic>()).chipLabel(
+              (category) => categoryName(context.l10n, category))
       : _formatDate(post['published']);
 
   @override
@@ -112,7 +115,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          'Saved',
+          context.l10n.placeSavedToast,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -132,7 +135,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                         size: 72, color: palette.textSecondary),
                     const SizedBox(height: 12),
                     Text(
-                      'Nothing saved yet',
+                      context.l10n.savedEmptyTitle,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
@@ -141,7 +144,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Tap the bookmark icon on a place or blog post to save it here.',
+                      context.l10n.savedEmptyBody,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: palette.textSecondary),
                     ),
@@ -238,7 +241,7 @@ class _BookmarkPageState extends State<BookmarkPage> {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'Remove',
+                          tooltip: context.l10n.actionRemove,
                           onPressed: () => _remove(post, palette),
                           icon: Icon(Icons.bookmark_remove_outlined,
                               color: palette.accent),

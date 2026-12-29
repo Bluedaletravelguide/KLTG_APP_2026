@@ -1,5 +1,6 @@
 // ignore_for_file: camel_case_types
 
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/home_page_v2.dart';
@@ -8,7 +9,7 @@ import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import '../generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/widgets/content_end_marker.dart';
 import '../widgets/content_safe_area.dart';
 
@@ -30,7 +31,7 @@ class _ExploreKL_KL4K2State extends State<ExploreKL_KL4K2> {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).kl4kids,
+          AppLocalizations.of(context).cityKids(AppConfig.cityShort),
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -95,17 +96,17 @@ class MyList6 extends StatelessWidget {
               details: [
                 ContentDetail(
                   icon: Icons.location_on,
-                  label: S.of(context).location,
+                  label: AppLocalizations.of(context).location,
                   value: item.location,
                 ),
                 ContentDetail(
                   icon: Icons.access_time,
-                  label: S.of(context).operatingHours,
+                  label: AppLocalizations.of(context).operatingHours,
                   value: item.hours,
                 ),
                 ContentDetail(
                   icon: Icons.phone,
-                  label: S.of(context).contact,
+                  label: AppLocalizations.of(context).contact,
                   value: item.contact,
                   onTap: () => UrlService.callPhone(context, item.contact),
                 ),

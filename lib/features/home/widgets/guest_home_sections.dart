@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +12,7 @@ import 'package:kltheguide/core/widgets/skyline_background.dart';
 import 'package:kltheguide/data/models/weather.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/home/widgets/home_header.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 // Guest Home sections (design: docs/design/home/06_home_guest.html).
 
@@ -36,7 +37,7 @@ class GuestHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final text = AppTextStyles.textTheme;
     final topInset = MediaQuery.paddingOf(context).top;
     final weather = this.weather;
@@ -119,9 +120,9 @@ class GuestHero extends StatelessWidget {
                 child: HomeSearchBar(
                   onSearch: onSearch,
                   hintText: s.guestSearchHint,
-                  fieldLabel: s.guestSearchLabel,
+                  fieldLabel: s.guestSearchLabel(AppConfig.cityFull),
                   buttonIcon: Icons.tune,
-                  buttonLabel: s.guestSearchLabel,
+                  buttonLabel: s.guestSearchLabel(AppConfig.cityFull),
                   boxShadow: kElevationToShadow[3]!, // shadow-md
                 ),
               ),
@@ -142,7 +143,7 @@ class GuestPassportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final text = AppTextStyles.textTheme;
     final radius = BorderRadius.circular(AppRadius.xl);
 
@@ -170,7 +171,7 @@ class GuestPassportCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        s.guestPassportLabel.toUpperCase(),
+                        AppConfig.passportName.toUpperCase(),
                         style: text.labelMedium?.copyWith(
                             color: BrandConfig.orange, letterSpacing: 1.2),
                       ),
@@ -245,7 +246,7 @@ class GuestPreviewGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
 
@@ -377,7 +378,7 @@ class GuestEbookCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final placeholder = ColoredBox(
@@ -417,7 +418,7 @@ class GuestEbookCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.guestEbooksLabel,
+                  Text(s.guestEbooksLabel(AppConfig.appName),
                       style: text.labelMedium?.copyWith(color: c.secondary)),
                   const SizedBox(height: 6),
                   Text(s.guestEbooksFreeTitle,

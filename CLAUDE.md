@@ -44,6 +44,9 @@ Package / bundle ID: `my.com.kltheguide`. The app is meant to become a template 
 - Don't commit `ios/Flutter/ephemeral/*` or `.vscode/settings.json`.
 - Don't amend commits that are already pushed.
 
+## Tech debt
+- Two offline caches exist: `ResponseCache` (`lib/data/services/`) and the older `CacheService` (`lib/services/`). New code uses `ResponseCache` only; `CacheService` should be merged into it later.
+
 ## Working style
 - Before large changes, say which files you will touch. Keep changes within the task's scope.
 - After changes: run `fvm flutter analyze`, fix new errors, then summarise files changed and what I should test manually.

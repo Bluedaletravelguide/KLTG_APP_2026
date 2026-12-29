@@ -6,7 +6,8 @@ import 'package:kltheguide/data/models/reward.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
 import 'package:kltheguide/features/rewards/reward_format.dart';
 import 'package:kltheguide/features/rewards/widgets/reward_common.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// A voucher: the partner, what it gives, how to use it and until when
 /// the PARTNER takes it (not to be mixed up with the office's deadline).
@@ -20,7 +21,7 @@ class VoucherCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;
@@ -43,7 +44,7 @@ class VoucherCard extends StatelessWidget {
                         style: text.labelMedium
                             ?.copyWith(color: c.onSurfaceVariant)),
                     if (voucher.category != null)
-                      Text(voucher.category!,
+                      Text(categoryName(s, voucher.category!),
                           style:
                               text.labelMedium?.copyWith(color: c.secondary)),
                   ],

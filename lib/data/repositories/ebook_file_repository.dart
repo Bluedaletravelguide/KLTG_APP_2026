@@ -1,3 +1,5 @@
+import 'package:kltheguide/data/services/api_language.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -80,14 +82,16 @@ class EbookFileRepository {
         }
       }
       if (!book.canRead) {
-        return const Result.error(
-            EbookFileException('This book has no e-book edition.'));
+        return Result.error(
+            EbookFileException(CurrentLanguage.l10n.ebookNoEdition));
       }
       return Result.ok(await _openViaUrl(book, signedIn, onProgress));
     } on Exception catch (e) {
       return Result.error(e);
     } catch (e) {
-      return Result.error(EbookFileException('Could not open this book: $e'));
+      debugPrint('EbookFileRepository: could not open: $e');
+      return Result.error(
+          EbookFileException(CurrentLanguage.l10n.ebookOpenFailed));
     }
   }
 
@@ -103,10 +107,14 @@ class EbookFileRepository {
       _api.baseUri,
       {
         'appEbookFile': '1',
+        ...apiLanguageFields,
         'id': '$id',
         if (member) 'token': token!,
       },
-      headers: {if (member) 'Authorization': 'Bearer $token'},
+      headers: {
+        ...apiLanguageHeaders,
+        if (member) 'Authorization': 'Bearer $token',
+      },
     );
     final key = 'b$id';
     final kind = member ? EbookFileKind.full : EbookFileKind.preview;

@@ -1,10 +1,11 @@
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/theme/app_icons.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'services/api_service.dart';
 import 'widgets/api_future_view.dart';
 import 'widgets/content_safe_area.dart';
@@ -23,7 +24,7 @@ class ContactUsPage extends StatelessWidget {
         elevation: 0,
         iconTheme: IconThemeData(color: palette.accent),
         title: Text(
-          S.of(context).contactUs,
+          AppLocalizations.of(context).contactUs,
           style: TextStyle(
             fontFamily: 'Raleway',
             fontWeight: FontWeight.w800,
@@ -46,7 +47,7 @@ class ContactUsPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      S.of(context).contactUs,
+                      AppLocalizations.of(context).contactUs,
                       style: TextStyle(
                         fontFamily: 'Raleway',
                         fontWeight: FontWeight.w900,
@@ -56,7 +57,7 @@ class ContactUsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      "We're here to help you",
+                      context.l10n.contactIntro,
                       style: TextStyle(
                         fontFamily: 'Raleway',
                         fontSize: 14,
@@ -77,7 +78,7 @@ class ContactUsPage extends StatelessWidget {
                     _buildContactCard(
                       icon: Icons.email_rounded,
                       iconColor: Colors.red,
-                      title: S.of(context).email,
+                      title: AppLocalizations.of(context).email,
                       subtitle: field(info, 'email'),
                       onTap: () => UrlService.launchURL(
                           'mailto:${field(info, 'email')}'),
@@ -87,7 +88,7 @@ class ContactUsPage extends StatelessWidget {
                     _buildContactCard(
                       icon: MyFlutterApp.whatsapp,
                       iconColor: Colors.green,
-                      title: S.of(context).whatsapp,
+                      title: AppLocalizations.of(context).whatsapp,
                       subtitle: field(info, 'whatsapp'),
                       onTap: () => UrlService.launchURL(
                           whatsappUri(field(info, 'whatsapp'))),
@@ -97,7 +98,7 @@ class ContactUsPage extends StatelessWidget {
                     _buildContactCard(
                       icon: Icons.phone_rounded,
                       iconColor: Colors.blue,
-                      title: S.of(context).phone,
+                      title: AppLocalizations.of(context).phone,
                       subtitle: field(info, 'phone'),
                       onTap: () => UrlService.callPhone(context, field(info, 'phone')),
                       palette: palette,
@@ -106,7 +107,7 @@ class ContactUsPage extends StatelessWidget {
                     _buildContactCard(
                       icon: Icons.location_on_rounded,
                       iconColor: Colors.orange,
-                      title: S.of(context).address,
+                      title: AppLocalizations.of(context).address,
                       subtitle: field(info, 'address'),
                       onTap: () =>
                           UrlService.launchURL(field(info, 'address_map_url')),
@@ -117,7 +118,7 @@ class ContactUsPage extends StatelessWidget {
                     _buildContactCard(
                       icon: Icons.business_center_rounded,
                       iconColor: Colors.purple,
-                      title: S.of(context).career_opportunity,
+                      title: AppLocalizations.of(context).careerOpportunity,
                       subtitle: field(info, 'career'),
                       onTap: () =>
                           UrlService.launchURL(field(info, 'career_url')),
@@ -157,7 +158,7 @@ class ContactUsPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        S.of(context).workingHours,
+                        AppLocalizations.of(context).operatingHours,
                         style: TextStyle(
                           fontFamily: 'Raleway',
                           fontSize: 20,
@@ -166,7 +167,8 @@ class ContactUsPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      _buildWorkingHoursRow('Monday - Friday',
+                      _buildWorkingHoursRow(
+                          AppFormats.weekdayRange(context.l10n, 1, 5, long: true),
                           field(info, 'hours_weekday'), palette),
                       const SizedBox(height: 8),
                     ],
@@ -271,20 +273,26 @@ class ContactUsPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            day,
-            style: TextStyle(
-              fontSize: 14,
-              color: palette.textPrimary,
-              fontWeight: FontWeight.w500,
+          Flexible(
+            child: Text(
+              day,
+              style: TextStyle(
+                fontSize: 14,
+                color: palette.textPrimary,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
-          Text(
-            hours,
-            style: TextStyle(
-              fontSize: 14,
-              color: palette.textSecondary,
-              fontWeight: FontWeight.w600,
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              hours,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                fontSize: 14,
+                color: palette.textSecondary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

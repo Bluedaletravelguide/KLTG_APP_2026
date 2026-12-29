@@ -55,10 +55,6 @@ class NearbyPlace {
     );
   }
 
-  /// "850 m" under 1 km, otherwise "1.2 km".
-  String get distanceLabel => distanceKm < 1
-      ? '${(distanceKm * 1000).round()} m'
-      : '${distanceKm.toStringAsFixed(1)} km';
 
   /// Google Maps link: the place's own `locationurl` if it has one,
   /// otherwise a pin at its coordinates.

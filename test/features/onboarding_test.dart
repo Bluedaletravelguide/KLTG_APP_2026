@@ -10,7 +10,7 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/onboarding/first_launch_sign_in.dart';
 import 'package:kltheguide/features/onboarding/launch_flow_view_model.dart';
 import 'package:kltheguide/features/onboarding/splash_page.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/theme/app_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,12 +70,12 @@ Widget _app({
         darkTheme: AppTheme.dark,
         themeMode: themeMode,
         localizationsDelegates: const [
-          S.delegate,
+          AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        supportedLocales: S.delegate.supportedLocales,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: home,
       ),
     );

@@ -3,7 +3,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/place/place_detail_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/models/trip_day.dart';
 
 /// Asks which trip day to add the place to: Day 1, Day 2, ... or a new
@@ -36,7 +36,7 @@ class _AddToTripSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
 
@@ -106,7 +106,7 @@ class _AddToTripSheet extends StatelessWidget {
                     for (var i = 0; i < days.length; i++)
                       option(
                         icon: Icons.calendar_today_outlined,
-                        title: days[i].label,
+                        title: s.tripDay(i + 1),
                         subtitle: hasPlace(days[i])
                             ? s.placeAlreadyAdded
                             : s.placeDayCount(days[i].items.length),

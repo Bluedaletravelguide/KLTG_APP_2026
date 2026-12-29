@@ -1,3 +1,5 @@
+import 'package:kltheguide/core/widgets/language_reload.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/services/cache_service.dart';
@@ -58,14 +60,17 @@ class _ApiFutureViewState<T> extends State<ApiFutureView<T>> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LanguageReload(onChanged: _onRefresh, child: _content(context));
+
+  Widget _content(BuildContext context) {
     final palette = HomePalette.of(context);
     return FutureBuilder<T>(
       future: _future,
       builder: (context, snap) {
         if (snap.hasError) {
           return ErrorStateView(
-            message: 'Could not load content.\nCheck your connection and try again.',
+            message: context.l10n.contentLoadFailed,
             onRetry: _retry,
           );
         }
@@ -113,7 +118,7 @@ class _OfflineBanner extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Showing saved content — you\'re offline',
+              context.l10n.contentSaved,
               style: TextStyle(fontSize: 12, color: Colors.amber[900]),
             ),
           ),

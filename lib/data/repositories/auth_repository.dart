@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -138,8 +139,7 @@ class AuthRepository {
   /// empty.
   Future<Result<AuthSession>> loginWithApple() async {
     if (!supportsAppleSignIn) {
-      return const Result.error(ApiException(ApiErrorKind.server,
-          'Sign in with Apple is not available on this device.'));
+      return Result.error(_unavailable('Apple'));
     }
     final rawNonce = _generateNonce();
     final AuthorizationCredentialAppleID credential;
@@ -156,22 +156,18 @@ class AuthRepository {
         return const Result.error(AuthCancelledException());
       }
       debugPrint('Apple sign-in failed: $e');
-      return Result.error(ApiException(
-          ApiErrorKind.server, 'Apple sign-in failed: ${e.message}',
-          cause: e));
+      return Result.error(_providerFailed('Apple', e));
     } on Exception catch (e) {
       // SignInWithAppleNotSupportedException, credential errors,
       // PlatformException.
       debugPrint('Apple sign-in failed: $e');
-      return Result.error(ApiException(
-          ApiErrorKind.server, 'Apple sign-in failed.',
-          cause: e));
+      return Result.error(_providerFailed('Apple', e));
     }
 
     final identityToken = credential.identityToken;
     if (identityToken == null || identityToken.isEmpty) {
-      return const Result.error(ApiException(
-          ApiErrorKind.server, 'Apple did not return an identity token.'));
+      debugPrint('Apple did not return an identity token.');
+      return Result.error(_providerFailed('Apple'));
     }
     return _signIn({
       'appAuthApple': 'true',
@@ -206,8 +202,8 @@ class AuthRepository {
   /// minutes; a 401 clears the token.
   Future<Result<ResendVerifyStatus>> resendVerification() async {
     if (!hasToken) {
-      return const Result.error(ApiException(
-          ApiErrorKind.http, 'Please sign in first.',
+      return Result.error(ApiException(
+          ApiErrorKind.http, CurrentLanguage.l10n.errorSignInFirst,
           statusCode: 401));
     }
     final result = await _send({'appAuthResendVerify': 'true'});
@@ -268,8 +264,8 @@ class AuthRepository {
     bool unsubscribeNewsletter = false,
   }) async {
     if (!hasToken) {
-      return const Result.error(ApiException(
-          ApiErrorKind.http, 'Please sign in first.',
+      return Result.error(ApiException(
+          ApiErrorKind.http, CurrentLanguage.l10n.errorSignInFirst,
           statusCode: 401));
     }
     final result = await _send({
@@ -309,8 +305,9 @@ class AuthRepository {
     if (result case Ok(:final value)) {
       final token = value.token;
       if (token == null) {
-        return const Result.error(ApiException(
-            ApiErrorKind.badResponse, 'Sign-in response had no token'));
+        debugPrint('Sign-in response had no token');
+        return Result.error(ApiException(
+            ApiErrorKind.badResponse, CurrentLanguage.l10n.errorGeneric));
       }
       await _saveToken(token);
     }
@@ -323,8 +320,8 @@ class AuthRepository {
     Map<String, List<String>> listFields = const {},
   }) async {
     if (!hasToken) {
-      return const Result.error(ApiException(
-          ApiErrorKind.http, 'Please sign in first.',
+      return Result.error(ApiException(
+          ApiErrorKind.http, CurrentLanguage.l10n.errorSignInFirst,
           statusCode: 401));
     }
     final result = (await _send(fields, listFields: listFields))
@@ -371,17 +368,15 @@ class AuthRepository {
       response.isSuccess ? ApiErrorKind.server : ApiErrorKind.http,
       (serverMessage != null && serverMessage.isNotEmpty)
           ? serverMessage
-          : json == null
-              ? 'Unexpected response from server (HTTP ${response.statusCode}).'
-              : 'Request failed (HTTP ${response.statusCode}).',
+          : CurrentLanguage.l10n.errorServer(response.statusCode),
       statusCode: response.statusCode,
     ));
   }
 
   Future<Result<String>> _googleIdToken() async {
     if (googleServerClientId.isEmpty) {
-      return const Result.error(ApiException(ApiErrorKind.server,
-          'Google sign-in is not configured (GOOGLE_SERVER_CLIENT_ID).'));
+      debugPrint('Google sign-in is not configured (GOOGLE_SERVER_CLIENT_ID).');
+      return Result.error(_unavailable('Google'));
     }
     try {
       await (_googleInit ??= _google.initialize(
@@ -392,14 +387,13 @@ class AuthRepository {
             : null,
       ));
       if (!_google.supportsAuthenticate()) {
-        return const Result.error(ApiException(ApiErrorKind.server,
-            'Google sign-in is not supported on this platform.'));
+        return Result.error(_unavailable('Google'));
       }
       final account = await _google.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null || idToken.isEmpty) {
-        return const Result.error(ApiException(
-            ApiErrorKind.server, 'Google did not return an ID token.'));
+        debugPrint('Google did not return an ID token.');
+        return Result.error(_providerFailed('Google'));
       }
       return Result.ok(idToken);
     } on GoogleSignInException catch (e) {
@@ -412,15 +406,22 @@ class AuthRepository {
           e.code == GoogleSignInExceptionCode.providerConfigurationError) {
         _googleInit = null;
       }
-      return Result.error(ApiException(ApiErrorKind.server,
-          'Google sign-in failed: ${e.description ?? e.code.name}'));
+      return Result.error(_providerFailed('Google', e));
     } on Exception catch (e) {
       debugPrint('Google sign-in failed: $e');
-      return Result.error(ApiException(
-          ApiErrorKind.server, 'Google sign-in failed.',
-          cause: e));
+      return Result.error(_providerFailed('Google', e));
     }
   }
+
+  static ApiException _unavailable(String provider) => ApiException(
+      ApiErrorKind.server,
+      CurrentLanguage.l10n.errorSignInUnavailable(provider));
+
+  /// The provider's own (English) reason goes to the log only.
+  static ApiException _providerFailed(String provider, [Object? cause]) =>
+      ApiException(ApiErrorKind.server,
+          CurrentLanguage.l10n.errorSignInProvider(provider),
+          cause: cause);
 
   /// A random nonce from a cryptographically secure generator.
   static String _generateNonce([int length = 32]) {

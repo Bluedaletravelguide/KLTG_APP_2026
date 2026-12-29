@@ -1,3 +1,7 @@
+import 'package:kltheguide/data/services/api_language.dart';
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -84,7 +88,9 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
         .any((range) => postcode >= range.$1 && postcode <= range.$2);
   }
 
-  String get _regionLabel => _isEastMalaysia ? 'East Malaysia' : 'Peninsular';
+  String get _regionLabel => _isEastMalaysia
+      ? context.l10n.regionEast
+      : context.l10n.regionPeninsular;
 
   double _unitPrice(BasketItem item) {
     final isOtherBook = item.category == 'OtherBooks';
@@ -117,7 +123,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
 
   void _onPostcodeChanged() => setState(() {});
 
-  String _money(double value) => 'RM ${value.toStringAsFixed(2)}';
+  String _money(double value) => AppFormats.money(value);
 
   InputDecoration _decoration(String label, IconData icon, String hint) =>
       InputDecoration(
@@ -156,16 +162,16 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
       if (!mounted || result == null) return;
       final receipt = result.files.single;
       if (receipt.bytes == null || receipt.bytes!.isEmpty) {
-        throw Exception('Could not read the selected file.');
+        throw Exception(CurrentLanguage.l10n.checkoutReceiptUnreadable);
       }
       if (receipt.size > 5 * 1024 * 1024) {
-        throw Exception('Receipt must be 5 MB or smaller.');
+        throw Exception(CurrentLanguage.l10n.checkoutReceiptTooLarge);
       }
       setState(() => _receipt = receipt);
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Unable to select receipt: $error')),
+          SnackBar(content: Text(_reason(error) ?? context.l10n.checkoutReceiptUnreadable)),
         );
       }
     }
@@ -175,7 +181,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
     if (!_formKey.currentState!.validate()) return;
     if (_receipt?.bytes == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please upload your payment receipt.')),
+        SnackBar(content: Text(context.l10n.checkoutReceiptNeeded)),
       );
       return;
     }
@@ -207,12 +213,12 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                     color: _brightTeal, size: 21),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Review your order',
+                      context.l10n.checkoutReview,
                       style: TextStyle(
                         color: _teal,
                         fontSize: 18,
@@ -221,7 +227,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                     ),
                     SizedBox(height: 2),
                     Text(
-                      'Check your details before sending',
+                      context.l10n.checkoutReviewHint,
                       style: TextStyle(
                         color: Colors.black54,
                         fontSize: 11,
@@ -238,7 +244,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                _confirmationSectionTitle('ORDER ITEMS'),
+                _confirmationSectionTitle(context.l10n.checkoutItems.toUpperCase()),
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -276,8 +282,8 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'ORDER TOTAL',
+                            Text(
+                              context.l10n.checkoutTotal.toUpperCase(),
                               style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: 10,
@@ -300,13 +306,13 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _confirmationSectionTitle('DELIVERY DETAILS'),
-                _confirmationDetail('Name', _nameController.text.trim()),
-                _confirmationDetail('Email', _emailController.text.trim()),
-                _confirmationDetail('Phone', _phoneController.text.trim()),
-                _confirmationDetail('Address', _addressController.text.trim()),
+                _confirmationSectionTitle(context.l10n.checkoutDelivery.toUpperCase()),
+                _confirmationDetail(context.l10n.checkoutName, _nameController.text.trim()),
+                _confirmationDetail(context.l10n.email, _emailController.text.trim()),
+                _confirmationDetail(context.l10n.phone, _phoneController.text.trim()),
+                _confirmationDetail(context.l10n.address, _addressController.text.trim()),
                 _confirmationDetail(
-                  'Location',
+                  context.l10n.location,
                   '${_postcodeController.text.trim()}, $_state',
                 ),
                 const SizedBox(height: 8),
@@ -338,10 +344,10 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                   ),
                 ),
                 const SizedBox(height: 3),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(left: 2),
                   child: Text(
-                    'PAYMENT RECEIPT',
+                    context.l10n.checkoutReceipt.toUpperCase(),
                     style: TextStyle(
                       color: Colors.black45,
                       fontSize: 9,
@@ -356,12 +362,12 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
               style: TextButton.styleFrom(foregroundColor: _teal),
-              child: const Text('EDIT DETAILS'),
+              child: Text(context.l10n.checkoutEdit.toUpperCase()),
             ),
             FilledButton.icon(
               onPressed: () => Navigator.pop(dialogContext, true),
               icon: const Icon(Icons.send_outlined, size: 16),
-              label: const Text('CONFIRM & SEND'),
+              label: Text(context.l10n.checkoutConfirm.toUpperCase()),
               style: FilledButton.styleFrom(
                 backgroundColor: _brightTeal,
                 foregroundColor: Colors.white,
@@ -405,7 +411,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    'Quantity: ${item.quantity}',
+                    context.l10n.quantityValue(item.quantity),
                     style: const TextStyle(
                       color: Colors.black54,
                       fontSize: 10,
@@ -433,7 +439,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              width: 62,
+              width: 96,
               child: Text(
                 label,
                 style: const TextStyle(
@@ -460,13 +466,15 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
   Future<void> _submitOrder() async {
     setState(() => _isSending = true);
     try {
-      final request = http.MultipartRequest('POST', Uri.parse(kApiUrl));
+      final request = http.MultipartRequest('POST', Uri.parse(kApiUrl))
+        ..headers.addAll(apiLanguageHeaders)
+        ..fields.addAll(apiLanguageFields);
       request.fields.addAll({
         'appCheckout': 'true',
         'items': jsonEncode(widget.items.map((item) {
           final id = int.tryParse(item.id);
           if (id == null || id <= 0) {
-            throw Exception('A basket item is missing its book ID.');
+            throw Exception(CurrentLanguage.l10n.printCannotOrder);
           }
           return {'ebook_id': id, 'quantity': item.quantity};
         }).toList()),
@@ -491,9 +499,9 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
         if (mounted) {
           setState(() => _submissionUnconfirmed = true);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text(
-                'The order may have been received. Check your email before trying again.',
+                context.l10n.checkoutUnconfirmed,
               ),
               duration: Duration(seconds: 8),
             ),
@@ -504,21 +512,21 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
       if (decoded['success'] != true) {
         final message = decoded['message'] ??
             decoded['error'] ??
-            'Order submission failed (HTTP ${response.statusCode}).';
+            CurrentLanguage.l10n.errorServer(response.statusCode);
         throw Exception(message);
       }
 
       if (mounted) {
         Navigator.pop(
           context,
-          (decoded['message'] ?? 'Your order was submitted successfully.')
+          (decoded['message'] ?? context.l10n.checkoutSent)
               .toString(),
         );
       }
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Unable to submit order: $error')),
+          SnackBar(content: Text(_reason(error) ?? context.l10n.checkoutFailed)),
         );
       }
     } finally {
@@ -533,7 +541,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
       appBar: AppBar(
         backgroundColor: _teal,
         foregroundColor: Colors.white,
-        title: const Text('Complete Your Purchase'),
+        title: Text(context.l10n.checkoutTitle),
       ),
       body: SafeArea(
         top: false,
@@ -558,10 +566,10 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                     : const Icon(Icons.shopping_bag_outlined),
                 label: Text(
                   _isSending
-                      ? 'SENDING RECEIPT...'
+                      ? context.l10n.checkoutSending.toUpperCase()
                       : _submissionUnconfirmed
-                          ? 'CHECK EMAIL BEFORE RETRYING'
-                          : 'REVIEW ORDER',
+                          ? context.l10n.checkoutCheckEmail.toUpperCase()
+                          : context.l10n.checkoutReviewButton.toUpperCase(),
                 ),
                 style: FilledButton.styleFrom(
                   backgroundColor: _brightTeal,
@@ -571,15 +579,15 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
               ),
               if (_submissionUnconfirmed) ...[
                 const SizedBox(height: 8),
-                const Text(
-                  'We could not read the server confirmation. Check your inbox or contact enquiry@bluedale.com.my before submitting again.',
+                Text(
+                  context.l10n.checkoutUnconfirmedHelp(AppConfig.orderEmail),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.redAccent, fontSize: 12),
                 ),
               ],
               const SizedBox(height: 8),
-              const Text(
-                'For purchases outside Malaysia, please email enquiry@bluedale.com.my.',
+              Text(
+                context.l10n.checkoutAbroad(AppConfig.orderEmail),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: Colors.black54),
               ),
@@ -595,7 +603,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _panelTitle('YOUR ORDER', Icons.shopping_cart_outlined),
+          _panelTitle(context.l10n.checkoutYourOrder.toUpperCase(), Icons.shopping_cart_outlined),
           const SizedBox(height: 12),
           for (final item in widget.items) ...[
             Padding(
@@ -625,12 +633,12 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                         Text(item.title,
                             style: const TextStyle(
                                 color: _teal, fontWeight: FontWeight.w800)),
-                        Text('Quantity: ${item.quantity}',
+                        Text(context.l10n.quantityValue(item.quantity),
                             style: const TextStyle(fontSize: 12)),
                         Text(
                           _hasValidPostcode
-                              ? '$_regionLabel: ${_money(_unitPrice(item))} each · ${_money(_unitPrice(item) * item.quantity)}'
-                              : 'Peninsular ${_money(item.category == 'OtherBooks' ? 159.90 : 17.90)} · East Malaysia ${_money(item.category == 'OtherBooks' ? 179.90 : 22.90)}',
+                              ? '$_regionLabel: ${context.l10n.checkoutEach(_money(_unitPrice(item)))} · ${_money(_unitPrice(item) * item.quantity)}'
+                              : '${context.l10n.regionPeninsular} ${_money(item.category == 'OtherBooks' ? 159.90 : 17.90)} · ${context.l10n.regionEast} ${_money(item.category == 'OtherBooks' ? 179.90 : 22.90)}',
                           style: const TextStyle(
                               color: _brightTeal,
                               fontSize: 11,
@@ -650,14 +658,20 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Total',
+              Text(context.l10n.checkoutTotalShort,
                   style: TextStyle(fontWeight: FontWeight.w800)),
-              Text(
-                _hasValidPostcode ? _money(_total) : 'Enter postcode',
-                style: const TextStyle(
-                    color: _brightTeal,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w900),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  _hasValidPostcode
+                      ? _money(_total)
+                      : context.l10n.checkoutEnterPostcode,
+                  textAlign: TextAlign.end,
+                  style: const TextStyle(
+                      color: _brightTeal,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w900),
+                ),
               ),
             ],
           ),
@@ -670,12 +684,14 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _panelTitle('YOUR DETAILS', Icons.person_outline),
+            _panelTitle(context.l10n.checkoutYourDetails.toUpperCase(), Icons.person_outline),
             const SizedBox(height: 14),
             TextFormField(
               controller: _nameController,
               decoration: _decoration(
-                  'Full name *', Icons.person_outline, 'Enter your full name'),
+                  '${context.l10n.authFullName} *',
+                  Icons.person_outline,
+                  context.l10n.authFullNameHint),
               validator: _required,
             ),
             const SizedBox(height: 11),
@@ -683,12 +699,12 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
               decoration: _decoration(
-                  'Email *', Icons.email_outlined, 'you@example.com'),
+                  '${context.l10n.email} *', Icons.email_outlined, 'you@example.com'),
               validator: (value) {
                 final email = value?.trim() ?? '';
-                if (email.isEmpty) return 'Email is required';
+                if (email.isEmpty) return context.l10n.checkoutRequired;
                 if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-                  return 'Enter a valid email';
+                  return context.l10n.authEmailInvalid;
                 }
                 return null;
               },
@@ -698,22 +714,25 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
               controller: _phoneController,
               keyboardType: TextInputType.phone,
               decoration: _decoration(
-                  'Phone number *', Icons.phone_outlined, '+60 12 345 6789'),
+                  '${context.l10n.phone} *', Icons.phone_outlined, '+60 12 345 6789'),
               validator: _required,
             ),
             const SizedBox(height: 11),
             TextFormField(
               controller: _addressController,
               maxLines: 3,
-              decoration: _decoration('Delivery address *',
-                  Icons.location_on_outlined, 'Full delivery address'),
+              decoration: _decoration('${context.l10n.checkoutAddress} *',
+                  Icons.location_on_outlined, context.l10n.checkoutAddress),
               validator: _required,
             ),
             const SizedBox(height: 11),
             DropdownButtonFormField<String>(
+              isExpanded: true, // A long hint is cut, not overflowing.
               initialValue: _state,
               decoration: _decoration(
-                  'State *', Icons.map_outlined, 'Select your state'),
+                  '${context.l10n.checkoutState} *',
+                  Icons.map_outlined,
+                  context.l10n.checkoutSelectState),
               items: _states
                   .map((state) => DropdownMenuItem(
                         value: state,
@@ -721,7 +740,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
                       ))
                   .toList(),
               onChanged: (value) => setState(() => _state = value),
-              validator: (value) => value == null ? 'Select your state' : null,
+              validator: (value) => value == null ? context.l10n.checkoutSelectState : null,
             ),
             const SizedBox(height: 11),
             TextFormField(
@@ -729,18 +748,18 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
               keyboardType: TextInputType.number,
               maxLength: 5,
               decoration: _decoration(
-                      'Postcode *', Icons.markunread_mailbox_outlined, '81300')
+                      '${context.l10n.checkoutPostcode} *', Icons.markunread_mailbox_outlined, '81300')
                   .copyWith(counterText: ''),
               validator: (value) =>
                   RegExp(r'^\d{5}$').hasMatch(value?.trim() ?? '')
                       ? null
-                      : 'Enter a valid 5-digit postcode',
+                      : context.l10n.checkoutPostcodeInvalid,
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _isSending ? null : _pickReceipt,
               icon: const Icon(Icons.upload_file_outlined),
-              label: Text(_receipt?.name ?? 'Upload payment receipt *'),
+              label: Text(_receipt?.name ?? '${context.l10n.checkoutUpload} *'),
               style: OutlinedButton.styleFrom(
                 alignment: Alignment.centerLeft,
                 padding:
@@ -748,7 +767,7 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
               ),
             ),
             const SizedBox(height: 5),
-            const Text('JPG, PNG, or PDF · maximum 5 MB',
+            Text(context.l10n.checkoutUploadHint,
                 style: TextStyle(fontSize: 11, color: Colors.black54)),
           ],
         ),
@@ -768,9 +787,11 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
         children: [
           Icon(icon, color: _brightTeal, size: 20),
           const SizedBox(width: 8),
-          Text(title,
-              style: const TextStyle(
-                  color: _teal, fontWeight: FontWeight.w900, fontSize: 13)),
+          Expanded(
+            child: Text(title,
+                style: const TextStyle(
+                    color: _teal, fontWeight: FontWeight.w900, fontSize: 13)),
+          ),
         ],
       );
 
@@ -781,20 +802,28 @@ class _BasketCheckoutPageState extends State<BasketCheckoutPage> {
           color: _paleBlue,
           borderRadius: BorderRadius.circular(6),
         ),
-        child: const Column(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('PAYMENT BY BANK TRANSFER',
+            Text(context.l10n.checkoutBankTransfer.toUpperCase(),
                 style: TextStyle(
                     color: _teal, fontWeight: FontWeight.w900, fontSize: 12)),
             SizedBox(height: 6),
-            Text('Bank: Alliance Bank Malaysia Berhad'),
-            Text('Account name: Bluedale Publishing (M) Sdn Bhd'),
-            Text('Account number: 1218-10-010008-350'),
+            Text(context.l10n.checkoutBank('Alliance Bank Malaysia Berhad')),
+            Text(context.l10n.checkoutAccountName('Bluedale Publishing (M) Sdn Bhd')),
+            Text(context.l10n.checkoutAccountNumber('1218-10-010008-350')),
           ],
         ),
       );
 
   String? _required(String? value) =>
-      value == null || value.trim().isEmpty ? 'This field is required' : null;
+      value == null || value.trim().isEmpty ? context.l10n.checkoutRequired : null;
+
+  /// The message of our own or the server's refusal; null for other errors
+  /// (no connection), which have no text fit to show.
+  static String? _reason(Object error) {
+    const prefix = 'Exception: ';
+    final text = '$error';
+    return text.startsWith(prefix) ? text.substring(prefix.length) : null;
+  }
 }

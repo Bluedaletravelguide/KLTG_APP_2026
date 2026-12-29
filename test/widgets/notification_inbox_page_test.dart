@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,7 +12,7 @@ void main() {
   });
 
   testWidgets('shows the empty state when there are no notifications yet', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: NotificationInboxPage()));
+    await tester.pumpWidget(const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, home: NotificationInboxPage()));
     await tester.pump();
 
     expect(find.textContaining("You're all caught up"), findsOneWidget);
@@ -20,7 +21,7 @@ void main() {
   testWidgets('renders a seeded notification and Clear all empties it', (tester) async {
     await NotificationInboxService.add('New Voucher', 'Check out our latest deal');
 
-    await tester.pumpWidget(const MaterialApp(home: NotificationInboxPage()));
+    await tester.pumpWidget(const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, home: NotificationInboxPage()));
     await tester.pump();
 
     expect(find.text('New Voucher'), findsOneWidget);

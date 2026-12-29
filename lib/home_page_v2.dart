@@ -1,3 +1,4 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -7,7 +8,7 @@ import 'constants/app_colors.dart';
 import 'package:kltheguide/core/theme/app_colors.dart' as tokens;
 import 'theme/app_component_colors.dart';
 import 'theme/app_surface.dart';
-import 'generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'bookmarks_page.dart';
 import 'camera_scanner_page.dart';
 import 'travel_buddy_page.dart';
@@ -138,17 +139,17 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
     final palette = HomePalette.of(context);
 
     final titlesHighlights = [
-      S.of(context).klAtAGlance,
-      S.of(context).gettingAroundKL,
-      S.of(context).travelTips,
+      AppLocalizations.of(context).cityGlance(AppConfig.cityShort),
+      AppLocalizations.of(context).cityGettingAround(AppConfig.cityShort),
+      AppLocalizations.of(context).travelTips,
     ];
     final titlesRmd = [
-      S.of(context).exploreKL,
-      S.of(context).shopLikeLocals,
-      S.of(context).placesToStay,
-      S.of(context).spaTime,
-      S.of(context).medicalTourism,
-      S.of(context).beyondKL,
+      AppLocalizations.of(context).cityExplore(AppConfig.cityShort),
+      AppLocalizations.of(context).shopLikeLocals,
+      AppLocalizations.of(context).placesToStay,
+      AppLocalizations.of(context).spaTime,
+      AppLocalizations.of(context).medicalTourism,
+      AppLocalizations.of(context).cityBeyond(AppConfig.cityShort),
     ];
     final highlightImages =
         _highlightsKeys.map((k) => field(_highlightsImages, k)).toList();
@@ -185,12 +186,12 @@ class _HomeScreenV2State extends State<HomeScreenV2> {
                     // 20px gap; takes no space until an ad loads.
                     const AppBannerAd(padding: EdgeInsets.only(top: 12)),
                     const SizedBox(height: 20),
-                    _buildSectionTitle(S.of(context).klHighlights, palette),
+                    _buildSectionTitle(AppLocalizations.of(context).cityHighlights(AppConfig.cityShort), palette),
                     const SizedBox(height: 10),
                     _buildHighlightsGrid(
                         highlightImages, titlesHighlights, palette),
                     const SizedBox(height: 20),
-                    _buildSectionTitle(S.of(context).recommendations, palette),
+                    _buildSectionTitle(AppLocalizations.of(context).recommendations, palette),
                     const SizedBox(height: 10),
                     _buildRecommendationsGrid(rmdImages, titlesRmd, palette),
                     const SizedBox(height: 20),
@@ -726,7 +727,7 @@ class _HighlightTile extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      S.of(context).readMore,
+                      AppLocalizations.of(context).readMore,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 11,

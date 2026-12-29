@@ -7,7 +7,7 @@ import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/events/event_format.dart';
 import 'package:kltheguide/features/events/widgets/event_poster.dart';
 import 'package:kltheguide/features/events/widgets/event_widgets.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/data/models/weekly_event.dart';
 import 'package:kltheguide/data/repositories/push_repository.dart';
 import 'package:kltheguide/data/services/push_messaging_service.dart';
@@ -192,12 +192,12 @@ void main() {
     Widget app(Widget child, {double textScale = 1}) => MaterialApp(
           theme: AppTheme.light,
           localizationsDelegates: const [
-            S.delegate,
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: MediaQuery.withClampedTextScaling(
             minScaleFactor: textScale,
             maxScaleFactor: textScale,

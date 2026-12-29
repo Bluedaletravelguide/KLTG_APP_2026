@@ -1,10 +1,11 @@
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/explore/explore_catalog.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Explore's fixed header: "Explore KL" with the My Trip button, the
 /// category tabs and, for tabs that have them, the sub-category chips.
@@ -32,7 +33,7 @@ class ExploreHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
 
     return ColoredBox(
       color: c.surface,
@@ -52,7 +53,7 @@ class ExploreHeader extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerStart,
-                        child: Text(s.exploreKL,
+                        child: Text(s.cityExplore(AppConfig.cityShort),
                             style: text.headlineLarge
                                 ?.copyWith(color: c.onSurface)),
                       ),
@@ -123,7 +124,7 @@ class _MyTripButton extends StatelessWidget {
                 Icon(Icons.luggage_outlined,
                     size: 18, color: c.onPrimaryContainer),
                 const SizedBox(width: 6),
-                Text(S.of(context).exploreMyTrip,
+                Text(AppLocalizations.of(context).exploreMyTrip,
                     style: AppTextStyles.textTheme.labelMedium
                         ?.copyWith(color: c.onPrimaryContainer)),
               ],

@@ -1,5 +1,7 @@
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/core/widgets/language_reload.dart';
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:kltheguide/blog_page.dart' show ArticlePage;
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
@@ -11,7 +13,7 @@ import 'package:kltheguide/features/explore/widgets/explore_header.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
 import 'package:kltheguide/features/place/place_detail_page.dart';
 import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:kltheguide/features/trip/my_trip_page.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
@@ -72,7 +74,10 @@ class _ExplorePageState extends State<ExplorePage> {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider.value(
       value: _vm,
-      child: const _ExploreView(),
+      child: LanguageReload(
+        onChanged: _vm.languageChanged,
+        child: const _ExploreView(),
+      ),
     );
   }
 }
@@ -134,7 +139,7 @@ class _ExploreGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     const padding = EdgeInsets.symmetric(
         horizontal: AppSpacing.page, vertical: AppSpacing.md);
 
@@ -206,7 +211,7 @@ class _ExploreGrid extends StatelessWidget {
   }
 
   Widget _card(BuildContext context, ExploreEntry entry) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final item = entry.item;
     return ExploreCard(
       title: _titleOf(s, item),
@@ -216,10 +221,10 @@ class _ExploreGrid extends StatelessWidget {
     );
   }
 
-  static String _titleOf(S s, ExploreItem item) =>
+  static String _titleOf(AppLocalizations s, ExploreItem item) =>
       switch (item.highlightKey) {
-        'glance' => s.klAtAGlance,
-        'getaround' => s.gettingAroundKL,
+        'glance' => s.cityGlance(AppConfig.cityShort),
+        'getaround' => s.cityGettingAround(AppConfig.cityShort),
         'traveltips' => s.travelTips,
         _ => item.title,
       };
@@ -227,14 +232,13 @@ class _ExploreGrid extends StatelessWidget {
   /// "Bukit Bintang · Street Food"; for blog posts, the date.
   static String _subtitleOf(BuildContext context, ExploreEntry entry) {
     final item = entry.item;
-    final label = entry.source.label(S.of(context));
+    final label = entry.source.label(AppLocalizations.of(context));
     final String lead;
     if (item.kind == ExploreItemKind.blogPost) {
       final date = item.published;
       lead = date == null
           ? ''
-          : DateFormat.yMMMd(Localizations.localeOf(context).toString())
-              .format(date.toLocal());
+          : AppFormats.date(context.l10n, date.toLocal());
     } else {
       lead = item.shortLocation;
     }
@@ -251,17 +255,17 @@ class _ExploreGrid extends StatelessWidget {
           context,
           PlaceDetailPage.route(item.toPlace(
             category: tab.placeCategory,
-            subCategory: entry.source.label(S.of(context)),
+            subCategory: entry.source.label(AppLocalizations.of(context)),
           )),
         );
       case ExploreItemKind.highlight:
-        final s = S.of(context);
+        final s = AppLocalizations.of(context);
         pushNamedWithAd(
           context,
           '/highlights-${item.highlightIndex}',
           arguments: {
             'index': item.highlightIndex,
-            'titles': [s.klAtAGlance, s.gettingAroundKL, s.travelTips],
+            'titles': [s.cityGlance(AppConfig.cityShort), s.cityGettingAround(AppConfig.cityShort), s.travelTips],
           },
         );
       case ExploreItemKind.blogPost:

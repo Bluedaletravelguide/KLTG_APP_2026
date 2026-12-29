@@ -1,3 +1,9 @@
+import 'package:kltheguide/core/widgets/language_reload.dart';
+import 'package:kltheguide/l10n/app_languages.dart';
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -61,7 +67,9 @@ class SearchPage extends StatefulWidget {
 
 const _categories = ['Shop', 'Spa', 'Stay', 'Medical Tourism', 'Beyond KL'];
 
-/// Preset phrases offered as suggestions and on the empty search screen.
+/// Preset phrases offered as suggestions and on the empty search screen,
+/// in English as [NearMeQuery] reads them; shown translated (see
+/// [_presetLabels]).
 const _nearMePresets = [
   'spa near me',
   'food near me',
@@ -69,6 +77,27 @@ const _nearMePresets = [
   'hotel near me',
   'things to do near me',
 ];
+
+/// [_nearMePresets] in one language, in the same order.
+List<String> _presetLabels(AppLocalizations l) => [
+      l.searchNearSpa,
+      l.searchNearFood,
+      l.searchNearShop,
+      l.searchNearHotel,
+      l.searchNearThingsToDo,
+    ];
+
+/// The English preset for a translated one (in any app language: recent
+/// searches keep the language they were made in); other text as typed.
+String _englishPreset(String query) {
+  final wanted = query.trim().toLowerCase();
+  for (final language in kAppLanguages) {
+    final labels = _presetLabels(lookupAppLocalizations(language.locale));
+    final i = labels.indexWhere((label) => label.toLowerCase() == wanted);
+    if (i >= 0) return _nearMePresets[i];
+  }
+  return query;
+}
 
 const _maxSuggestions = 6;
 const _debounce = Duration(milliseconds: 300);
@@ -125,7 +154,11 @@ class _SearchPageState extends State<SearchPage> {
     });
   }
 
+  /// The last [_load]; older ones' answers are dropped.
+  int _loadRun = 0;
+
   Future<void> _load() async {
+    final run = ++_loadRun;
     setState(() {
       _loading = true;
       _error = false;
@@ -151,13 +184,13 @@ class _SearchPageState extends State<SearchPage> {
           ));
         }
       }
-      if (!mounted) return;
+      if (!mounted || run != _loadRun) return;
       setState(() {
         _all = entries;
         _loading = false;
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || run != _loadRun) return;
       setState(() {
         _error = true;
         _loading = false;
@@ -210,8 +243,9 @@ class _SearchPageState extends State<SearchPage> {
     if (query.isEmpty) return;
     _focus.unfocus();
     RecentSearchesService.add(query).then((_) => _refreshRecent());
-    if (NearMeQuery.isNearMe(query)) {
-      _runNearMe(query);
+    final english = _englishPreset(query);
+    if (NearMeQuery.isNearMe(english)) {
+      _runNearMe(english);
     }
   }
 
@@ -259,11 +293,12 @@ class _SearchPageState extends State<SearchPage> {
       lat = pos.latitude;
       lng = pos.longitude;
     } on LocationFailure catch (e) {
+      if (!mounted) return;
       _fallbackToKeyword(token, parsed, e.message);
       return;
     } catch (_) {
-      _fallbackToKeyword(
-          token, parsed, 'We couldn\'t get your location right now.');
+      if (!mounted) return;
+      _fallbackToKeyword(token, parsed, context.l10n.locationFailed);
       return;
     }
     if (!mounted || token != _nearbyToken) return;
@@ -277,8 +312,7 @@ class _SearchPageState extends State<SearchPage> {
       );
       if (!mounted || token != _nearbyToken) return;
       if (result.results.isEmpty) {
-        _fallbackToKeyword(
-            token, parsed, 'We couldn\'t find any places near you.');
+        _fallbackToKeyword(token, parsed, context.l10n.searchNearbyNone);
         return;
       }
       setState(() {
@@ -286,8 +320,8 @@ class _SearchPageState extends State<SearchPage> {
         _nearbyPhase = _NearbyPhase.done;
       });
     } catch (_) {
-      _fallbackToKeyword(
-          token, parsed, 'We couldn\'t load nearby places right now.');
+      if (!mounted) return;
+      _fallbackToKeyword(token, parsed, context.l10n.searchNearbyFailed);
     }
   }
 
@@ -299,7 +333,7 @@ class _SearchPageState extends State<SearchPage> {
       _keywordOverride = parsed.keyword;
       _notice = parsed.keyword.isEmpty
           ? message
-          : '$message Showing results for "${parsed.keyword}" instead.';
+          : '$message ${context.l10n.searchShowingInstead(parsed.keyword)}';
     });
   }
 
@@ -321,11 +355,12 @@ class _SearchPageState extends State<SearchPage> {
       (atWordStart ? prefix : contains).add(candidate);
     }
 
-    for (final p in _nearMePresets) {
+    final l = context.l10n;
+    for (final p in _presetLabels(l)) {
       consider(p);
     }
     for (final c in NearMeQuery.categoryNames.values) {
-      consider(c);
+      consider(categoryName(l, c));
     }
     for (final e in _all) {
       consider(e.item.title);
@@ -382,7 +417,7 @@ class _SearchPageState extends State<SearchPage> {
                       style: TextStyle(color: palette.textPrimary, fontSize: 15),
                       cursorColor: palette.accent,
                       decoration: InputDecoration(
-                        hintText: 'Search, or try "food near me"',
+                        hintText: context.l10n.searchHint(context.l10n.searchNearFood),
                         hintStyle: TextStyle(color: palette.textSecondary),
                         border: InputBorder.none,
                         isDense: true,
@@ -393,7 +428,7 @@ class _SearchPageState extends State<SearchPage> {
                   if (_query.isNotEmpty)
                     Semantics(
                       button: true,
-                      label: 'Clear search text',
+                      label: context.l10n.searchClear,
                       child: InkResponse(
                         onTap: _clear,
                         radius: 20,
@@ -412,7 +447,9 @@ class _SearchPageState extends State<SearchPage> {
       ),
       body: ContentSafeArea(child: Stack(
         children: [
-          Positioned.fill(child: _buildBody(palette)),
+          Positioned.fill(
+              child: LanguageReload(
+                  onChanged: _load, child: _buildBody(palette))),
           if (showSuggestions)
             Positioned(
               top: 0,
@@ -436,10 +473,10 @@ class _SearchPageState extends State<SearchPage> {
     switch (_nearbyPhase) {
       case _NearbyPhase.locating:
         return _NearbyLoading(
-            palette: palette, message: 'Getting your location…');
+            palette: palette, message: context.l10n.mapsFindingLocation);
       case _NearbyPhase.fetching:
         return _NearbyLoading(
-            palette: palette, message: 'Finding places near you…');
+            palette: palette, message: context.l10n.searchNearbyFinding);
       case _NearbyPhase.done:
         return _buildNearbyResults(palette, _nearby!);
       case _NearbyPhase.none:
@@ -451,13 +488,14 @@ class _SearchPageState extends State<SearchPage> {
     }
     if (_error) {
       return ErrorStateView(
-        message: 'Could not load search results. Check your connection and try again.',
+        message: context.l10n.searchLoadFailed,
         onRetry: _load,
       );
     }
 
     // Typed a "near me" query but hasn't run it yet.
-    if (_keywordOverride == null && NearMeQuery.isNearMe(_query)) {
+    if (_keywordOverride == null &&
+        NearMeQuery.isNearMe(_englishPreset(_query))) {
       return _buildNearMePrompt(palette);
     }
 
@@ -484,7 +522,7 @@ class _SearchPageState extends State<SearchPage> {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                '${results.length} result${results.length == 1 ? '' : 's'}',
+                context.l10n.searchResultCount(results.length),
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
@@ -497,7 +535,7 @@ class _SearchPageState extends State<SearchPage> {
           child: results.isEmpty
               ? EmptyStateView(
                   icon: Icons.search_off,
-                  message: 'No results for "$shownQuery".',
+                  message: context.l10n.searchNoResults(shownQuery),
                 )
               : ListView.builder(
                   keyboardDismissBehavior:
@@ -526,7 +564,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   Widget _buildNearMePrompt(HomePalette palette) {
-    final parsed = NearMeQuery.parse(_query);
+    final parsed = NearMeQuery.parse(_englishPreset(_query));
     final label = NearMeQuery.categoryNames[parsed.category];
     return Center(
       child: Padding(
@@ -538,8 +576,9 @@ class _SearchPageState extends State<SearchPage> {
             const SizedBox(height: 12),
             Text(
               label == null
-                  ? 'Find places near you'
-                  : 'Find ${label.toLowerCase()} near you',
+                  ? context.l10n.searchFindNearby
+                  : context.l10n.searchFindCategoryNearby(
+                      categoryName(context.l10n, label).toLowerCase()),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Raleway',
@@ -560,7 +599,7 @@ class _SearchPageState extends State<SearchPage> {
                 ),
                 onPressed: () => _submit(_query),
                 icon: const Icon(Icons.my_location_rounded, size: 20),
-                label: const Text('Search near me',
+                label: Text(context.l10n.searchNearMe,
                     style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             ),
@@ -580,15 +619,17 @@ class _SearchPageState extends State<SearchPage> {
       children: [
         if (result.fallback)
           _NoticeBanner(
-            text: 'No places within $radius km. Showing the nearest ones.',
+            text: context.l10n.searchNearestInstead(radius),
             palette: palette,
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
           child: Text(
-            '${result.results.length} ${categoryLabel ?? 'place'}'
-            '${categoryLabel == null && result.results.length != 1 ? 's' : ''}'
-            ' near you',
+            categoryLabel == null
+                ? context.l10n.searchNearbyCount(result.results.length)
+                : context.l10n.searchNearbyCategoryCount(
+                    result.results.length,
+                    categoryName(context.l10n, categoryLabel)),
             style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
@@ -626,7 +667,7 @@ class _SearchPageState extends State<SearchPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _sectionLabel('Recent searches', palette),
+              _sectionLabel(context.l10n.searchRecent, palette),
               TextButton(
                 onPressed: () {
                   RecentSearchesService.clear();
@@ -636,7 +677,7 @@ class _SearchPageState extends State<SearchPage> {
                   foregroundColor: palette.accent,
                   visualDensity: VisualDensity.compact,
                 ),
-                child: const Text('Clear',
+                child: Text(context.l10n.actionClear,
                     style:
                         TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               ),
@@ -659,13 +700,13 @@ class _SearchPageState extends State<SearchPage> {
           ),
           const SizedBox(height: 18),
         ],
-        _sectionLabel('Near me', palette),
+        _sectionLabel(context.l10n.searchNearMeHeading, palette),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final preset in _nearMePresets)
+            for (final preset in _presetLabels(context.l10n))
               _FilterChip(
                 label: preset,
                 icon: Icons.near_me_outlined,
@@ -678,7 +719,7 @@ class _SearchPageState extends State<SearchPage> {
         if (_recent.isEmpty) ...[
           const SizedBox(height: 24),
           Text(
-            'Search shops, stays, spas, medical tourism, and Beyond KL by name.',
+            context.l10n.searchIntro(AppConfig.cityShort),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13.5, color: palette.textSecondary),
           ),
@@ -704,7 +745,7 @@ class _SearchPageState extends State<SearchPage> {
         padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
         children: [
           _FilterChip(
-            label: 'All',
+            label: context.l10n.exploreAll,
             selected: _categoryFilter == null,
             palette: palette,
             onTap: () => setState(() => _categoryFilter = null),
@@ -712,7 +753,7 @@ class _SearchPageState extends State<SearchPage> {
           for (final category in _categories) ...[
             const SizedBox(width: 8),
             _FilterChip(
-              label: category,
+              label: categoryName(context.l10n, category),
               selected: _categoryFilter == category,
               palette: palette,
               onTap: () => setState(() => _categoryFilter = category),
@@ -913,7 +954,7 @@ class _NearbyPlaceCard extends StatelessWidget {
         await MapsService.open(mapsUrl: place.mapsLink, address: place.location);
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open Google Maps.')),
+        SnackBar(content: Text(context.l10n.mapsOpenFailed)),
       );
     }
   }
@@ -925,10 +966,12 @@ class _NearbyPlaceCard extends StatelessWidget {
         (MediaQuery.sizeOf(context).width * 0.24).clamp(80.0, 120.0);
     final categoryLabel =
         NearMeQuery.categoryNames[place.category] ?? place.category;
+    final distance =
+        AppFormats.distance(context.l10n, place.distanceKm * 1000);
 
     return Semantics(
       button: true,
-      label: '${place.title}, ${place.distanceLabel} away. Opens in Google Maps',
+      label: context.l10n.searchPlaceSemantics(place.title, distance),
       child: Material(
         color: palette.card,
         borderRadius: BorderRadius.circular(14),
@@ -990,7 +1033,7 @@ class _NearbyPlaceCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              place.distanceLabel,
+                              distance,
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 11.5,
@@ -1003,7 +1046,7 @@ class _NearbyPlaceCard extends StatelessWidget {
                       if (categoryLabel.isNotEmpty) ...[
                         const SizedBox(height: 3),
                         Text(
-                          categoryLabel,
+                          categoryName(context.l10n, categoryLabel),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,

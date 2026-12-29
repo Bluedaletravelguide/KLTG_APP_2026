@@ -2,16 +2,10 @@ import 'package:flutter/material.dart';
 
 /// Brand settings for this "The Guide" app.
 ///
-/// This is the only file to change when reusing the app as a template for
-/// Melaka, Seremban, KV4L and so on (SRS NFR-07).
+/// This file and `app_config.dart` (the city's and the app's names) are
+/// the only ones to change when reusing the app as a template for Melaka,
+/// Seremban, KV4L and so on (SRS NFR-07).
 abstract final class BrandConfig {
-  static const appName = 'KL The Guide';
-  static const tagline = 'The Ultimate Kuala Lumpur Companion';
-  static const website = 'kltheguide.com.my';
-
-  // City, as used in texts ("Free for everyone visiting KL").
-  static const cityName = 'Kuala Lumpur';
-  static const cityShortName = 'KL';
 
   /// The city's offset from UTC. Event times from the server are the
   /// city's wall-clock times, so "Today" and "ended" are judged by the
@@ -24,14 +18,6 @@ abstract final class BrandConfig {
     return DateTime(t.year, t.month, t.day, t.hour, t.minute, t.second);
   }
 
-  /// Local greeting on the Welcome screen ("Selamat Datang, Aisyah!").
-  static const localWelcome = 'Selamat Datang';
-
-  /// Local "Well done!" on the quiz result.
-  static const localWellDone = 'Hebat!';
-
-  /// The company named in the sign-in legal line.
-  static const companyName = 'Bluedale';
 
   /// Legal pages linked from the sign-in screens. Empty: the names show
   /// as plain text, without a link.
@@ -39,8 +25,6 @@ abstract final class BrandConfig {
   static const termsOfUseUrl = '';
   static const privacyPolicyUrl = '';
 
-  /// The member newsletter's name ("Also stop the KL Weekly Newsletter").
-  static const newsletterName = 'KL Weekly Newsletter';
 
   /// The website's own account deletion page, linked from Delete account.
   static const deleteAccountWebUrl =

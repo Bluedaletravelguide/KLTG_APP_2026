@@ -1,3 +1,6 @@
+import 'dart:ui' show Locale;
+
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
@@ -65,7 +68,8 @@ void main() {
   });
 
   test('tab order and route names match the design', () {
-    expect(ShellTab.values.map((t) => t.label),
+    final l = lookupAppLocalizations(const Locale('en'));
+    expect(ShellTab.values.map((t) => t.label(l)),
         ['Home', 'Explore', 'Passport', 'Maps', 'E-Book']);
     expect(ShellTab.maps.routeName, '/maps');
   });

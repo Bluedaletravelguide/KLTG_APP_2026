@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:geolocator/geolocator.dart';
 
 /// Why the user's location couldn't be obtained, with a friendly message.
@@ -15,8 +16,7 @@ class LocationFailure implements Exception {
 class LocationService {
   static Future<Position> getCurrentPosition() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
-      throw const LocationFailure(
-          'Location is turned off. Turn on GPS to see places near you.');
+      throw LocationFailure(CurrentLanguage.l10n.locationOff);
     }
 
     var permission = await Geolocator.checkPermission();
@@ -24,12 +24,10 @@ class LocationService {
       permission = await Geolocator.requestPermission();
     }
     if (permission == LocationPermission.denied) {
-      throw const LocationFailure(
-          'Location permission was denied, so we can\'t show places near you.');
+      throw LocationFailure(CurrentLanguage.l10n.locationDenied);
     }
     if (permission == LocationPermission.deniedForever) {
-      throw const LocationFailure(
-          'Location access is blocked. Enable it in your phone\'s Settings to search near you.');
+      throw LocationFailure(CurrentLanguage.l10n.locationBlocked);
     }
 
     try {
@@ -42,8 +40,7 @@ class LocationService {
       // plenty accurate for a 5 km radius.
       final last = await Geolocator.getLastKnownPosition();
       if (last != null) return last;
-      throw const LocationFailure(
-          'We couldn\'t get your location. Please try again.');
+      throw LocationFailure(CurrentLanguage.l10n.locationFailed);
     }
   }
 }

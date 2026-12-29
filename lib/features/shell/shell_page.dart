@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:kltheguide/constants/app_config.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';

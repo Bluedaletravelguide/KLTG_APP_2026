@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -394,7 +395,7 @@ class _Slide extends StatelessWidget {
     return Semantics(
       image: true,
       button: banner.url != null,
-      label: banner.name.isEmpty ? 'Banner' : banner.name,
+      label: banner.name.isEmpty ? context.l10n.homeBanner : banner.name,
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(

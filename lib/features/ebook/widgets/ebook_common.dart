@@ -1,3 +1,5 @@
+import 'package:kltheguide/l10n/app_formats.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +9,7 @@ import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 
 /// "RM 17.90".
-String formatRm(double value) => 'RM ${value.toStringAsFixed(2)}';
+String formatRm(double value) => AppFormats.money(value);
 
 /// Card surface from Stitch: surface-container-lowest, -low in dark mode.
 Color ebookCardColor(BuildContext context) {
@@ -152,8 +154,8 @@ class BasketButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tokenColors;
     final label = count == 0
-        ? 'Open print basket'
-        : 'Open print basket with $count ${count == 1 ? 'item' : 'items'}';
+        ? context.l10n.basketOpen
+        : '${context.l10n.basketOpen}, ${context.l10n.basketItems(count)}';
     return Semantics(
       button: true,
       label: label,

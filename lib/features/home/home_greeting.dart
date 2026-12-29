@@ -1,4 +1,4 @@
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Part of the day, for Home's greeting.
 enum DayPeriod {
@@ -22,7 +22,7 @@ enum DayPeriod {
 
 /// "Good morning, Aisyah" in the app language; guests get a generic name
 /// ("Good morning, traveller").
-String homeGreeting(S s, DayPeriod period, {String? firstName}) {
+String homeGreeting(AppLocalizations s, DayPeriod period, {String? firstName}) {
   final greeting = switch (period) {
     DayPeriod.morning => s.greetingMorning,
     DayPeriod.afternoon => s.greetingAfternoon,

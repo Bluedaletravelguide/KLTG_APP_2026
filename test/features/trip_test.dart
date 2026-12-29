@@ -8,7 +8,7 @@ import 'package:kltheguide/data/services/reminder_scheduler.dart';
 import 'package:kltheguide/data/services/trip_reminder_sync.dart';
 import 'package:kltheguide/features/trip/my_trip_page.dart';
 import 'package:kltheguide/features/trip/trip_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/models/trip_item.dart';
 import 'package:kltheguide/services/trip_planner_service.dart';
 import 'package:provider/provider.dart';
@@ -290,12 +290,12 @@ void main() {
         child: MaterialApp(
           theme: ThemeData(brightness: brightness),
           localizationsDelegates: const [
-            S.delegate,
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: const MyTripPage(),
         ),
       ));

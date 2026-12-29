@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
@@ -8,7 +9,7 @@ import 'package:kltheguide/features/events/event_format.dart';
 import 'package:kltheguide/features/events/weekly_events_view_model.dart';
 import 'package:kltheguide/features/events/widgets/event_poster.dart';
 import 'package:kltheguide/features/home/widgets/home_common.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// "Free entry" badge (success colours).
 class FreeEntryBadge extends StatelessWidget {
@@ -19,7 +20,7 @@ class FreeEntryBadge extends StatelessWidget {
     final c = context.tokenColors;
     final success = context.tokenExtraColors.success;
     return HomeChip(
-      label: S.of(context).eventsFreeEntry,
+      label: AppLocalizations.of(context).eventsFreeEntry,
       background: success.withValues(alpha: 0.14),
       foreground: c.brightness == Brightness.dark
           ? success
@@ -91,7 +92,7 @@ class _FreeLabel extends StatelessWidget {
     final c = context.tokenColors;
     final success = context.tokenExtraColors.success;
     return Text(
-      S.of(context).eventsFree,
+      AppLocalizations.of(context).eventsFree,
       style: AppTextStyles.textTheme.labelMedium?.copyWith(
         color: c.brightness == Brightness.dark
             ? success
@@ -193,7 +194,7 @@ class HomeWeeklyEventsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     if (vm.status == EventsStatus.failed) return const SizedBox.shrink();
@@ -256,7 +257,7 @@ class HomeWeeklyEventsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         HomeSectionHeader(
-          title: s.eventsThisWeekTitle(BrandConfig.cityShortName),
+          title: s.eventsThisWeekTitle(AppConfig.cityShort),
           onSeeAll: onSeeAll,
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -323,7 +324,7 @@ class GuestEventsLockedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final dark = c.brightness == Brightness.dark;
     final text = AppTextStyles.textTheme;
@@ -332,7 +333,7 @@ class GuestEventsLockedCard extends StatelessWidget {
     final hasCount = n != null && n > 0;
     final title = hasCount
         ? s.eventsGuestCount(n)
-        : s.eventsGuestNoCount(BrandConfig.cityShortName);
+        : s.eventsGuestNoCount(AppConfig.cityShort);
     final body = hasCount ? s.eventsGuestCountBody : s.eventsGuestNoCountBody;
 
     return Padding(
@@ -362,7 +363,7 @@ class GuestEventsLockedCard extends StatelessWidget {
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Text(
-                              s.eventsThisWeekTitle(BrandConfig.cityShortName),
+                              s.eventsThisWeekTitle(AppConfig.cityShort),
                               style: text.labelMedium
                                   ?.copyWith(color: c.secondary)),
                         ),

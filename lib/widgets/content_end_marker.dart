@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/home_page_v2.dart';
 
@@ -18,10 +19,10 @@ class ContentEndMarker extends StatelessWidget {
       padding: padding,
       child: Center(
         child: Semantics(
-          label: 'End of content',
+          label: context.l10n.contentEnd,
           child: ExcludeSemantics(
             child: Text(
-              '-END-',
+              context.l10n.contentEndMark,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Raleway',

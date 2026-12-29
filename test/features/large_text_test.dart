@@ -12,7 +12,7 @@ import 'package:kltheguide/features/home/widgets/home_sections.dart';
 import 'package:kltheguide/features/home/widgets/passport_card.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/widgets/shell_bottom_bar.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// A 320 px phone with the real fonts, up to double text size.
 void main() {
@@ -39,7 +39,7 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tester.pumpWidget(MaterialApp(
-        localizationsDelegates: const [S.delegate],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: Scaffold(
           body: PassportCard.member(
             summary:
@@ -70,7 +70,7 @@ void main() {
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tester.pumpWidget(MaterialApp(
-        localizationsDelegates: const [S.delegate],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: Scaffold(body: HomeCategoryGrid(onOpen: (_) {})),
       ));
       await tester.pumpAndSettle();
@@ -93,7 +93,7 @@ void main() {
 
   testWidgets('AppPageRoute gives buttons and dialogs the design font',
       (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: Text('home')));
+    await tester.pumpWidget(const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, home: Text('home')));
     tester.state<NavigatorState>(find.byType(Navigator)).push(AppPageRoute(
         builder: (context) => TextButton(
             onPressed: () => showDialog<void>(

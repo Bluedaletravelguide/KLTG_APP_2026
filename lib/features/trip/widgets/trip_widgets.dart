@@ -1,3 +1,6 @@
+import 'package:kltheguide/l10n/category_names.dart';
+import 'package:kltheguide/core/config/app_config.dart';
+import 'package:kltheguide/l10n/app_formats.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
@@ -5,7 +8,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/models/trip_day.dart';
 import 'package:kltheguide/models/trip_item.dart';
 
@@ -22,11 +25,8 @@ Color tripAccent(ColorScheme c) =>
 
 /// "RM 12" / "RM 12.50" (items); with [cents], always two decimals ("RM
 /// 85.00", totals).
-String formatRm(double value, {bool cents = false}) {
-  final whole = value == value.roundToDouble();
-  final pattern = cents || !whole ? '#,##0.00' : '#,##0';
-  return 'RM ${NumberFormat(pattern, 'en').format(value)}';
-}
+String formatRm(double value, {bool cents = false}) =>
+    AppFormats.money(value, cents: cents);
 
 String _locale(BuildContext context) =>
     Localizations.maybeLocaleOf(context)?.toString() ?? 'en';
@@ -72,12 +72,12 @@ class TripHeader extends StatelessWidget {
           children: [
             TripRoundButton(
               icon: Icons.arrow_back,
-              tooltip: S.of(context).placeBack,
+              tooltip: AppLocalizations.of(context).placeBack,
               onPressed: onBack,
             ),
             Expanded(
               child: Text(
-                S.of(context).tripTitle,
+                AppLocalizations.of(context).tripTitle(AppConfig.cityShort),
                 textAlign: TextAlign.center,
                 style: AppTextStyles.textTheme.titleLarge,
               ),
@@ -140,7 +140,7 @@ class TripDaySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.tokenColors;
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     return SizedBox(
       height: AppSpacing.minTouch + AppSpacing.lg * 2,
       child: ListView.separated(
@@ -158,7 +158,7 @@ class TripDaySelector extends StatelessWidget {
             );
           }
           return _Pill(
-            label: days[i].label,
+            label: s.tripDay(i + 1),
             selected: i == selected,
             onTap: () => onSelect(i),
           );
@@ -248,13 +248,13 @@ class TripItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     final accent = tripAccent(c);
     final reminder = item.reminderAt;
     final subtitle = [
-      if (item.category.isNotEmpty) item.category,
+      if (item.category.isNotEmpty) categoryName(s, item.category),
       if (reminder != null) s.tripReminderOn(formatReminder(context, reminder)),
     ].join(' · ');
     final cost = item.estimatedCost;
@@ -357,7 +357,11 @@ class TripItemCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                if (!context.hasHugeText) costButton,
+                if (!context.hasHugeText)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 120),
+                    child: costButton,
+                  ),
               ],
             ),
           ),
@@ -385,7 +389,7 @@ class TripTotalBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     const tabular = [FontFeature.tabularFigures()];
@@ -459,7 +463,7 @@ class TripEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
     return Center(

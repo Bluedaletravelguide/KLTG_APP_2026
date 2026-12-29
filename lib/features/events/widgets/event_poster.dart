@@ -9,7 +9,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/weekly_event.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 // Event posters come in any aspect ratio and are full of text, so they are
 // only ever cropped in the tiny Home thumbnail. Everywhere else the whole
@@ -320,7 +320,7 @@ class _EventPosterHeroState extends State<EventPosterHero> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final event = widget.event;
     final provider = _provider;
     if (!event.hasPoster || _failed || provider == null) {
@@ -425,7 +425,7 @@ class _PosterViewerPageState extends State<PosterViewerPage> {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final event = widget.event;
     final decode = math.min(_maxDecodeWidth,
         posterCacheWidth(context, MediaQuery.sizeOf(context).width * 2.5));

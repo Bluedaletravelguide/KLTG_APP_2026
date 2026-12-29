@@ -9,7 +9,7 @@ import 'package:kltheguide/data/repositories/bookmark_repository.dart';
 import 'package:kltheguide/data/repositories/trip_repository.dart';
 import 'package:kltheguide/features/place/place_detail_page.dart';
 import 'package:kltheguide/features/place/place_detail_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:kltheguide/services/trip_planner_service.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,7 +81,8 @@ void main() {
 
   group('Place', () {
     test('derived fields', () {
-      expect(_full.chipLabel, 'Historical Sites · City Centre');
+      expect(_full.chipLabel((c) => c), 'Historical Sites · City Centre');
+
       expect(_full.phoneNumbers, ['03-1234 5678', '012-345 6789']);
       expect(_full.websiteUri.toString(), 'https://kwaichaihong.com');
       expect(const Place(title: 'x', hours: '10am-6pm / Sun 10am-2pm').hoursText,
@@ -109,7 +110,7 @@ void main() {
       final back = Place.fromJson((entry as Map).cast<String, dynamic>());
       expect(back.images, _full.images);
       expect(back.id, _full.id);
-      expect(back.chipLabel, _full.chipLabel);
+      expect(back.chipLabel((c) => c), _full.chipLabel((c) => c));
     });
   });
 
@@ -201,12 +202,12 @@ void main() {
         child: MaterialApp(
           theme: ThemeData(brightness: brightness),
           localizationsDelegates: const [
-            S.delegate,
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales: S.delegate.supportedLocales,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: PlaceDetailPage(place: place),
         ),
       ));

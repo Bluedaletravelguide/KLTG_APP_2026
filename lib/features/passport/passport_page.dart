@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
+import 'package:kltheguide/core/widgets/language_reload.dart';
 import 'package:kltheguide/data/models/stamp_place.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
@@ -29,7 +31,7 @@ import 'package:kltheguide/features/rewards/rewards_view_model.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
 import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 /// The Passport tab (design: docs/design/passport/11_kl_passport.html):
@@ -284,12 +286,19 @@ class _PassportViewState extends State<_PassportView>
     );
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light, // over the navy header
-      child: ColoredBox(color: c.surface, child: page),
+      child: LanguageReload(
+        onChanged: () {
+          if (!_vm.isActive) return; // Loads when the tab becomes active.
+          _vm.load();
+          _reloadRewards();
+        },
+        child: ColoredBox(color: c.surface, child: page),
+      ),
     );
   }
 
   Widget _content(BuildContext context, PassportViewModel vm) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final badges = vm.section == PassportSection.badges;
     final rewards = vm.section == PassportSection.rewards;
@@ -355,7 +364,7 @@ class _PassportViewState extends State<_PassportView>
   }
 
   List<Widget> _stamps(BuildContext context, PassportViewModel vm) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final passport = vm.passport;
     if (passport == null) {
       return [_missing(vm.status, s.passportLoadFailed, vm.load)];
@@ -388,7 +397,7 @@ class _PassportViewState extends State<_PassportView>
   }
 
   List<Widget> _badges(BuildContext context, PassportViewModel vm) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final partners = vm.partners;
     if (partners == null) {
       return [_missing(vm.partnerStatus, s.passportBadgesLoadFailed, vm.load)];
@@ -465,7 +474,7 @@ class _GuestBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final extra = context.tokenExtraColors;
     final style = AppTextStyles.textTheme;
     return PassportPanel(
@@ -500,7 +509,7 @@ class _CompleteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final extra = context.tokenExtraColors;
     final text = AppTextStyles.textTheme;
     return Container(
@@ -519,7 +528,7 @@ class _CompleteCard extends StatelessWidget {
               children: [
                 Text(
                   s.passportCompleteTitle(
-                      passport.total, BrandConfig.cityShortName),
+                      passport.total, AppConfig.cityShort),
                   style: text.titleMedium
                       ?.copyWith(color: extra.onSuccessContainer),
                 ),
@@ -606,7 +615,7 @@ class _Message extends StatelessWidget {
                 minimumSize: const Size(120, AppSpacing.minTouch),
                 shape: const StadiumBorder(),
               ),
-              child: Text(S.of(context).exploreRetry),
+              child: Text(AppLocalizations.of(context).exploreRetry),
             ),
           ],
         ],

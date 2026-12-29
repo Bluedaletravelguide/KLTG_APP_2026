@@ -5,7 +5,7 @@ import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
-import 'package:kltheguide/generated/l10n.dart';
+import 'package:kltheguide/l10n/l10n.dart';
 
 /// Height of a card's photo (design: h-32).
 const double _imageHeight = 128;
@@ -208,7 +208,7 @@ class ExploreOfflineBanner extends StatelessWidget {
             Icon(Icons.cloud_off_outlined, size: 18, color: c.onSurfaceVariant),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
-              child: Text(S.of(context).exploreOffline,
+              child: Text(AppLocalizations.of(context).exploreOffline,
                   style: AppTextStyles.textTheme.bodyMedium
                       ?.copyWith(color: c.onSurfaceVariant)),
             ),

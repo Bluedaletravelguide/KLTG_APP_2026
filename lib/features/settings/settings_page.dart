@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/config/app_config.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_theme.dart';
@@ -7,9 +8,9 @@ import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/profile/widgets/profile_widgets.dart';
 import 'package:kltheguide/features/settings/delete_account_page.dart';
 import 'package:kltheguide/features/settings/settings_view_model.dart';
-import 'package:kltheguide/generated/l10n.dart';
-import 'package:kltheguide/l10n/app_languages.dart';
-import 'package:kltheguide/language_selection_page.dart';
+import 'package:kltheguide/l10n/l10n.dart';
+import 'package:kltheguide/features/language/language_page.dart';
+import 'package:kltheguide/features/language/locale_view_model.dart';
 import 'package:provider/provider.dart';
 
 /// Settings, opened from the Profile's "Settings" row (guests too):
@@ -41,7 +42,7 @@ class _SettingsView extends StatelessWidget {
   const _SettingsView();
 
   Future<void> _privacy(BuildContext context) async {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final shown = await context.read<SettingsViewModel>().showPrivacyOptions();
     if (!shown) {
@@ -59,7 +60,7 @@ class _SettingsView extends StatelessWidget {
     if (!context.mounted) return;
     showLicensePage(
       context: context,
-      applicationName: BrandConfig.appName,
+      applicationName: AppConfig.appName,
       applicationVersion: version,
       applicationIcon: Padding(
         padding: const EdgeInsets.all(AppSpacing.sm),
@@ -73,13 +74,12 @@ class _SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = S.of(context);
+    final s = AppLocalizations.of(context);
     final c = context.tokenColors;
     final vm = context.watch<SettingsViewModel>();
     final isMember =
         context.select<AuthViewModel, bool>((auth) => auth.isAuthenticated);
-    final language =
-        languageForCode(Localizations.localeOf(context).languageCode);
+    final locale = context.watch<LocaleViewModel>();
 
     Widget switchRow({
       required IconData icon,
@@ -118,11 +118,11 @@ class _SettingsView extends StatelessWidget {
                     ProfileListRow(
                       icon: Icons.language,
                       title: s.language,
-                      subtitle: '${language.flag}  ${language.nativeName}',
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                            builder: (_) => const LanguageSelectionPage()),
-                      ),
+                      subtitle: locale.chosen == null
+                          ? '${s.languageSystem} · ${locale.language.nativeName}'
+                          : locale.language.nativeName,
+                      onTap: () =>
+                          Navigator.of(context).push(LanguagePage.route()),
                     ),
                     ProfileListRow(
                       icon: Icons.privacy_tip_outlined,

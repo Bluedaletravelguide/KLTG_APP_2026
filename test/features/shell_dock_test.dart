@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kltheguide/core/theme/app_colors.dart';
@@ -31,6 +32,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     var current = initial;
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ThemeData(brightness: brightness),
       home: StatefulBuilder(
         builder: (context, setState) => Scaffold(
@@ -56,8 +58,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  final l10n = lookupAppLocalizations(const Locale('en'));
+  String label(ShellTab tab) => tab.label(l10n);
+
   Finder tabButton(ShellTab tab) => find.ancestor(
-      of: find.text(tab.label), matching: find.byType(InkResponse));
+      of: find.text(label(tab)), matching: find.byType(InkResponse));
 
   for (final (size, scale) in const [
     (Size(320, 568), 1.0),
@@ -90,7 +95,7 @@ void main() {
     final taps = <ShellTab>[];
     await pump(tester, onSelected: taps.add);
     for (final tab in ShellTab.values) {
-      await tester.tap(find.text(tab.label));
+      await tester.tap(find.text(label(tab)));
       await tester.pumpAndSettle();
     }
     expect(taps, ShellTab.values);
@@ -115,9 +120,9 @@ void main() {
     await pump(tester, initial: ShellTab.passport);
     for (final tab in ShellTab.values) {
       expect(
-        tester.getSemantics(find.bySemanticsLabel(tab.label)),
+        tester.getSemantics(find.bySemanticsLabel(label(tab))),
         isSemantics(
-          label: tab.label,
+          label: label(tab),
           isButton: true,
           isSelected: tab == ShellTab.passport,
           hasTapAction: true,

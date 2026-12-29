@@ -1,3 +1,4 @@
+import 'package:kltheguide/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/basket_checkout_page.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
@@ -53,7 +54,7 @@ class EbookBasketPage extends StatelessWidget {
                 children: [
                   _RoundIconButton(
                     icon: Icons.arrow_back,
-                    tooltip: 'Back',
+                    tooltip: context.l10n.placeBack,
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -63,7 +64,7 @@ class EbookBasketPage extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: AlignmentDirectional.centerStart,
-                        child: Text('Basket',
+                        child: Text(context.l10n.basketTitle,
                             style: text.headlineMedium
                                 ?.copyWith(color: c.onSurface)),
                       ),
@@ -79,7 +80,7 @@ class EbookBasketPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(AppRadius.full),
                     ),
                     child: Text(
-                      '$count ${count == 1 ? 'item' : 'items'}',
+                      context.l10n.basketItems(count),
                       style: AppTextStyles.monoMedium
                           .copyWith(color: c.onSurfaceVariant),
                     ),
@@ -95,10 +96,9 @@ class EbookBasketPage extends StatelessWidget {
                       : ListView(
                           padding: const EdgeInsets.all(AppSpacing.page),
                           children: [
-                            const EbookNoteStrip(
+                            EbookNoteStrip(
                               icon: Icons.local_shipping_outlined,
-                              text: 'Delivered in Malaysia. Final shipping is '
-                                  'calculated by region at checkout.',
+                              text: context.l10n.basketDelivery,
                             ),
                             const SizedBox(height: AppSpacing.lg),
                             for (final item in vm.items) ...[
@@ -126,7 +126,7 @@ class EbookBasketPage extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: AppSpacing.sm,
                       children: [
-                        Text('Subtotal',
+                        Text(context.l10n.basketSubtotal,
                             style: text.bodyLarge
                                 ?.copyWith(color: c.onSurfaceVariant)),
                         Text(
@@ -143,10 +143,10 @@ class EbookBasketPage extends StatelessWidget {
                     FilledButton(
                       onPressed: () => _checkout(context),
                       style: orangePillStyle(minHeight: 48),
-                      child: const Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('Checkout'),
+                          Flexible(child: Text(context.l10n.basketCheckout)),
                           SizedBox(width: AppSpacing.sm),
                           Icon(Icons.arrow_forward, size: 20),
                         ],
@@ -229,14 +229,14 @@ class _BasketLine extends StatelessWidget {
                                   ? Icons.delete_outline
                                   : Icons.remove,
                               tooltip: item.quantity == 1
-                                  ? 'Remove ${item.title}'
-                                  : 'Decrease quantity',
+                                  ? context.l10n.basketRemoveTitle(item.title)
+                                  : context.l10n.quantityDecrease,
                               onPressed: () => vm.decrement(item),
                             ),
                             ConstrainedBox(
                               constraints: const BoxConstraints(minWidth: 28),
                               child: Semantics(
-                                label: 'Quantity ${item.quantity}',
+                                label: context.l10n.quantityValue(item.quantity),
                                 excludeSemantics: true,
                                 child: Text('${item.quantity}',
                                     textAlign: TextAlign.center,
@@ -246,8 +246,8 @@ class _BasketLine extends StatelessWidget {
                             _StepButton(
                               icon: Icons.add,
                               tooltip: atStock
-                                  ? 'No more copies in stock'
-                                  : 'Increase quantity',
+                                  ? context.l10n.quantityNoMore
+                                  : context.l10n.quantityIncrease,
                               onPressed: atStock ? null : () => vm.increment(item),
                             ),
                           ],
@@ -329,7 +329,7 @@ class _EmptyBasket extends StatelessWidget {
             Icon(Icons.shopping_basket_outlined,
                 size: 56, color: c.onSurfaceVariant),
             const SizedBox(height: AppSpacing.md),
-            Text('Your basket is empty.',
+            Text(context.l10n.basketEmpty,
                 style: AppTextStyles.textTheme.bodyLarge
                     ?.copyWith(color: c.onSurfaceVariant)),
             const SizedBox(height: AppSpacing.lg),
@@ -337,7 +337,7 @@ class _EmptyBasket extends StatelessWidget {
               onPressed: () => Navigator.of(context).maybePop(),
               style: navyPillStyle(),
               icon: const Icon(Icons.menu_book_outlined, size: 18),
-              label: const Text('Browse print books'),
+              label: Text(context.l10n.basketBrowse),
             ),
           ],
         ),
