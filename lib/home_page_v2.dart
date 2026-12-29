@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'constants/app_colors.dart';
+import 'package:kltheguide/core/theme/app_colors.dart' as tokens;
 import 'theme/app_component_colors.dart';
 import 'theme/app_surface.dart';
 import 'generated/l10n.dart';
@@ -1024,16 +1025,16 @@ class HomePalette {
 
     if (isDark) {
       return HomePalette(
-        background: AppColors.pageBackgroundDark,
-        card: AppColors.surfaceDark,
+        background: tokens.AppColors.dark.surface,
+        card: tokens.AppColors.dark.surfaceContainerLow,
         textPrimary: const Color(0xFFF5EFE6),
         textSecondary: const Color(0xFFBBB2A4),
         accent: accent,
       );
     }
     return HomePalette(
-      background: AppColors.pageBackgroundLight,
-      card: AppColors.surfaceLight,
+      background: tokens.AppColors.light.surface,
+      card: tokens.AppColors.light.surfaceContainerLowest,
       textPrimary: const Color(0xFF2B2420),
       textSecondary: const Color(0xFF7A7168),
       accent: accent,

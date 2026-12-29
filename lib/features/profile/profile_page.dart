@@ -5,10 +5,13 @@ import 'package:kltheguide/bookmarks_page.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/member.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:kltheguide/features/passport/points_view_model.dart';
+import 'package:kltheguide/features/passport/stamp_count_view_model.dart';
 import 'package:kltheguide/features/profile/edit_profile_page.dart';
 import 'package:kltheguide/features/profile/profile_view_model.dart';
 import 'package:kltheguide/features/profile/widgets/profile_widgets.dart';
@@ -29,7 +32,7 @@ class ProfilePage extends StatelessWidget {
 
   static const routeName = '/profile';
 
-  static Route<void> route() => MaterialPageRoute(
+  static Route<void> route() => AppPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (_) => const ProfilePage(),
       );
@@ -41,8 +44,11 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) =>
-          ProfileViewModel(bookmarks: context.read())..load(),
+      create: (context) {
+        context.read<PointsViewModel>().refresh();
+        context.read<StampCountViewModel>().refresh();
+        return ProfileViewModel(bookmarks: context.read())..load();
+      },
       child: const _ProfileView(),
     );
   }
@@ -87,13 +93,17 @@ class _ProfileView extends StatelessWidget {
     return Scaffold(
       backgroundColor: c.surface,
       body: SafeArea(
+        bottom: false, // scrolls behind the dock
         child: Column(
           children: [
             ProfileTopBar(title: s.profileTitle),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.page,
-                    AppSpacing.lg, AppSpacing.page, AppSpacing.section + 8),
+                padding: EdgeInsets.fromLTRB(
+                    AppSpacing.page,
+                    AppSpacing.lg,
+                    AppSpacing.page,
+                    AppSpacing.section + 8 + MediaQuery.paddingOf(context).bottom),
                 children: content,
               ),
             ),
@@ -131,7 +141,8 @@ class _MemberCard extends StatelessWidget {
     final s = S.of(context);
     final c = context.tokenColors;
     final text = AppTextStyles.textTheme;
-    final vm = context.read<ProfileViewModel>();
+    final points = context.watch<PointsViewModel>().balance;
+    final stamps = context.watch<StampCountViewModel>().collected;
     final m = member;
     final name = m == null || m.displayName.isEmpty
         ? s.profileMemberFallback
@@ -147,7 +158,7 @@ class _MemberCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: profileCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Material(
         type: MaterialType.transparency,
@@ -186,26 +197,31 @@ class _MemberCard extends StatelessWidget {
                             style: text.bodyMedium
                                 ?.copyWith(color: c.onSurfaceVariant),
                           ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: BrandConfig.orange,
-                            borderRadius:
-                                BorderRadius.circular(AppRadius.full),
-                          ),
-                          child: Text(
-                            s.profilePointsStamps(vm.points, vm.stamps),
-                            style: AppTextStyles.monoMedium.copyWith(
-                              fontSize: 12,
-                              color: BrandConfig.onOrange,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures()
-                              ],
+                        // Hidden while the balance is unknown.
+                        if (points != null) ...[
+                          const SizedBox(height: AppSpacing.xs),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: BrandConfig.orange,
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.full),
+                            ),
+                            child: Text(
+                              stamps == null
+                                  ? s.passportPoints(points)
+                                  : s.profilePointsStamps(points, stamps),
+                              style: AppTextStyles.monoMedium.copyWith(
+                                fontSize: 12,
+                                color: BrandConfig.onOrange,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures()
+                                ],
+                              ),
                             ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
@@ -234,7 +250,7 @@ class _GuestCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: profileCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

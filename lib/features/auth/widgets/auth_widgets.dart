@@ -75,7 +75,7 @@ class AuthBackButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: authCardColor(c),
             shape: BoxShape.circle,
-            boxShadow: AppShadows.card,
+            boxShadow: context.cardShadow,
           ),
           child: Material(
             type: MaterialType.transparency,
@@ -138,7 +138,7 @@ class AuthFormCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: authCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

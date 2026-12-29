@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:kltheguide/data/repositories/push_repository.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/services/ad_coordinator.dart';
 import 'package:kltheguide/services/consent_manager.dart';
 import 'package:kltheguide/services/preferences_service.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 /// The app settings kept on this device, for the profile's Settings
 /// section. Same storage and effects as the old settings page:
@@ -18,6 +20,16 @@ class DeviceSettingsRepository {
 
   final AnalyticsService? _analytics;
   final PushRepository? _push;
+
+  /// The installed app's version ("1.2.3"); null if it can't be read.
+  Future<String?> appVersion() async {
+    try {
+      return (await PackageInfo.fromPlatform()).version;
+    } on Exception catch (e) {
+      debugPrint('DeviceSettingsRepository.appVersion failed: $e');
+      return null;
+    }
+  }
 
   Future<bool> promoPopups() => PreferencesService.getShowPromoPopups();
 

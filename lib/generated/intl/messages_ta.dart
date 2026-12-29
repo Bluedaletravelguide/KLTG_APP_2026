@@ -76,47 +76,47 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "ஸ்லைடு ${index} / ${total}";
 
-  static String m29(day) => "${day}-இல் சேர்க்கப்பட்டது";
+  static String m50(day) => "${day}-இல் சேர்க்கப்பட்டது";
 
-  static String m30(day) => "ஏற்கனவே ${day}-இல் உள்ளது";
+  static String m51(day) => "ஏற்கனவே ${day}-இல் உள்ளது";
 
-  static String m31(count) =>
+  static String m52(count) =>
       "${Intl.plural(count, zero: 'இன்னும் இடங்கள் இல்லை', one: '1 இடம்', other: '${count} இடங்கள்')}";
 
-  static String m32(current, total) => "புகைப்படம் ${current} / ${total}";
+  static String m53(current, total) => "புகைப்படம் ${current} / ${total}";
 
-  static String m33(points, stamps) =>
+  static String m54(points, stamps) =>
       "${points} புள்ளிகள் · ${stamps} முத்திரைகள்";
 
-  static String m34(count) => "சேமித்தவை (${count})";
+  static String m55(count) => "சேமித்தவை (${count})";
 
-  static String m35(count) => "சேமித்த இடங்கள் (${count})";
+  static String m56(count) => "சேமித்த இடங்கள் (${count})";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': 'Google மூலம் உள்நுழைந்துள்ளீர்கள்', 'apple': 'Apple மூலம் உள்நுழைந்துள்ளீர்கள்', 'other': 'மின்னஞ்சல் மூலம் உள்நுழைந்துள்ளீர்கள்'})}";
 
-  static String m37(city) => "உங்கள் ${city} பயணத்தைத் தொடங்குங்கள்";
+  static String m89(city) => "உங்கள் ${city} பயணத்தைத் தொடங்குங்கள்";
 
-  static String m38(city) => "${city}க்கான சிறந்த துணை";
+  static String m90(city) => "${city}க்கான சிறந்த துணை";
 
-  static String m39(day) => "${day} மதிப்பிடப்பட்ட மொத்தம்";
+  static String m91(day) => "${day} மதிப்பிடப்பட்ட மொத்தம்";
 
-  static String m40(day) => "${day}க்கு நகர்த்தப்பட்டது";
+  static String m92(day) => "${day}க்கு நகர்த்தப்பட்டது";
 
-  static String m41(day) => "உங்கள் பயணத் திட்டத்தில்: ${day}";
+  static String m93(day) => "உங்கள் பயணத் திட்டத்தில்: ${day}";
 
-  static String m42(time) => "நினைவூட்டல் ${time}";
+  static String m94(time) => "நினைவூட்டல் ${time}";
 
-  static String m43(time) => "${time}க்கு நினைவூட்டல் அமைக்கப்பட்டது";
+  static String m95(time) => "${time}க்கு நினைவூட்டல் அமைக்கப்பட்டது";
 
-  static String m44(day) => "${day} நீக்கு";
+  static String m96(day) => "${day} நீக்கு";
 
-  static String m45(count) =>
+  static String m97(count) =>
       "${Intl.plural(count, zero: 'இந்த நாளில் இடங்கள் இல்லை.', one: 'உங்கள் பயணத்திலிருந்து 1 இடம் நீக்கப்படும்.', other: 'உங்கள் பயணத்திலிருந்து ${count} இடங்கள் நீக்கப்படும்.')}";
 
-  static String m46(title) => "${title} நீக்கப்பட்டது";
+  static String m98(title) => "${title} நீக்கப்பட்டது";
 
-  static String m47(amount) => "பயண மொத்தம் ${amount}";
+  static String m99(amount) => "பயண மொத்தம் ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1138,23 +1138,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
       "என் பயணத்தில் சேர்",
     ),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage(
       "ஏற்கனவே சேர்க்கப்பட்டது",
     ),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("பின்செல்"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage(
       "எந்த நாளில் சேர்க்க?",
     ),
     "placeClosed": MessageLookupByLibrary.simpleMessage("மூடப்பட்டுள்ளது"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("புதிய நாள்"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Maps-இல் திற"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage(
       "இப்போது திறந்துள்ளது",
     ),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
       "சேமித்தவற்றிலிருந்து நீக்கப்பட்டது",
     ),
@@ -1242,7 +1242,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileNoCountry": MessageLookupByLibrary.simpleMessage(
       "நாடுகள் எதுவும் கிடைக்கவில்லை",
     ),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage(
       "தனியுரிமை அமைப்புகள்",
     ),
@@ -1252,12 +1252,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "உங்கள் பகுதிக்கு தனியுரிமைத் தேர்வுகள் தேவையில்லை.",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
       "நாடுகளைத் தேடு",
     ),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage(
       "மாநிலம் (விருப்பத்தேர்வு)",
     ),
@@ -1370,8 +1370,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "இரவில் வெளியே செலவிடுங்கள்",
     ),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "ஸ்ரீ கண்டசாமி கோவில்",
     ),
@@ -1462,7 +1462,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
       "இந்த நாளுக்கு இன்னும் எதுவும் திட்டமிடப்படவில்லை.",
     ),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "எந்த இடத்தையும் திறந்து, இங்கே உங்கள் நாட்களைத் திட்டமிட என் பயணத்தில் சேர் என்பதைத் தட்டவும்.",
     ),
@@ -1476,31 +1476,31 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
       "வேறு நாளுக்கு நகர்த்து",
     ),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
       "பயண நினைவூட்டல்கள்",
     ),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "KL The Guide அறிவிப்புகள் அணைக்கப்பட்டுள்ளன",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage(
       "எதிர்கால நேரத்தைத் தேர்ந்தெடுக்கவும்",
     ),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
       "நினைவூட்டல் நீக்கப்பட்டது",
     ),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage(
       "பயணத்திலிருந்து நீக்கு",
     ),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
       "நினைவூட்டலை நீக்கு",
     ),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage(
       "வரிசையை மாற்ற இழுக்கவும்",
     ),
@@ -1510,7 +1510,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "என் பயணம் — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("என் KL பயணம்"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "தேசிய நினைவுச் சின்னமான Tugu Negara, மலேசியாவின் விடுதலைக் களத்தில் வீரமரணமடைந்த வீரர்களை நினைவுகூருகிறது...",
     ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
@@ -18,7 +19,7 @@ class EbookReaderPage extends StatelessWidget {
 
   static const routeName = '/ebook-reader';
 
-  static Route<void> route(EbookItem book) => MaterialPageRoute(
+  static Route<void> route(EbookItem book) => AppPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (_) => EbookReaderPage(book: book),
       );
@@ -288,9 +289,9 @@ class _PdfPage extends StatelessWidget {
             document: document,
             pageNumber: pageNumber,
             backgroundColor: c.surfaceContainerHigh,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: Colors.white,
-              boxShadow: AppShadows.card,
+              boxShadow: context.cardShadow,
             ),
             // Render sharper than the screen so pinch-zoom stays readable.
             pageSizeCallback: (size, page) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/profile_options.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
@@ -17,7 +18,7 @@ class EditProfilePage extends StatelessWidget {
 
   static const routeName = '/profile/edit';
 
-  static Route<bool> route() => MaterialPageRoute<bool>(
+  static Route<bool> route() => AppPageRoute<bool>(
         settings: const RouteSettings(name: routeName),
         builder: (_) => const EditProfilePage(),
       );
@@ -238,6 +239,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
     final c = context.tokenColors;
     return showModalBottomSheet<String>(
       context: context,
+      useRootNavigator: true, // above the dock
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
@@ -271,7 +273,7 @@ class _Section extends StatelessWidget {
       decoration: BoxDecoration(
         color: _cardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

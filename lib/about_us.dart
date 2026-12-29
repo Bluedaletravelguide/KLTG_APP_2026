@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/theme/app_component_colors.dart';
 import 'package:kltheguide/theme/app_icons.dart';
@@ -55,13 +56,7 @@ class AboutUsPage extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: palette.card,
                         borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
+                        boxShadow: context.cardShadow,
                       ),
                       child: Image.asset(
                         'assets/images/Logo_100x50.png',
@@ -111,13 +106,7 @@ class AboutUsPage extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: palette.card,
                         borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 12,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
+                        boxShadow: context.cardShadow,
                       ),
                       child: Text(
                         S.of(context).ourCompanyDescription,

@@ -77,46 +77,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "Slide ${index} ng ${total}";
 
-  static String m29(day) => "Naidagdag sa ${day}";
+  static String m50(day) => "Naidagdag sa ${day}";
 
-  static String m30(day) => "Nasa ${day} na";
+  static String m51(day) => "Nasa ${day} na";
 
-  static String m31(count) =>
+  static String m52(count) =>
       "${Intl.plural(count, zero: 'Wala pang lugar', one: '1 lugar', other: '${count} lugar')}";
 
-  static String m32(current, total) => "Larawan ${current} ng ${total}";
+  static String m53(current, total) => "Larawan ${current} ng ${total}";
 
-  static String m33(points, stamps) => "${points} pts · ${stamps} Stamps";
+  static String m54(points, stamps) => "${points} pts · ${stamps} Stamps";
 
-  static String m34(count) => "Naka-save (${count})";
+  static String m55(count) => "Naka-save (${count})";
 
-  static String m35(count) => "Mga naka-save na lugar (${count})";
+  static String m56(count) => "Mga naka-save na lugar (${count})";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': 'Naka-sign in gamit ang Google', 'apple': 'Naka-sign in gamit ang Apple', 'other': 'Naka-sign in gamit ang email'})}";
 
-  static String m37(city) => "Simulan ang iyong ${city} journey";
+  static String m89(city) => "Simulan ang iyong ${city} journey";
 
-  static String m38(city) => "Ang Pinakamahusay na Kasama sa ${city}";
+  static String m90(city) => "Ang Pinakamahusay na Kasama sa ${city}";
 
-  static String m39(day) => "Tinatayang kabuuan ng ${day}";
+  static String m91(day) => "Tinatayang kabuuan ng ${day}";
 
-  static String m40(day) => "Inilipat sa ${day}";
+  static String m92(day) => "Inilipat sa ${day}";
 
-  static String m41(day) => "Nasa iyong trip plan: ${day}";
+  static String m93(day) => "Nasa iyong trip plan: ${day}";
 
-  static String m42(time) => "Paalala ${time}";
+  static String m94(time) => "Paalala ${time}";
 
-  static String m43(time) => "Naitakda ang paalala sa ${time}";
+  static String m95(time) => "Naitakda ang paalala sa ${time}";
 
-  static String m44(day) => "Alisin ang ${day}";
+  static String m96(day) => "Alisin ang ${day}";
 
-  static String m45(count) =>
+  static String m97(count) =>
       "${Intl.plural(count, zero: 'Walang lugar sa araw na ito.', one: 'Aalisin nito ang 1 lugar sa iyong trip.', other: 'Aalisin nito ang ${count} lugar sa iyong trip.')}";
 
-  static String m46(title) => "Inalis ang ${title}";
+  static String m98(title) => "Inalis ang ${title}";
 
-  static String m47(amount) => "Kabuuan ng trip ${amount}";
+  static String m99(amount) => "Kabuuan ng trip ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1163,19 +1163,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
       "Idagdag sa Aking Biyahe",
     ),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Naidagdag na"),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("Bumalik"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage(
       "Saang araw idadagdag?",
     ),
     "placeClosed": MessageLookupByLibrary.simpleMessage("Sarado"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("Bagong araw"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Buksan sa Maps"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage("Bukas ngayon"),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
       "Inalis sa naka-save",
     ),
@@ -1261,7 +1261,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileNoCountry": MessageLookupByLibrary.simpleMessage(
       "Walang nahanap na bansa",
     ),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage(
       "Mga setting ng privacy",
     ),
@@ -1271,12 +1271,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "Walang kailangang privacy choice para sa iyong rehiyon.",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
       "Maghanap ng bansa",
     ),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage("Estado (opsyonal)"),
     "profileStateNone": MessageLookupByLibrary.simpleMessage("Hindi tinukoy"),
     "profileSystem": MessageLookupByLibrary.simpleMessage("System"),
@@ -1389,8 +1389,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Gumugol Ng Gabi Sa Labas",
     ),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Sri Kandaswamy Temple",
     ),
@@ -1487,7 +1487,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
       "Wala pang nakaplano para sa araw na ito.",
     ),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "Buksan ang anumang lugar at i-tap ang Idagdag sa Aking Trip para planuhin ang iyong mga araw dito.",
     ),
@@ -1501,29 +1501,29 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
       "Ilipat sa ibang araw",
     ),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Mga paalala sa trip",
     ),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "Naka-off ang mga notification para sa KL The Guide",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage(
       "Pumili ng oras sa hinaharap",
     ),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
       "Inalis ang paalala",
     ),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Alisin sa trip"),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
       "Alisin ang paalala",
     ),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage(
       "I-drag para ayusin ang pagkakasunod",
     ),
@@ -1535,7 +1535,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Aking Trip — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("Aking KL Trip"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "Ang National Monument ay nagpaparangal sa mga sundalong Malaysian na nasawi sa pakikibaka para sa kalayaan...",
     ),

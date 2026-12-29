@@ -182,7 +182,7 @@ class EventPosterCard extends StatelessWidget {
       excludeSemantics: true,
       child: DecoratedBox(
         decoration:
-            BoxDecoration(borderRadius: radius, boxShadow: AppShadows.card),
+            BoxDecoration(borderRadius: radius, boxShadow: context.cardShadow),
         child: ClipRRect(
           borderRadius: radius,
           child: LayoutBuilder(

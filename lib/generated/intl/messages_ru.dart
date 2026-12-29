@@ -75,46 +75,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "Слайд ${index} из ${total}";
 
-  static String m29(day) => "Добавлено: ${day}";
+  static String m50(day) => "Добавлено: ${day}";
 
-  static String m30(day) => "Уже есть: ${day}";
+  static String m51(day) => "Уже есть: ${day}";
 
-  static String m31(count) =>
+  static String m52(count) =>
       "${Intl.plural(count, zero: 'Пока нет мест', one: '${count} место', few: '${count} места', many: '${count} мест', other: '${count} места')}";
 
-  static String m32(current, total) => "Фото ${current} из ${total}";
+  static String m53(current, total) => "Фото ${current} из ${total}";
 
-  static String m33(points, stamps) => "${points} б. · ${stamps} штампов";
+  static String m54(points, stamps) => "${points} б. · ${stamps} штампов";
 
-  static String m34(count) => "Сохранённое (${count})";
+  static String m55(count) => "Сохранённое (${count})";
 
-  static String m35(count) => "Сохранённые места (${count})";
+  static String m56(count) => "Сохранённые места (${count})";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': 'Вход через Google', 'apple': 'Вход через Apple', 'other': 'Вход по эл. почте'})}";
 
-  static String m37(city) => "Начните путешествие по ${city}";
+  static String m89(city) => "Начните путешествие по ${city}";
 
-  static String m38(city) => "Лучший спутник в ${city}";
+  static String m90(city) => "Лучший спутник в ${city}";
 
-  static String m39(day) => "Примерно за ${day}";
+  static String m91(day) => "Примерно за ${day}";
 
-  static String m40(day) => "Перенесено: ${day}";
+  static String m92(day) => "Перенесено: ${day}";
 
-  static String m41(day) => "В плане поездки: ${day}";
+  static String m93(day) => "В плане поездки: ${day}";
 
-  static String m42(time) => "Напоминание ${time}";
+  static String m94(time) => "Напоминание ${time}";
 
-  static String m43(time) => "Напоминание на ${time}";
+  static String m95(time) => "Напоминание на ${time}";
 
-  static String m44(day) => "Удалить ${day}";
+  static String m96(day) => "Удалить ${day}";
 
-  static String m45(count) =>
+  static String m97(count) =>
       "${Intl.plural(count, zero: 'В этом дне нет мест.', one: 'Из поездки будет удалено 1 место.', few: 'Из поездки будет удалено ${count} места.', many: 'Из поездки будет удалено ${count} мест.', other: 'Из поездки будет удалено ${count} места.')}";
 
-  static String m46(title) => "${title} удалено";
+  static String m98(title) => "${title} удалено";
 
-  static String m47(amount) => "Всего за поездку ${amount}";
+  static String m99(amount) => "Всего за поездку ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1131,19 +1131,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage(
       "Добавить в «Мою поездку»",
     ),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Уже добавлено"),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("Назад"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage(
       "В какой день добавить?",
     ),
     "placeClosed": MessageLookupByLibrary.simpleMessage("Закрыто"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("Новый день"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Открыть в Картах"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage("Сейчас открыто"),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
       "Удалено из сохранённых",
     ),
@@ -1231,7 +1231,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileNoCountry": MessageLookupByLibrary.simpleMessage(
       "Ничего не найдено",
     ),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage(
       "Настройки конфиденциальности",
     ),
@@ -1241,12 +1241,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "Для вашего региона настройки не требуются.",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
       "Поиск страны",
     ),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage(
       "Штат (необязательно)",
     ),
@@ -1361,8 +1361,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Проведите ночь вне дома",
     ),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Храм Шри Кандасвами",
     ),
@@ -1459,7 +1459,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
       "На этот день пока ничего не запланировано.",
     ),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "Откройте любое место и нажмите «Добавить в поездку», чтобы планировать дни здесь.",
     ),
@@ -1471,29 +1471,29 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
       "Перенести на другой день",
     ),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Напоминания о поездке",
     ),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "Уведомления KL The Guide отключены",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage(
       "Выберите время в будущем",
     ),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
       "Напоминание удалено",
     ),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Убрать из поездки"),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
       "Удалить напоминание",
     ),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage(
       "Перетащите, чтобы изменить порядок",
     ),
@@ -1503,7 +1503,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Моя поездка — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("Моя поездка в KL"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "Национальный монумент увековечивает память о малайзийских солдатах, погибших во время борьбы за независимость...",
     ),

@@ -9,10 +9,15 @@ import 'package:kltheguide/data/models/member.dart';
 import 'package:kltheguide/data/repositories/auth_repository.dart';
 import 'package:kltheguide/data/repositories/bookmark_repository.dart';
 import 'package:kltheguide/data/repositories/device_settings_repository.dart';
+import 'package:kltheguide/data/models/stamp_place.dart';
+import 'package:kltheguide/data/repositories/points_repository.dart';
+import 'package:kltheguide/data/repositories/stamp_repository.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/data/services/api_exception.dart';
 import 'package:kltheguide/data/services/sign_in_method_store.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
+import 'package:kltheguide/features/passport/points_view_model.dart';
+import 'package:kltheguide/features/passport/stamp_count_view_model.dart';
 import 'package:kltheguide/features/profile/profile_page.dart';
 import 'package:kltheguide/generated/l10n.dart';
 import 'package:provider/provider.dart';
@@ -83,7 +88,37 @@ class _FakeAuthRepository extends Fake implements AuthRepository {
   }
 }
 
+class _FakePointsRepository extends Fake implements PointsRepository {
+  Result<int> next = const Result.ok(30);
+
+  @override
+  Future<Result<int>> getBalance() async => next;
+}
+
+class _FakeStampRepository extends Fake implements StampRepository {
+  /// Null: the server can't be reached.
+  int? collected = 2;
+  int requests = 0;
+
+  @override
+  Stream<Result<PassportFeed<StampPassport>>> watchPlaces({required bool member}) async* {
+    requests++;
+    yield collected == null
+        ? const Result.error(ApiException(ApiErrorKind.network, 'offline'))
+        : Result.ok(PassportFeed(
+            StampPassport(
+                places: const [],
+                collected: collected,
+                total: 3,
+                bonusPoints: 0,
+                isBonusAwarded: false),
+            isSaved: false));
+  }
+}
+
 void main() {
+  late _FakeStampRepository stamps;
+  late _FakePointsRepository points;
   late _FakeAuthRepository repo;
   late AuthViewModel auth;
 
@@ -93,6 +128,8 @@ void main() {
       'show_promo_popups': false,
     });
     repo = _FakeAuthRepository(_member());
+    points = _FakePointsRepository();
+    stamps = _FakeStampRepository();
     auth = AuthViewModel(repo, methodStore: SignInMethodStore())
       ..continueAsGuest();
   });
@@ -105,6 +142,12 @@ void main() {
     await tester.pumpWidget(MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: auth),
+        ChangeNotifierProvider(
+            create: (_) =>
+                PointsViewModel(repository: points, auth: auth)..init()),
+        ChangeNotifierProvider(
+            create: (_) =>
+                StampCountViewModel(repository: stamps, auth: auth)..init()),
         Provider(create: (_) => BookmarkRepository()),
         Provider(create: (_) => const DeviceSettingsRepository()),
       ],
@@ -131,6 +174,16 @@ void main() {
     await tester.tap(find.text('Continue with Google'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('stamp count unknown: points only; guests ask for nothing',
+      (tester) async {
+    stamps.collected = null;
+    await pump(tester);
+    expect(stamps.requests, 0);
+    await signIn(tester);
+    expect(find.text('30 pts'), findsOneWidget);
+    expect(find.textContaining('Stamps'), findsNothing);
+  });
 
   testWidgets('guest: sign-in card, Dark mode and Settings only',
       (tester) async {
@@ -163,7 +216,7 @@ void main() {
 
     expect(find.text('Aisyah Rahman'), findsOneWidget);
     expect(find.text('aisyah@example.com'), findsOneWidget);
-    expect(find.text('0 pts · 0 Stamps'), findsOneWidget);
+    expect(find.text('30 pts · 2 Stamps'), findsOneWidget);
     expect(find.text('Saved places (1)'), findsOneWidget);
     expect(find.text('My Trip itinerary'), findsOneWidget);
     expect(find.text('Points history'), findsNothing);
@@ -192,6 +245,15 @@ void main() {
     expect(find.text('Also stop the KL Weekly Newsletter'), findsOneWidget);
     expect(
         find.text('You can also delete your account on the web'), findsOneWidget);
+  });
+
+  testWidgets('unknown balance: no points chip, never a 0', (tester) async {
+    points.next = const Result.error(
+        ApiException(ApiErrorKind.network, 'offline'));
+    await pump(tester);
+    await signIn(tester);
+    expect(find.text('Aisyah Rahman'), findsOneWidget);
+    expect(find.textContaining('pts'), findsNothing);
   });
 
   testWidgets('header card opens Edit profile; log out with confirm',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/generated/l10n.dart';
 
@@ -84,7 +85,7 @@ class ProfileListCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: profileCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       clipBehavior: Clip.antiAlias,
       child: Material(
@@ -137,9 +138,15 @@ class ProfileListRow extends StatelessWidget {
       enabled: enabled,
       minTileHeight: 48,
       horizontalTitleGap: AppSpacing.md,
-      contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-      leading: Icon(icon,
-          color: enabled ? (iconColor ?? profileAccent(c)) : c.onSurfaceVariant),
+      contentPadding: EdgeInsets.symmetric(
+          horizontal: context.hasHugeText ? AppSpacing.sm : AppSpacing.lg),
+      // Huge text needs the icon's room.
+      leading: context.hasHugeText
+          ? null
+          : Icon(icon,
+              color: enabled
+                  ? (iconColor ?? profileAccent(c))
+                  : c.onSurfaceVariant),
       title: Text(title, style: text.titleMedium),
       subtitle: subtitle == null
           ? null

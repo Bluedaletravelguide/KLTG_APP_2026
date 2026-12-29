@@ -8,7 +8,8 @@ Color homeCardColor(ColorScheme c) => c.brightness == Brightness.dark
     ? c.surfaceContainerLow
     : c.surfaceContainerLowest;
 
-/// The design's soft card: [AppRadius.xl] corners and [AppShadows.card].
+/// The design's soft card: [AppRadius.xl] corners and the shared
+/// card shadow and outline.
 class HomeCard extends StatelessWidget {
   const HomeCard({
     super.key,
@@ -37,7 +38,7 @@ class HomeCard extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: radius,
-          boxShadow: AppShadows.card,
+          boxShadow: context.cardShadow,
         ),
         child: Material(
           color: homeCardColor(c),
@@ -81,7 +82,8 @@ class HomeSectionHeader extends StatelessWidget {
                   child: Semantics(
                     header: true,
                     child: Text(title,
-                        style: text.titleLarge?.copyWith(color: c.onSurface)),
+                        style: AppTextStyles.sectionTitle
+                            .copyWith(color: c.onSurface)),
                   ),
                 ),
                 if (onSeeAll != null)

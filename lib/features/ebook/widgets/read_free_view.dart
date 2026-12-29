@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/data/models/ebook_item.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
@@ -10,6 +11,7 @@ import 'package:kltheguide/features/ebook/ebook_library_view_model.dart';
 import 'package:kltheguide/features/ebook/ebook_navigation.dart';
 import 'package:kltheguide/features/ebook/widgets/ebook_common.dart';
 import 'package:kltheguide/features/ebook/widgets/ebook_states.dart';
+import 'package:kltheguide/features/shell/widgets/travel_buddy_fab.dart';
 import 'package:provider/provider.dart';
 
 /// "Read free" (design 15): guest strip, latest edition, then one cover
@@ -30,8 +32,12 @@ class ReadFreeView extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: vm.refresh,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(
-            AppSpacing.page, AppSpacing.lg, AppSpacing.page, AppSpacing.section),
+        // Clear of the dock and the Travel Buddy button.
+        padding: EdgeInsets.fromLTRB(
+            AppSpacing.page,
+            AppSpacing.lg,
+            AppSpacing.page,
+            TravelBuddyFab.clearance + MediaQuery.paddingOf(context).bottom),
         children: [
           if (isGuest) ...[
             _GuestStrip(pages: vm.previewPages),
@@ -110,6 +116,39 @@ class _LatestEditionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = AppTextStyles.textTheme;
+    final cover = SizedBox(
+      width: 112,
+      child: EbookCover(
+        url: book.image,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        semanticLabel: '${book.title} cover',
+      ),
+    );
+    final details = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const EbookBadge(
+          label: 'Latest edition',
+          background: BrandConfig.orange,
+          foreground: BrandConfig.onOrange,
+        ),
+        const SizedBox(height: 10),
+        Text(
+          book.title,
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: text.headlineMedium
+              ?.copyWith(color: BrandConfig.onNavy),
+        ),
+        const SizedBox(height: 10),
+        FilledButton.icon(
+          onPressed: () => openEbookReader(context, book),
+          style: orangePillStyle(),
+          icon: const Icon(Icons.menu_book, size: 18),
+          label: const Text('Read now'),
+        ),
+      ],
+    );
     return Semantics(
       container: true,
       label: 'Latest edition',
@@ -126,46 +165,22 @@ class _LatestEditionCard extends StatelessWidget {
             ),
           ],
         ),
-        child: Row(
-          children: [
-            SizedBox(
-              width: 112,
-              child: EbookCover(
-                url: book.image,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                semanticLabel: '${book.title} cover',
-              ),
-            ),
-            const SizedBox(width: AppSpacing.lg),
-            Expanded(
-              child: Column(
+        child: context.hasHugeText
+            ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const EbookBadge(
-                    label: 'Latest edition',
-                    background: BrandConfig.orange,
-                    foreground: BrandConfig.onOrange,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    book.title,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.headlineMedium
-                        ?.copyWith(color: BrandConfig.onNavy),
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton.icon(
-                    onPressed: () => openEbookReader(context, book),
-                    style: orangePillStyle(),
-                    icon: const Icon(Icons.menu_book, size: 18),
-                    label: const Text('Read now'),
-                  ),
+                  cover,
+                  const SizedBox(height: AppSpacing.lg),
+                  details,
+                ],
+              )
+            : Row(
+                children: [
+                  cover,
+                  const SizedBox(width: AppSpacing.lg),
+                  Expanded(child: details),
                 ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -192,7 +207,11 @@ class _CategorySectionState extends State<_CategorySection> {
     final books = widget.section.books;
 
     return LayoutBuilder(builder: (context, constraints) {
-      final columns = constraints.maxWidth >= 600 ? 5 : 3;
+      final columns = constraints.maxWidth >= 600
+          ? 5
+          : context.hasLargeText
+              ? 2
+              : 3;
       final collapsedCount = columns * _collapsedRows;
       final canCollapse = books.length > collapsedCount;
       final visible =
@@ -200,7 +219,10 @@ class _CategorySectionState extends State<_CategorySection> {
       const gap = AppSpacing.md;
       final tileWidth = (constraints.maxWidth - gap * (columns - 1)) / columns;
       final titleHeight = MediaQuery.textScalerOf(context).scale(16) * 2;
-      final tileHeight = tileWidth * 4 / 3 + titleHeight + AppSpacing.sm * 2;
+      final tileHeight = tileWidth * 4 / 3 +
+          titleHeight +
+          AppSpacing.sm * 2 +
+          2; // rounding headroom
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -208,7 +230,8 @@ class _CategorySectionState extends State<_CategorySection> {
           Semantics(
             header: true,
             child: Text(widget.section.category.title,
-                style: text.titleLarge?.copyWith(color: c.onSurface)),
+                style: AppTextStyles.sectionTitle
+                    .copyWith(color: c.onSurface)),
           ),
           const SizedBox(height: AppSpacing.md),
           GridView.builder(

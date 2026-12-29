@@ -5,11 +5,10 @@ import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/widgets/kl_logo.dart';
 
-/// The top bar on the Home, Maps, E-Book and Passport tab roots: the logo
+/// The top bar on the Maps tab root (the others have their own): the logo
 /// on the left; the more menu and the profile avatar on the right
 /// (settings are in the profile). Same look as the old main-screen AppBar,
-/// plus the avatar from the design. (Explore keeps its own AppBar, as in
-/// its design.)
+/// plus the avatar from the design.
 ///
 /// Use [ShellTopBar.sized] for `Scaffold.appBar`.
 class ShellTopBar extends StatelessWidget {

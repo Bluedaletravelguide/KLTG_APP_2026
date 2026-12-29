@@ -3,6 +3,7 @@ import 'package:kltheguide/core/cache/app_image_cache.dart';
 import 'package:flutter/material.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/generated/l10n.dart';
 
@@ -14,7 +15,7 @@ Color _cardColor(ColorScheme c) => c.brightness == Brightness.dark
     ? c.surfaceContainerLow
     : c.surfaceContainerLowest;
 
-/// The grid's layout: two columns, cards of one height (photo plus one
+/// The grid's layout: two columns (one with huge text), cards of one height (photo plus one
 /// line each of title and subtitle, at the user's text size).
 SliverGridDelegate exploreGridDelegate(BuildContext context) {
   final scaler = MediaQuery.textScalerOf(context);
@@ -22,7 +23,7 @@ SliverGridDelegate exploreGridDelegate(BuildContext context) {
   double line(TextStyle? style) =>
       scaler.scale(style!.fontSize!) * style.height!;
   return SliverGridDelegateWithFixedCrossAxisCount(
-    crossAxisCount: 2,
+    crossAxisCount: context.hasHugeText ? 1 : 2,
     mainAxisSpacing: AppSpacing.md,
     crossAxisSpacing: AppSpacing.md,
     mainAxisExtent: _imageHeight +
@@ -61,7 +62,7 @@ class ExploreCard extends StatelessWidget {
       excludeSemantics: true,
       child: DecoratedBox(
         decoration:
-            BoxDecoration(borderRadius: radius, boxShadow: AppShadows.card),
+            BoxDecoration(borderRadius: radius, boxShadow: context.cardShadow),
         child: Material(
           color: _cardColor(c),
           borderRadius: radius,
@@ -162,7 +163,7 @@ class ExploreCardSkeleton extends StatelessWidget {
         decoration: BoxDecoration(
           color: _cardColor(c),
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          boxShadow: AppShadows.card,
+          boxShadow: context.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

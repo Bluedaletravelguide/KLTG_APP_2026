@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kltheguide/constants/app_config.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
@@ -14,6 +15,7 @@ import 'package:kltheguide/features/passport/passport_page.dart';
 import 'package:kltheguide/features/shell/launch_checks.dart';
 import 'package:kltheguide/features/shell/shell_tab.dart';
 import 'package:kltheguide/features/shell/shell_view_model.dart';
+import 'package:kltheguide/features/shell/widgets/dock_insets.dart';
 import 'package:kltheguide/features/shell/widgets/shell_bottom_bar.dart';
 import 'package:kltheguide/features/shell/widgets/shell_top_bar.dart';
 import 'package:kltheguide/features/shell/widgets/tab_navigator.dart';
@@ -25,15 +27,17 @@ import 'package:kltheguide/widgets/ad_overlap.dart';
 import 'package:kltheguide/widgets/purchase_book_popup.dart';
 import 'package:provider/provider.dart';
 
-/// The app's main screen after onboarding: five tabs (Home, Explore, Maps,
-/// E-Book, Passport) under one bottom bar.
+/// The app's main screen after onboarding: five tabs (Home, Explore,
+/// Passport, Maps, E-Book) under one floating dock.
 ///
 /// * Each tab has its own [Navigator] (see [TabNavigator]): pages opened in
-///   a tab keep the bottom bar, and each tab keeps its stack and state.
+///   a tab keep the dock, and each tab keeps its stack and state.
 ///   Tabs are built the first time they're shown, then kept in an
 ///   [IndexedStack] so switching never reloads them.
 /// * Tapping the active tab again pops it to its root (on Home's root, it
 ///   scrolls Home to the top).
+/// * The dock floats over the pages: its height (medallion and safe area
+///   included) is the bottom padding pages see in their [MediaQuery].
 /// * Back: pops the current tab; at a tab's root goes to Home; on Home's
 ///   root leaves the app.
 /// * The Travel Buddy button floats over every tab root, except Maps where
@@ -249,11 +253,14 @@ class _ShellViewState extends State<_ShellView> {
         // The new Home has its own header (bell + avatar): no top bar.
         // HomePage handles the status bar itself (the guest hero runs
         // under it).
-        return Scaffold(body: HomePage(scrollController: _homeScroll));
+        return AppTextTheme(
+            child: Scaffold(body: HomePage(scrollController: _homeScroll)));
       case ShellTab.explore:
         // Has its own header (title + My Trip): no top bar.
-        return const Scaffold(
-          body: SafeArea(bottom: false, child: ExplorePage()),
+        return const AppTextTheme(
+          child: Scaffold(
+            body: SafeArea(bottom: false, child: ExplorePage()),
+          ),
         );
       case ShellTab.maps:
         return Scaffold(
@@ -262,14 +269,14 @@ class _ShellViewState extends State<_ShellView> {
         );
       case ShellTab.ebook:
         // Has its own header (title + basket): no top bar.
-        return const Scaffold(
-          body: SafeArea(bottom: false, child: EbookPage()),
+        return const AppTextTheme(
+          child: Scaffold(
+            body: SafeArea(bottom: false, child: EbookPage()),
+          ),
         );
       case ShellTab.passport:
-        return Scaffold(
-          appBar: ShellTopBar.sized(context),
-          body: const PassportPage(),
-        );
+        // The navy header runs under the status bar: no top bar.
+        return const AppTextTheme(child: Scaffold(body: PassportPage()));
     }
   }
 
@@ -281,36 +288,51 @@ class _ShellViewState extends State<_ShellView> {
   Widget build(BuildContext context) {
     final vm = context.watch<ShellViewModel>();
     final current = vm.currentTab;
+    // The dock stays behind the keyboard.
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _onBack();
       },
-      child: Scaffold(
-        body: IndexedStack(
-          index: vm.currentIndex,
-          children: [
-            for (final tab in ShellTab.values)
-              // Hidden tabs keep their state but don't animate.
-              TickerMode(
-                enabled: tab == current,
-                child: vm.isOpened(tab)
-                    ? TabNavigator(
-                        tab: tab,
-                        navigatorKey: _navigatorKeys[tab]!,
-                        tracker: _trackers[tab]!,
-                        rootBuilder: (context) => _buildRoot(context, tab),
-                      )
-                    : const SizedBox.shrink(),
-              ),
-          ],
+      // For the tabs' snackbars, which this Scaffold shows. The tabs keep
+      // the theme above: redesigned pages bring their own AppTextTheme.
+      child: AppTextTheme(
+        enabled: current != ShellTab.maps,
+        child: Scaffold(
+          // Pages run behind the floating dock.
+          extendBody: true,
+          body: DockInsets(
+            keyboardOpen: keyboardOpen,
+            theme: Theme.of(context),
+            child: IndexedStack(
+              index: vm.currentIndex,
+              children: [
+                for (final tab in ShellTab.values)
+                  // Hidden tabs keep their state but don't animate.
+                  TickerMode(
+                    enabled: tab == current,
+                    child: vm.isOpened(tab)
+                        ? TabNavigator(
+                            tab: tab,
+                            navigatorKey: _navigatorKeys[tab]!,
+                            tracker: _trackers[tab]!,
+                            rootBuilder: (context) => _buildRoot(context, tab),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+              ],
+            ),
+          ),
+          bottomNavigationBar: AdCoveringBar(
+            child: ShellBottomBar(
+              currentTab: current,
+              onSelected: _onTabSelected,
+            ),
+          ),
+          floatingActionButton: _buildTravelBuddyButton(current),
         ),
-        bottomNavigationBar: ShellBottomBar(
-          currentTab: current,
-          onSelected: _onTabSelected,
-        ),
-        floatingActionButton: _buildTravelBuddyButton(current),
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_flow.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
@@ -103,11 +104,20 @@ class _ComingSoonCard extends StatelessWidget {
                 Icon(icon, size: 22, color: iconColor),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Text(label,
-                      style: text.titleMedium?.copyWith(color: c.onSurface)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label,
+                          style:
+                              text.titleMedium?.copyWith(color: c.onSurface)),
+                      if (context.hasLargeText) const ComingSoonChip(),
+                    ],
+                  ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                const ComingSoonChip(),
+                if (!context.hasLargeText) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  const ComingSoonChip(),
+                ],
               ],
             ),
           ),
@@ -118,7 +128,7 @@ class _ComingSoonCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: authCardColor(c),
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        boxShadow: AppShadows.card,
+        boxShadow: context.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -166,12 +176,14 @@ class _WelcomeStamp extends StatelessWidget {
                   top: 28,
                   left: 30,
                   right: 30,
-                  child: Text(
-                    s.authStampPassport(BrandConfig.cityShortName).toUpperCase(),
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ringText?.copyWith(color: ink),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      s
+                          .authStampPassport(BrandConfig.cityShortName)
+                          .toUpperCase(),
+                      style: ringText?.copyWith(color: ink),
+                    ),
                   ),
                 ),
                 Column(
@@ -194,12 +206,12 @@ class _WelcomeStamp extends StatelessWidget {
                   bottom: 22,
                   left: 30,
                   right: 30,
-                  child: Text(
-                    s.authStampMember,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ringText?.copyWith(color: BrandConfig.orange),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      s.authStampMember,
+                      style: ringText?.copyWith(color: BrandConfig.orange),
+                    ),
                   ),
                 ),
               ],

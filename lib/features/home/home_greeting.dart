@@ -5,21 +5,18 @@ enum DayPeriod {
   /// 05:00–11:59
   morning,
 
-  /// 12:00–16:59
+  /// 12:00–17:59
   afternoon,
 
-  /// 17:00–20:59
-  evening,
+  /// 18:00–04:59
+  evening;
 
-  /// 21:00–04:59
-  night;
-
+  /// [time] is the city's time (`BrandConfig.cityNow()`).
   static DayPeriod of(DateTime time) {
     final h = time.hour;
     if (h >= 5 && h < 12) return morning;
-    if (h >= 12 && h < 17) return afternoon;
-    if (h >= 17 && h < 21) return evening;
-    return night;
+    if (h >= 12 && h < 18) return afternoon;
+    return evening;
   }
 }
 
@@ -30,7 +27,6 @@ String homeGreeting(S s, DayPeriod period, {String? firstName}) {
     DayPeriod.morning => s.greetingMorning,
     DayPeriod.afternoon => s.greetingAfternoon,
     DayPeriod.evening => s.greetingEvening,
-    DayPeriod.night => s.greetingNight,
   };
   final name = firstName?.trim() ?? '';
   return s.greetingWithName(

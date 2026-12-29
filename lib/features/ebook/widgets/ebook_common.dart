@@ -168,13 +168,7 @@ class BasketButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color: ebookCardColor(context),
                 shape: BoxShape.circle,
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x141B1F5E),
-                    blurRadius: 14,
-                    offset: Offset(0, 4),
-                  ),
-                ],
+                boxShadow: context.cardShadow,
               ),
               child: Material(
                 type: MaterialType.transparency,

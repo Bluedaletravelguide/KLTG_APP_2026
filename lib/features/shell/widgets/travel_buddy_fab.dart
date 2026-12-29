@@ -38,6 +38,11 @@ class TravelBuddyFab extends StatelessWidget {
     );
   }
 
-  /// Gap between the button and the bottom bar / screen edge.
+  /// Gap between the button and the dock's medallion / screen edge.
   static const double margin = AppSpacing.lg;
+
+  /// Space a tab's root page leaves below its content, on top of the
+  /// dock's height (`MediaQuery.paddingOf(context).bottom`), so the end of
+  /// the page scrolls clear of the button.
+  static const double clearance = size + margin + AppSpacing.lg;
 }

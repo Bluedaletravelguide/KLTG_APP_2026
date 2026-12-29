@@ -5,6 +5,7 @@ import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:kltheguide/core/theme/app_theme.dart' show ThemeContextX;
 import 'package:http/http.dart' as http;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/core/cache/app_image_cache.dart';
@@ -366,8 +367,10 @@ class _BlogListScreenState extends State<BlogListScreen> {
                         child: ListView.builder(
                           physics: const AlwaysScrollableScrollPhysics(),
                           // Bottom = FAB margin (16) + small FAB height (40)
-                          // + 16, so content always scrolls clear above it.
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 72),
+                          // + 16, so content always scrolls clear above it,
+                          // plus the dock.
+                          padding: EdgeInsets.fromLTRB(16, 16, 16,
+                              72 + MediaQuery.paddingOf(context).bottom),
                           itemCount: blogPosts.length + 1,
                           itemBuilder: (context, index) {
                             if (index == blogPosts.length) {
@@ -492,14 +495,7 @@ class _BlogListScreenState extends State<BlogListScreen> {
                                   decoration: BoxDecoration(
                                     color: palette.card,
                                     borderRadius: BorderRadius.circular(28),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black
-                                            .withValues(alpha: 0.06),
-                                        blurRadius: 12,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ],
+                                    boxShadow: context.cardShadow,
                                   ),
                                   child: Column(
                                     crossAxisAlignment:

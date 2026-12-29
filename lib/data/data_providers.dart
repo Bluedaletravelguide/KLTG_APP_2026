@@ -14,12 +14,16 @@ import 'package:kltheguide/data/repositories/order_repository.dart';
 import 'package:kltheguide/data/repositories/place_repository.dart';
 import 'package:kltheguide/data/repositories/points_repository.dart';
 import 'package:kltheguide/data/repositories/push_repository.dart';
+import 'package:kltheguide/data/repositories/quiz_repository.dart';
+import 'package:kltheguide/data/repositories/reward_repository.dart';
+import 'package:kltheguide/data/repositories/stamp_repository.dart';
 import 'package:kltheguide/data/repositories/travel_buddy_repository.dart';
 import 'package:kltheguide/data/repositories/trip_repository.dart';
 import 'package:kltheguide/data/repositories/voucher_repository.dart';
 import 'package:kltheguide/data/repositories/weather_repository.dart';
 import 'package:kltheguide/data/services/analytics_service.dart';
 import 'package:kltheguide/data/services/api_client.dart';
+import 'package:kltheguide/data/services/device_location_service.dart';
 import 'package:kltheguide/data/services/ebook_file_store.dart';
 import 'package:kltheguide/data/services/mail_app_service.dart';
 import 'package:kltheguide/data/services/push_messaging_service.dart';
@@ -73,6 +77,24 @@ List<SingleChildWidget> buildDataProviders({
       ),
       Provider<PointsRepository>(
         create: (context) => PointsRepository(apiClient: context.read()),
+      ),
+      Provider<QuizRepository>(
+        create: (context) => QuizRepository(apiClient: context.read()),
+      ),
+      Provider<DeviceLocationService>(
+        create: (_) => DeviceLocationService(),
+      ),
+      Provider<StampRepository>(
+        create: (context) => StampRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+        ),
+      ),
+      Provider<RewardRepository>(
+        create: (context) => RewardRepository(
+          apiClient: context.read(),
+          cache: context.read(),
+        ),
       ),
       Provider<VoucherRepository>(
         create: (context) => VoucherRepository(apiClient: context.read()),

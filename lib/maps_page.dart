@@ -126,6 +126,18 @@ class _MapsPageState extends State<MapsPage> {
 
   Position? _userPosition;
   StreamSubscription<Position>? _posSub;
+
+  /// The location is only followed while Maps can be seen: not under
+  /// another tab or page, and not with the app in the background.
+  late final AppLifecycleListener _lifecycle;
+  bool _isShowing = true;
+  bool _isAppShown = true;
+
+  /// Set once allowed, so that coming back to Maps resumes the location.
+  bool _mayFollow = false;
+
+  /// Waits for the first position; completed without one when stopped.
+  Completer<void>? _firstPosition;
   String _searchQuery = '';
   bool _showSearchResults = false;
   Landmark? _selectedLandmark;
@@ -136,12 +148,31 @@ class _MapsPageState extends State<MapsPage> {
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(
+      onHide: () {
+        _isAppShown = false;
+        _updateFollowing();
+      },
+      onShow: () {
+        _isAppShown = true;
+        _updateFollowing();
+      },
+    );
     _initLocation();
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Off for hidden tabs (see ShellPage) and for pages under another one.
+    _isShowing = TickerMode.valuesOf(context).enabled;
+    _updateFollowing();
+  }
+
+  @override
   void dispose() {
-    _posSub?.cancel();
+    _lifecycle.dispose();
+    _stopFollowing();
     _searchCtrl.dispose();
     super.dispose();
   }
@@ -159,16 +190,40 @@ class _MapsPageState extends State<MapsPage> {
       return;
     }
 
-    final pos = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.best);
-    if (mounted) setState(() => _userPosition = pos);
+    if (!mounted) return;
+    _mayFollow = true;
+    _updateFollowing();
+    await _firstPosition?.future;
+  }
+
+  bool get _canFollow => _mayFollow && _isShowing && _isAppShown;
+
+  /// Starts or stops the location stream, as Maps is showing or not.
+  void _updateFollowing() {
+    if (!_canFollow) {
+      _stopFollowing();
+      return;
+    }
+    if (_posSub != null) return;
+    final first = _firstPosition = Completer<void>();
+    void found() {
+      if (!first.isCompleted) first.complete();
+    }
 
     _posSub = Geolocator.getPositionStream(
       locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.best, distanceFilter: 2),
     ).listen((p) {
       if (mounted) setState(() => _userPosition = p);
-    });
+      found();
+    }, onError: (_) => found(), onDone: found);
+  }
+
+  void _stopFollowing() {
+    _posSub?.cancel();
+    _posSub = null;
+    final first = _firstPosition;
+    if (first != null && !first.isCompleted) first.complete();
   }
 
   void _zoomBy(double delta) {
@@ -210,6 +265,7 @@ class _MapsPageState extends State<MapsPage> {
 
     _toast('Finding your location...');
     await _initLocation();
+    if (!mounted || !_isShowing || !_isAppShown) return; // Left Maps meanwhile.
     if (_userPosition != null) {
       _mapController.move(
           LatLng(_userPosition!.latitude, _userPosition!.longitude), 16);
@@ -286,6 +342,7 @@ class _MapsPageState extends State<MapsPage> {
       if (!mounted) return;
       final choice = await showModalBottomSheet<_TripDayChoice>(
         context: context,
+        useRootNavigator: true, // above the dock
         backgroundColor: _palette.card,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -335,11 +392,13 @@ class _MapsPageState extends State<MapsPage> {
     final palette = _palette;
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true, // above the dock
       showDragHandle: true,
       isScrollControlled: true,
       backgroundColor: palette.card,
       builder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: EdgeInsets.fromLTRB(
+            20, 0, 20, 24 + MediaQuery.paddingOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -431,6 +490,7 @@ class _MapsPageState extends State<MapsPage> {
 
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true, // above the dock
       isScrollControlled: true,
       showDragHandle: true,
       backgroundColor: palette.card,
@@ -493,6 +553,8 @@ class _MapsPageState extends State<MapsPage> {
   @override
   Widget build(BuildContext context) {
     final palette = _palette;
+    // The map runs behind the dock; its buttons stay above it.
+    final dock = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
       backgroundColor: palette.background,
       body: Column(
@@ -701,7 +763,7 @@ class _MapsPageState extends State<MapsPage> {
                 // Zoom controls - bottom right
                 Positioned(
                   right: 16,
-                  bottom: 16,
+                  bottom: 16 + dock,
                   child: Column(
                     children: [
                       Container(
@@ -757,7 +819,7 @@ class _MapsPageState extends State<MapsPage> {
 
                 // Nearby + Reset - bottom center/left
                 Positioned(
-                  bottom: 16,
+                  bottom: 16 + dock,
                   left: 16,
                   child: Row(
                     children: [
@@ -832,7 +894,7 @@ class _MapsPageState extends State<MapsPage> {
 
                 // Selected landmark - docked card above the bottom controls
                 Positioned(
-                  bottom: 76,
+                  bottom: 76 + dock,
                   left: 16,
                   right: 16,
                   child: AnimatedSwitcher(

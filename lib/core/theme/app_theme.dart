@@ -70,7 +70,7 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         clipBehavior: Clip.antiAlias,
         // Stitch uses a soft shadow, not a border. For the exact shadow on
-        // custom cards use BoxDecoration(boxShadow: AppShadows.card).
+        // custom cards use BoxDecoration(boxShadow: context.cardShadow).
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
@@ -158,6 +158,18 @@ extension ThemeContextX on BuildContext {
       Theme.of(this).brightness == Brightness.dark
           ? AppExtraColors.dark
           : AppExtraColors.light;
+
+  /// The navigation dock's colours for the current brightness.
+  AppDockColors get tokenDockColors =>
+      Theme.of(this).brightness == Brightness.dark
+          ? AppDockColors.dark
+          : AppDockColors.light;
+
+  /// Shadow and outline of every card, for the current brightness.
+  List<BoxShadow> get cardShadow =>
+      Theme.of(this).brightness == Brightness.dark
+          ? AppShadows.cardDark
+          : AppShadows.cardLight;
 
   ColorScheme get colors => Theme.of(this).colorScheme;
   TextTheme get text => Theme.of(this).textTheme;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/core/config/brand_config.dart';
 import 'package:kltheguide/core/theme/app_spacing.dart';
 import 'package:kltheguide/core/theme/app_text_styles.dart';
+import 'package:kltheguide/core/theme/app_text_theme.dart';
 import 'package:kltheguide/core/theme/app_theme.dart';
 import 'package:kltheguide/features/auth/auth_view_model.dart';
 import 'package:kltheguide/features/auth/widgets/auth_widgets.dart';
@@ -25,7 +26,7 @@ class DeleteAccountPage extends StatelessWidget {
   static const routeName = '/settings/delete-account';
 
   /// In the current tab, like Settings.
-  static Route<void> route() => MaterialPageRoute(
+  static Route<void> route() => AppPageRoute(
         settings: const RouteSettings(name: routeName),
         builder: (_) => const DeleteAccountPage(),
       );
@@ -151,13 +152,17 @@ class _DeleteAccountViewState extends State<_DeleteAccountView> {
     return Scaffold(
       backgroundColor: c.surface,
       body: SafeArea(
+        bottom: false, // scrolls behind the dock
         child: Column(
           children: [
             ProfileTopBar(title: s.profileDeleteAccount),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.page,
-                    AppSpacing.lg, AppSpacing.page, AppSpacing.section),
+                padding: EdgeInsets.fromLTRB(
+                    AppSpacing.page,
+                    AppSpacing.lg,
+                    AppSpacing.page,
+                    AppSpacing.section + MediaQuery.paddingOf(context).bottom),
                 children: [
                   // Warning: cannot be undone.
                   Container(

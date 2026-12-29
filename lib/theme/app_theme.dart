@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:kltheguide/constants/app_colors.dart';
+import 'package:kltheguide/core/theme/app_colors.dart' as tokens;
 import 'app_component_colors.dart';
-import 'color_schemes.g.dart';
 
+/// The app's theme. Page, surface and scheme colours are the design tokens
+/// (`lib/core/theme/app_colors.dart`), never the phone's wallpaper colours.
 class AppTheme {
   static ThemeData get light => _build(
-        colorScheme: lightColorScheme.copyWith(
-          primary: AppColors.brandAccent,
-          onPrimary: AppColors.onBrandAccent,
-        ),
-        page: AppColors.pageBackgroundLight,
-        surface: AppColors.surfaceLight,
+        colorScheme: tokens.AppColors.light,
+        surface: tokens.AppColors.light.surfaceContainerLowest,
         nav: const _NavColors(
           background: AppColors.navBackgroundLight,
           indicator: AppColors.navIndicatorLight,
@@ -23,9 +21,8 @@ class AppTheme {
       );
 
   static ThemeData get dark => _build(
-        colorScheme: darkColorScheme,
-        page: AppColors.pageBackgroundDark,
-        surface: AppColors.surfaceDark,
+        colorScheme: tokens.AppColors.dark,
+        surface: tokens.AppColors.dark.surfaceContainerLow,
         nav: const _NavColors(
           background: AppColors.navBackgroundDark,
           indicator: AppColors.navIndicatorDark,
@@ -39,13 +36,15 @@ class AppTheme {
 
   static ThemeData _build({
     required ColorScheme colorScheme,
-    required Color page,
+
+    /// Cards, sheets, dialogs and menus.
     required Color surface,
     required _NavColors nav,
     required AppComponentColors components,
     // Only the light theme ever had this button shape; dark keeps defaults.
     required bool roundedElevatedButtons,
   }) {
+    final page = colorScheme.surface;
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
@@ -53,6 +52,15 @@ class AppTheme {
       extensions: [components],
       cardTheme:
           CardThemeData(color: surface, surfaceTintColor: Colors.transparent),
+      dialogTheme: DialogThemeData(
+          backgroundColor: surface, surfaceTintColor: Colors.transparent),
+      bottomSheetTheme: BottomSheetThemeData(
+          backgroundColor: surface, surfaceTintColor: Colors.transparent),
+      popupMenuTheme: PopupMenuThemeData(
+          color: surface, surfaceTintColor: Colors.transparent),
+      datePickerTheme: DatePickerThemeData(
+          backgroundColor: surface, surfaceTintColor: Colors.transparent),
+      timePickerTheme: TimePickerThemeData(backgroundColor: surface),
 
       // Bottom navigation: colors live here, not in main.dart.
       navigationBarTheme: NavigationBarThemeData(

@@ -38,8 +38,29 @@ class AnalyticsService {
       FirebaseAnalyticsObserver(analytics: _analytics);
 
   // Custom event names.
-  static const eventQuizPlay = 'quiz_play';
-  static const eventCheckIn = 'check_in';
+  static const eventQuizStart = 'quiz_start';
+  static const eventQuizAnswer = 'quiz_answer';
+  static const eventQuizComplete = 'quiz_complete';
+  static const eventQuizBonus = 'quiz_bonus';
+  static const eventPassportOpen = 'passport_open';
+  static const eventStampDetailOpen = 'stamp_detail_open';
+  static const eventCheckInAttempt = 'checkin_attempt';
+  static const eventStampCollected = 'stamp_collected';
+  static const eventPassportComplete = 'passport_complete';
+  static const eventBadgesTabOpen = 'badges_tab_open';
+  static const eventPartnerDetailOpen = 'partner_detail_open';
+  static const eventPartnerReviewOpen = 'partner_review_open';
+  static const eventBadgeEarned = 'badge_earned';
+  static const eventRewardsOpen = 'rewards_open';
+  static const eventRewardTierOpen = 'reward_tier_open';
+  static const eventRewardItemView = 'reward_item_view';
+  static const eventRewardRedeemStart = 'reward_redeem_start';
+  static const eventRewardRedeemed = 'reward_redeemed';
+  static const eventRewardRedeemFailed = 'reward_redeem_failed';
+  static const eventMyVouchersOpen = 'my_vouchers_open';
+  static const eventPointsHistoryOpen = 'points_history_open';
+  static const eventOfficeMapsOpen = 'office_maps_open';
+  static const eventOfficeCall = 'office_call';
   static const eventBannerImpression = 'banner_impression';
   static const eventBannerClick = 'banner_click';
   static const eventPlaceView = 'place_view';
@@ -50,8 +71,20 @@ class AnalyticsService {
   static const eventEbookReaderSignIn = 'ebook_reader_sign_in';
 
   // Custom parameter and user property names.
-  static const paramQuizId = 'quiz_id';
+  static const paramChallengeDay = 'challenge_day';
+  static const paramQuestion = 'question';
+  static const paramCorrect = 'correct';
+  static const paramAttempt = 'attempt';
+  static const paramPoints = 'points';
   static const paramScore = 'score';
+  static const paramMember = 'member';
+  static const paramLandmarkId = 'landmark_id';
+  static const paramStamped = 'stamped';
+  static const paramPartnerId = 'partner_id';
+  static const paramRewardId = 'reward_id';
+  static const paramItemId = 'item_id';
+  static const paramResult = 'result';
+  static const paramReason = 'reason';
   static const paramPlaceId = 'place_id';
   static const paramBannerName = 'banner_name';
   static const paramPlaceName = 'place_name';
@@ -112,15 +145,158 @@ class AnalyticsService {
   Future<void> setSignupSource(String? source) => _guard(() => _analytics
       .setUserProperty(name: propertySignupSource, value: _clip(source)));
 
-  // ------------------------------------------------- Features (not wired)
+  // ---------------------------------------------------------------- Quiz
 
-  /// Not called yet: ready for the quiz feature.
-  Future<void> logQuizPlay({required String quizId, required int score}) =>
-      _log(eventQuizPlay, {paramQuizId: quizId, paramScore: score});
+  /// Today's quiz was opened with no question answered yet.
+  Future<void> logQuizStart({required int challengeDay}) =>
+      _log(eventQuizStart, {paramChallengeDay: challengeDay});
 
-  /// Not called yet: ready for the check-in feature.
-  Future<void> logCheckIn({required String placeId}) =>
-      _log(eventCheckIn, {paramPlaceId: placeId});
+  /// One pick on [question] (1-based); [attempt] is 1 for the first try.
+  Future<void> logQuizAnswer({
+    required bool correct,
+    required int attempt,
+    required int question,
+  }) =>
+      _log(eventQuizAnswer, {
+        paramCorrect: correct ? 1 : 0,
+        paramAttempt: attempt,
+        paramQuestion: question,
+      });
+
+  /// [score] is the questions right on the first try; [points] the total
+  /// awarded, bonus included.
+  Future<void> logQuizComplete({
+    required int challengeDay,
+    required int score,
+    required int points,
+  }) =>
+      _log(eventQuizComplete, {
+        paramChallengeDay: challengeDay,
+        paramScore: score,
+        paramPoints: points,
+      });
+
+  /// A bonus day (3 or 7) was completed; [points] is the bonus alone.
+  Future<void> logQuizBonus({required int day, required int points}) =>
+      _log(eventQuizBonus, {paramChallengeDay: day, paramPoints: points});
+
+  // ------------------------------------------------------------ Passport
+  // Never log where the member is, nor how far from a place.
+
+  Future<void> logPassportOpen({required bool isMember}) =>
+      _log(eventPassportOpen, {paramMember: isMember ? 1 : 0});
+
+  Future<void> logStampDetailOpen({
+    required int landmarkId,
+    required bool stamped,
+  }) =>
+      _log(eventStampDetailOpen, {
+        paramLandmarkId: landmarkId,
+        paramStamped: stamped ? 1 : 0,
+      });
+
+  /// Every tap on "Check in" and how it ended: [reason] is `ok`, the
+  /// server's reason (`too_far`, `mock`, ...) or the app's (`offline`,
+  /// `permission_denied`, ...).
+  Future<void> logCheckInAttempt({
+    required int landmarkId,
+    required bool success,
+    required String reason,
+  }) =>
+      _log(eventCheckInAttempt, {
+        paramLandmarkId: landmarkId,
+        paramResult: success ? 'success' : 'failed',
+        paramReason: reason,
+      });
+
+  /// A new stamp; [points] is the stamp's own, without the bonus.
+  Future<void> logStampCollected({
+    required int landmarkId,
+    required int points,
+  }) =>
+      _log(eventStampCollected,
+          {paramLandmarkId: landmarkId, paramPoints: points});
+
+  /// The last stamp was collected; [points] is the bonus alone.
+  Future<void> logPassportComplete({required int points}) =>
+      _log(eventPassportComplete, {paramPoints: points});
+
+  Future<void> logBadgesTabOpen() => _log(eventBadgesTabOpen, const {});
+
+  Future<void> logPartnerDetailOpen({required int partnerId}) =>
+      _log(eventPartnerDetailOpen, {paramPartnerId: partnerId});
+
+  Future<void> logPartnerReviewOpen({required int partnerId}) =>
+      _log(eventPartnerReviewOpen, {paramPartnerId: partnerId});
+
+  /// A new partner badge.
+  Future<void> logBadgeEarned({
+    required int partnerId,
+    required int points,
+  }) =>
+      _log(eventBadgeEarned, {paramPartnerId: partnerId, paramPoints: points});
+
+  // ------------------------------------------------------------- Rewards
+  // Never log a claim code.
+
+  Future<void> logRewardsOpen({required bool isMember}) =>
+      _log(eventRewardsOpen, {paramMember: isMember ? 1 : 0});
+
+  /// The vouchers of a tier were opened, to choose one.
+  Future<void> logRewardTierOpen({required int rewardId}) =>
+      _log(eventRewardTierOpen, {paramRewardId: rewardId});
+
+  /// The details of a voucher were opened.
+  Future<void> logRewardItemView({
+    required int rewardId,
+    required int itemId,
+  }) =>
+      _log(eventRewardItemView,
+          {paramRewardId: rewardId, paramItemId: itemId});
+
+  /// The confirm sheet was opened.
+  Future<void> logRewardRedeemStart({
+    required int rewardId,
+    required int itemId,
+    required int points,
+  }) =>
+      _log(eventRewardRedeemStart, {
+        paramRewardId: rewardId,
+        paramItemId: itemId,
+        paramPoints: points,
+      });
+
+  Future<void> logRewardRedeemed({
+    required int rewardId,
+    required int itemId,
+    required int points,
+  }) =>
+      _log(eventRewardRedeemed, {
+        paramRewardId: rewardId,
+        paramItemId: itemId,
+        paramPoints: points,
+      });
+
+  /// [reason] is the server's (`sold_out`, `not_enough_points`, ...) or the
+  /// app's (`offline`, `error`).
+  Future<void> logRewardRedeemFailed({
+    required int rewardId,
+    required int itemId,
+    required String reason,
+  }) =>
+      _log(eventRewardRedeemFailed, {
+        paramRewardId: rewardId,
+        paramItemId: itemId,
+        paramReason: reason,
+      });
+
+  Future<void> logMyVouchersOpen() => _log(eventMyVouchersOpen, const {});
+
+  Future<void> logPointsHistoryOpen() => _log(eventPointsHistoryOpen, const {});
+
+  Future<void> logOfficeMapsOpen() => _log(eventOfficeMapsOpen, const {});
+
+  Future<void> logOfficeCall() => _log(eventOfficeCall, const {});
 
   // ------------------------------------------------------------- Screens
 

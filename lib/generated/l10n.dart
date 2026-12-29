@@ -7286,6 +7286,1921 @@ class S {
       args: [],
     );
   }
+
+  /// `+{points} pts`
+  String quizPoints(int points) {
+    return Intl.message(
+      '+$points pts',
+      name: 'quizPoints',
+      desc: 'Points for a quiz',
+      args: [points],
+    );
+  }
+
+  /// `Day {day} bonus +{points}`
+  String quizDayBonus(int day, int points) {
+    return Intl.message(
+      'Day $day bonus +$points',
+      name: 'quizDayBonus',
+      desc: 'Extra points on Day 3 and Day 7 of the weekly quiz',
+      args: [day, points],
+    );
+  }
+
+  /// `Play today's quiz`
+  String get quizPlay {
+    return Intl.message(
+      'Play today\'s quiz',
+      name: 'quizPlay',
+      desc: 'Home quiz card button: not started',
+      args: [],
+    );
+  }
+
+  /// `Continue`
+  String get quizContinue {
+    return Intl.message(
+      'Continue',
+      name: 'quizContinue',
+      desc: 'Home quiz card button: in progress',
+      args: [],
+    );
+  }
+
+  /// `Done for today ✓`
+  String get quizDone {
+    return Intl.message(
+      'Done for today ✓',
+      name: 'quizDone',
+      desc: 'Home quiz card button: completed',
+      args: [],
+    );
+  }
+
+  /// `Come back tomorrow for a new quiz.`
+  String get quizTomorrow {
+    return Intl.message(
+      'Come back tomorrow for a new quiz.',
+      name: 'quizTomorrow',
+      desc: 'Home quiz card: completed',
+      args: [],
+    );
+  }
+
+  /// `A new week starts tomorrow at Day 1.`
+  String get quizNewWeekTomorrow {
+    return Intl.message(
+      'A new week starts tomorrow at Day 1.',
+      name: 'quizNewWeekTomorrow',
+      desc: 'Home quiz card: completed on Sunday',
+      args: [],
+    );
+  }
+
+  /// `Play a 3-question {city} quiz every day and earn points. Sign in free to play.`
+  String quizGuestTeaser(String city) {
+    return Intl.message(
+      'Play a 3-question $city quiz every day and earn points. Sign in free to play.',
+      name: 'quizGuestTeaser',
+      desc: 'Guest Home quiz card',
+      args: [city],
+    );
+  }
+
+  /// `Couldn't load today's quiz. Check your connection and try again.`
+  String get quizLoadFailed {
+    return Intl.message(
+      'Couldn\'t load today\'s quiz. Check your connection and try again.',
+      name: 'quizLoadFailed',
+      desc: 'Error',
+      args: [],
+    );
+  }
+
+  /// `Today's quiz isn't ready yet. Please check back later.`
+  String get quizNotReady {
+    return Intl.message(
+      'Today\'s quiz isn\'t ready yet. Please check back later.',
+      name: 'quizNotReady',
+      desc: 'Not enough questions on the server',
+      args: [],
+    );
+  }
+
+  /// `Question {number} of {total}`
+  String quizStep(int number, int total) {
+    return Intl.message(
+      'Question $number of $total',
+      name: 'quizStep',
+      desc: 'Quiz: which question',
+      args: [number, total],
+    );
+  }
+
+  /// `Not quite — try again.`
+  String get quizTryAgain {
+    return Intl.message(
+      'Not quite — try again.',
+      name: 'quizTryAgain',
+      desc: 'Quiz: hint after a wrong answer',
+      args: [],
+    );
+  }
+
+  /// `Spot on!`
+  String get quizSpotOn {
+    return Intl.message(
+      'Spot on!',
+      name: 'quizSpotOn',
+      desc: 'Quiz: right answer, before the explanation',
+      args: [],
+    );
+  }
+
+  /// `Next question`
+  String get quizNext {
+    return Intl.message(
+      'Next question',
+      name: 'quizNext',
+      desc: 'Quiz button',
+      args: [],
+    );
+  }
+
+  /// `See result`
+  String get quizSeeResult {
+    return Intl.message(
+      'See result',
+      name: 'quizSeeResult',
+      desc: 'Quiz button after the last question',
+      args: [],
+    );
+  }
+
+  /// `Back to Home`
+  String get quizBackHome {
+    return Intl.message(
+      'Back to Home',
+      name: 'quizBackHome',
+      desc: 'Quiz result button',
+      args: [],
+    );
+  }
+
+  /// `Close quiz`
+  String get quizClose {
+    return Intl.message(
+      'Close quiz',
+      name: 'quizClose',
+      desc: 'Screen reader label of the X button',
+      args: [],
+    );
+  }
+
+  /// `Leave the quiz?`
+  String get quizLeaveTitle {
+    return Intl.message(
+      'Leave the quiz?',
+      name: 'quizLeaveTitle',
+      desc: 'Confirm dialog title',
+      args: [],
+    );
+  }
+
+  /// `You can continue later today.`
+  String get quizLeaveBody {
+    return Intl.message(
+      'You can continue later today.',
+      name: 'quizLeaveBody',
+      desc: 'Confirm dialog text',
+      args: [],
+    );
+  }
+
+  /// `Leave`
+  String get quizLeave {
+    return Intl.message(
+      'Leave',
+      name: 'quizLeave',
+      desc: 'Confirm dialog button',
+      args: [],
+    );
+  }
+
+  /// `Keep playing`
+  String get quizKeepPlaying {
+    return Intl.message(
+      'Keep playing',
+      name: 'quizKeepPlaying',
+      desc: 'Confirm dialog button',
+      args: [],
+    );
+  }
+
+  /// `{score} of {total} on the first try`
+  String quizFirstTry(int score, int total) {
+    return Intl.message(
+      '$score of $total on the first try',
+      name: 'quizFirstTry',
+      desc: 'Quiz result',
+      args: [score, total],
+    );
+  }
+
+  /// `Points earned`
+  String get quizPointsEarned {
+    return Intl.message(
+      'Points earned',
+      name: 'quizPointsEarned',
+      desc: 'Quiz result label',
+      args: [],
+    );
+  }
+
+  /// `Points balance`
+  String get quizPointsBalance {
+    return Intl.message(
+      'Points balance',
+      name: 'quizPointsBalance',
+      desc: 'Quiz result label',
+      args: [],
+    );
+  }
+
+  /// `{points} pts`
+  String quizBalanceValue(int points) {
+    return Intl.message(
+      '$points pts',
+      name: 'quizBalanceValue',
+      desc: 'Points balance',
+      args: [points],
+    );
+  }
+
+  /// `This week`
+  String get quizThisWeek {
+    return Intl.message(
+      'This week',
+      name: 'quizThisWeek',
+      desc: 'Quiz result: heading of the 7 days',
+      args: [],
+    );
+  }
+
+  /// `{days, plural, =1{Play 1 more day} other{Play {days} more days}} this week for +{points} at Day {day}`
+  String quizNextBonus(int days, int points, int day) {
+    return Intl.message(
+      '${Intl.plural(days, one: 'Play 1 more day', other: 'Play $days more days')} this week for +$points at Day $day',
+      name: 'quizNextBonus',
+      desc: 'Quiz result: next bonus',
+      args: [days, points, day],
+    );
+  }
+
+  /// `Couldn't load this week.`
+  String get quizWeekFailed {
+    return Intl.message(
+      'Couldn\'t load this week.',
+      name: 'quizWeekFailed',
+      desc: 'Quiz result error',
+      args: [],
+    );
+  }
+
+  /// `Wrong answer`
+  String get quizWrongAnswer {
+    return Intl.message(
+      'Wrong answer',
+      name: 'quizWrongAnswer',
+      desc: 'Screen reader: option state',
+      args: [],
+    );
+  }
+
+  /// `Correct answer`
+  String get quizCorrectAnswer {
+    return Intl.message(
+      'Correct answer',
+      name: 'quizCorrectAnswer',
+      desc: 'Screen reader: option state',
+      args: [],
+    );
+  }
+
+  /// `Played`
+  String get quizDayPlayed {
+    return Intl.message(
+      'Played',
+      name: 'quizDayPlayed',
+      desc: 'Screen reader: day state',
+      args: [],
+    );
+  }
+
+  /// `{city} Passport`
+  String passportTitle(String city) {
+    return Intl.message(
+      '$city Passport',
+      name: 'passportTitle',
+      desc: 'Passport header',
+      args: [city],
+    );
+  }
+
+  /// `{name}'s Passport`
+  String passportOf(String name) {
+    return Intl.message(
+      '$name\'s Passport',
+      name: 'passportOf',
+      desc: 'Passport header',
+      args: [name],
+    );
+  }
+
+  /// `Your Passport`
+  String get passportYours {
+    return Intl.message(
+      'Your Passport',
+      name: 'passportYours',
+      desc: 'Passport header when the name isn\'t known',
+      args: [],
+    );
+  }
+
+  /// `{points} pts`
+  String passportPoints(int points) {
+    return Intl.message(
+      '$points pts',
+      name: 'passportPoints',
+      desc: 'Points balance',
+      args: [points],
+    );
+  }
+
+  /// `{collected} of {total} {city} Stamps collected`
+  String passportProgress(int collected, int total, String city) {
+    return Intl.message(
+      '$collected of $total $city Stamps collected',
+      name: 'passportProgress',
+      desc: 'Passport header',
+      args: [collected, total, city],
+    );
+  }
+
+  /// `{percent}%`
+  String passportPercent(int percent) {
+    return Intl.message(
+      '$percent%',
+      name: 'passportPercent',
+      desc: 'Passport progress',
+      args: [percent],
+    );
+  }
+
+  /// `Stamps`
+  String get passportStamps {
+    return Intl.message(
+      'Stamps',
+      name: 'passportStamps',
+      desc: 'Passport section',
+      args: [],
+    );
+  }
+
+  /// `Locked`
+  String get passportLocked {
+    return Intl.message(
+      'Locked',
+      name: 'passportLocked',
+      desc: 'Stamp not collected',
+      args: [],
+    );
+  }
+
+  /// `Collected`
+  String get passportCollected {
+    return Intl.message(
+      'Collected',
+      name: 'passportCollected',
+      desc: 'Screen reader: stamp state',
+      args: [],
+    );
+  }
+
+  /// `Collected on {date}`
+  String passportCollectedOn(String date) {
+    return Intl.message(
+      'Collected on $date',
+      name: 'passportCollectedOn',
+      desc: 'Stamp detail',
+      args: [date],
+    );
+  }
+
+  /// `Check in`
+  String get passportCheckIn {
+    return Intl.message(
+      'Check in',
+      name: 'passportCheckIn',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Open in Google Maps`
+  String get passportOpenMaps {
+    return Intl.message(
+      'Open in Google Maps',
+      name: 'passportOpenMaps',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Sign in free to collect stamps and earn points`
+  String get passportGuestBanner {
+    return Intl.message(
+      'Sign in free to collect stamps and earn points',
+      name: 'passportGuestBanner',
+      desc: 'Guest banner',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load the Passport. Check your connection and try again.`
+  String get passportLoadFailed {
+    return Intl.message(
+      'Couldn\'t load the Passport. Check your connection and try again.',
+      name: 'passportLoadFailed',
+      desc: 'Error',
+      args: [],
+    );
+  }
+
+  /// `No stamps to collect yet. Please check back later.`
+  String get passportEmpty {
+    return Intl.message(
+      'No stamps to collect yet. Please check back later.',
+      name: 'passportEmpty',
+      desc: 'No places on the server',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing your last saved stamps.`
+  String get passportSaved {
+    return Intl.message(
+      'You\'re offline. Showing your last saved stamps.',
+      name: 'passportSaved',
+      desc: 'Offline notice',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing the last saved places.`
+  String get passportSavedGuest {
+    return Intl.message(
+      'You\'re offline. Showing the last saved places.',
+      name: 'passportSavedGuest',
+      desc: 'Offline notice for guests',
+      args: [],
+    );
+  }
+
+  /// `Passport Complete — All {total} {city} Stamps Inked!`
+  String passportCompleteTitle(int total, String city) {
+    return Intl.message(
+      'Passport Complete — All $total $city Stamps Inked!',
+      name: 'passportCompleteTitle',
+      desc: 'All stamps collected',
+      args: [total, city],
+    );
+  }
+
+  /// `All-stamps bonus: +{points} pts`
+  String passportCompleteBonus(int points) {
+    return Intl.message(
+      'All-stamps bonus: +$points pts',
+      name: 'passportCompleteBonus',
+      desc: 'All stamps collected',
+      args: [points],
+    );
+  }
+
+  /// `GPS Nearby · {distance}`
+  String passportGpsNearby(String distance) {
+    return Intl.message(
+      'GPS Nearby · $distance',
+      name: 'passportGpsNearby',
+      desc: 'Near card label',
+      args: [distance],
+    );
+  }
+
+  /// `You're near {place}`
+  String passportNear(String place) {
+    return Intl.message(
+      'You\'re near $place',
+      name: 'passportNear',
+      desc: 'Near card title',
+      args: [place],
+    );
+  }
+
+  /// `Nearest · {distance}`
+  String passportNearest(String distance) {
+    return Intl.message(
+      'Nearest · $distance',
+      name: 'passportNearest',
+      desc: 'Near card label',
+      args: [distance],
+    );
+  }
+
+  /// `{metres} m`
+  String passportMetres(int metres) {
+    return Intl.message(
+      '$metres m',
+      name: 'passportMetres',
+      desc: 'Distance',
+      args: [metres],
+    );
+  }
+
+  /// `{km} km`
+  String passportKilometres(String km) {
+    return Intl.message(
+      '$km km',
+      name: 'passportKilometres',
+      desc: 'Distance',
+      args: [km],
+    );
+  }
+
+  /// `Finding stamps and partners near you…`
+  String get passportLocating {
+    return Intl.message(
+      'Finding stamps and partners near you…',
+      name: 'passportLocating',
+      desc: 'Near card',
+      args: [],
+    );
+  }
+
+  /// `Update my location`
+  String get passportRefreshLocation {
+    return Intl.message(
+      'Update my location',
+      name: 'passportRefreshLocation',
+      desc: 'Button (icon)',
+      args: [],
+    );
+  }
+
+  /// `We use your location only while the Passport is open, to find stamps and partners near you and confirm check-ins.`
+  String get passportLocationWhy {
+    return Intl.message(
+      'We use your location only while the Passport is open, to find stamps and partners near you and confirm check-ins.',
+      name: 'passportLocationWhy',
+      desc: 'Shown before the system permission prompt',
+      args: [],
+    );
+  }
+
+  /// `Find stamps and partners near you`
+  String get passportLocationTitle {
+    return Intl.message(
+      'Find stamps and partners near you',
+      name: 'passportLocationTitle',
+      desc: 'Location card title',
+      args: [],
+    );
+  }
+
+  /// `Use my location`
+  String get passportUseLocation {
+    return Intl.message(
+      'Use my location',
+      name: 'passportUseLocation',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Without your location we can't confirm you're at a place, so you can't check in yet.`
+  String get passportLocationDenied {
+    return Intl.message(
+      'Without your location we can\'t confirm you\'re at a place, so you can\'t check in yet.',
+      name: 'passportLocationDenied',
+      desc: 'Location card',
+      args: [],
+    );
+  }
+
+  /// `Location is blocked for this app. Allow it in Settings to check in.`
+  String get passportLocationBlocked {
+    return Intl.message(
+      'Location is blocked for this app. Allow it in Settings to check in.',
+      name: 'passportLocationBlocked',
+      desc: 'Location card',
+      args: [],
+    );
+  }
+
+  /// `Open settings`
+  String get passportOpenSettings {
+    return Intl.message(
+      'Open settings',
+      name: 'passportOpenSettings',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Your phone's location is off. Turn it on to check in.`
+  String get passportLocationOff {
+    return Intl.message(
+      'Your phone\'s location is off. Turn it on to check in.',
+      name: 'passportLocationOff',
+      desc: 'Location card',
+      args: [],
+    );
+  }
+
+  /// `Turn on location`
+  String get passportTurnOnLocation {
+    return Intl.message(
+      'Turn on location',
+      name: 'passportTurnOnLocation',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `We couldn't find your location. Move to an open area and try again.`
+  String get passportNoFix {
+    return Intl.message(
+      'We couldn\'t find your location. Move to an open area and try again.',
+      name: 'passportNoFix',
+      desc: 'Location error',
+      args: [],
+    );
+  }
+
+  /// `You're {distance} away — get within {radius}`
+  String passportTooFar(String distance, String radius) {
+    return Intl.message(
+      'You\'re $distance away — get within $radius',
+      name: 'passportTooFar',
+      desc: 'Check-in error',
+      args: [distance, radius],
+    );
+  }
+
+  /// `Your location isn't accurate enough. Move to an open area and try again.`
+  String get passportInaccurate {
+    return Intl.message(
+      'Your location isn\'t accurate enough. Move to an open area and try again.',
+      name: 'passportInaccurate',
+      desc: 'Check-in error',
+      args: [],
+    );
+  }
+
+  /// `The app only has your approximate location. Turn on precise location in Settings to check in.`
+  String get passportApproximate {
+    return Intl.message(
+      'The app only has your approximate location. Turn on precise location in Settings to check in.',
+      name: 'passportApproximate',
+      desc: 'Check-in error',
+      args: [],
+    );
+  }
+
+  /// `Check-in doesn't work with a mock location. Turn off mock location apps and try again.`
+  String get passportMock {
+    return Intl.message(
+      'Check-in doesn\'t work with a mock location. Turn off mock location apps and try again.',
+      name: 'passportMock',
+      desc: 'Check-in error',
+      args: [],
+    );
+  }
+
+  /// `Too many check-in attempts. Please wait a few minutes and try again.`
+  String get passportRateLimited {
+    return Intl.message(
+      'Too many check-in attempts. Please wait a few minutes and try again.',
+      name: 'passportRateLimited',
+      desc: 'Check-in error',
+      args: [],
+    );
+  }
+
+  /// `This place isn't available for check-in right now.`
+  String get passportNotFound {
+    return Intl.message(
+      'This place isn\'t available for check-in right now.',
+      name: 'passportNotFound',
+      desc: 'Check-in error',
+      args: [],
+    );
+  }
+
+  /// `You already have this stamp.`
+  String get passportAlready {
+    return Intl.message(
+      'You already have this stamp.',
+      name: 'passportAlready',
+      desc: 'Check-in answer',
+      args: [],
+    );
+  }
+
+  /// `Check-in didn't work. Please try again.`
+  String get passportCheckInFailed {
+    return Intl.message(
+      'Check-in didn\'t work. Please try again.',
+      name: 'passportCheckInFailed',
+      desc: 'Check-in error',
+      args: [],
+    );
+  }
+
+  /// `{place} Inked!`
+  String passportInked(String place) {
+    return Intl.message(
+      '$place Inked!',
+      name: 'passportInked',
+      desc: 'Check-in success title',
+      args: [place],
+    );
+  }
+
+  /// `+{points} Passport points`
+  String passportEarnedPoints(int points) {
+    return Intl.message(
+      '+$points Passport points',
+      name: 'passportEarnedPoints',
+      desc: 'Check-in success: the bold part of passportEarned',
+      args: [points],
+    );
+  }
+
+  /// `You earned {points}.`
+  String passportEarned(String points) {
+    return Intl.message(
+      'You earned $points.',
+      name: 'passportEarned',
+      desc: 'Check-in success; points is passportEarnedPoints',
+      args: [points],
+    );
+  }
+
+  /// `{collected} of {total} stamps collected!`
+  String passportCollectedCount(int collected, int total) {
+    return Intl.message(
+      '$collected of $total stamps collected!',
+      name: 'passportCollectedCount',
+      desc: 'Check-in success',
+      args: [collected, total],
+    );
+  }
+
+  /// `STAMPED!`
+  String get passportStamped {
+    return Intl.message(
+      'STAMPED!',
+      name: 'passportStamped',
+      desc: 'Check-in success, inside the stamp',
+      args: [],
+    );
+  }
+
+  /// `New balance: {points} pts`
+  String passportNewBalance(int points) {
+    return Intl.message(
+      'New balance: $points pts',
+      name: 'passportNewBalance',
+      desc: 'Check-in success',
+      args: [points],
+    );
+  }
+
+  /// `Keep exploring`
+  String get passportKeepExploring {
+    return Intl.message(
+      'Keep exploring',
+      name: 'passportKeepExploring',
+      desc: 'Check-in success button',
+      args: [],
+    );
+  }
+
+  /// `Open-source licences`
+  String get settingsLicences {
+    return Intl.message(
+      'Open-source licences',
+      name: 'settingsLicences',
+      desc: 'Settings row: opens the list of open-source licences',
+      args: [],
+    );
+  }
+
+  /// `Badges`
+  String get passportBadges {
+    return Intl.message(
+      'Badges',
+      name: 'passportBadges',
+      desc: 'Passport section',
+      args: [],
+    );
+  }
+
+  /// `{collected} of {total} partner badges`
+  String passportBadgesProgress(int collected, int total) {
+    return Intl.message(
+      '$collected of $total partner badges',
+      name: 'passportBadgesProgress',
+      desc: 'Above the partner badges',
+      args: [collected, total],
+    );
+  }
+
+  /// `Sign in free to earn partner badges`
+  String get passportBadgesGuestBanner {
+    return Intl.message(
+      'Sign in free to earn partner badges',
+      name: 'passportBadgesGuestBanner',
+      desc: 'Badges, for guests',
+      args: [],
+    );
+  }
+
+  /// `No partners yet`
+  String get passportBadgesEmpty {
+    return Intl.message(
+      'No partners yet',
+      name: 'passportBadgesEmpty',
+      desc: 'Badges: empty list',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load the partners. Check your connection and try again.`
+  String get passportBadgesLoadFailed {
+    return Intl.message(
+      'Couldn\'t load the partners. Check your connection and try again.',
+      name: 'passportBadgesLoadFailed',
+      desc: 'Badges: error',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing your last saved badges.`
+  String get passportBadgesSaved {
+    return Intl.message(
+      'You\'re offline. Showing your last saved badges.',
+      name: 'passportBadgesSaved',
+      desc: 'Badges: offline, for members',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get passportBadgesAll {
+    return Intl.message(
+      'All',
+      name: 'passportBadgesAll',
+      desc: 'Badges: every category',
+      args: [],
+    );
+  }
+
+  /// `Stamp`
+  String get passportKindStamp {
+    return Intl.message(
+      'Stamp',
+      name: 'passportKindStamp',
+      desc: 'Label of a landmark in the You\'re near card',
+      args: [],
+    );
+  }
+
+  /// `Partner`
+  String get passportKindPartner {
+    return Intl.message(
+      'Partner',
+      name: 'passportKindPartner',
+      desc: 'Label of a partner in the You\'re near card',
+      args: [],
+    );
+  }
+
+  /// `Read our review`
+  String get passportReadReview {
+    return Intl.message(
+      'Read our review',
+      name: 'passportReadReview',
+      desc: 'Partner: opens the review in the browser',
+      args: [],
+    );
+  }
+
+  /// `Check-in here needs a QR code, which the app can't scan yet.`
+  String get passportQrOnly {
+    return Intl.message(
+      'Check-in here needs a QR code, which the app can\'t scan yet.',
+      name: 'passportQrOnly',
+      desc: 'Partner without check-in by location',
+      args: [],
+    );
+  }
+
+  /// `You already have this badge.`
+  String get passportAlreadyEarned {
+    return Intl.message(
+      'You already have this badge.',
+      name: 'passportAlreadyEarned',
+      desc: 'Check-in: the member had this badge',
+      args: [],
+    );
+  }
+
+  /// `Badge earned · +{points} pts`
+  String passportBadgeEarned(int points) {
+    return Intl.message(
+      'Badge earned · +$points pts',
+      name: 'passportBadgeEarned',
+      desc: 'Partner check-in success',
+      args: [points],
+    );
+  }
+
+  /// `Rewards`
+  String get rewardsTitle {
+    return Intl.message(
+      'Rewards',
+      name: 'rewardsTitle',
+      desc: 'Passport section',
+      args: [],
+    );
+  }
+
+  /// `My vouchers`
+  String get rewardsMyVouchers {
+    return Intl.message(
+      'My vouchers',
+      name: 'rewardsMyVouchers',
+      desc: 'Button and page title',
+      args: [],
+    );
+  }
+
+  /// `Points balance`
+  String get rewardsBalance {
+    return Intl.message(
+      'Points balance',
+      name: 'rewardsBalance',
+      desc: 'Rewards balance card',
+      args: [],
+    );
+  }
+
+  /// `Points history`
+  String get rewardsPointsHistory {
+    return Intl.message(
+      'Points history',
+      name: 'rewardsPointsHistory',
+      desc: 'Button and page title',
+      args: [],
+    );
+  }
+
+  /// `{points} pts`
+  String rewardsPoints(int points) {
+    return Intl.message(
+      '$points pts',
+      name: 'rewardsPoints',
+      desc: 'A number of points',
+      args: [points],
+    );
+  }
+
+  /// `{balance} / {cost} pts`
+  String rewardsRing(int balance, int cost) {
+    return Intl.message(
+      '$balance / $cost pts',
+      name: 'rewardsRing',
+      desc: 'Points the member has, of what the reward costs',
+      args: [balance, cost],
+    );
+  }
+
+  /// `Ready to claim!`
+  String get rewardsReady {
+    return Intl.message(
+      'Ready to claim!',
+      name: 'rewardsReady',
+      desc: 'Reward tier: the member has enough points',
+      args: [],
+    );
+  }
+
+  /// `Mystery Voucher`
+  String get rewardsMysteryVoucher {
+    return Intl.message(
+      'Mystery Voucher',
+      name: 'rewardsMysteryVoucher',
+      desc: 'A reward',
+      args: [],
+    );
+  }
+
+  /// `worth {value}`
+  String rewardsWorth(Object value) {
+    return Intl.message(
+      'worth $value',
+      name: 'rewardsWorth',
+      desc: 'What the mystery voucher is worth, e.g. RM100',
+      args: [value],
+    );
+  }
+
+  /// `Only {count} left`
+  String rewardsOnlyLeft(int count) {
+    return Intl.message(
+      'Only $count left',
+      name: 'rewardsOnlyLeft',
+      desc: 'Tag on a reward that is nearly gone',
+      args: [count],
+    );
+  }
+
+  /// `What's inside? Find out when you claim it.`
+  String get rewardsInside {
+    return Intl.message(
+      'What\'s inside? Find out when you claim it.',
+      name: 'rewardsInside',
+      desc: 'Mystery voucher',
+      args: [],
+    );
+  }
+
+  /// `Limited quantity · Collect at the {appName} office · T&C apply`
+  String rewardsSmallPrint(Object appName) {
+    return Intl.message(
+      'Limited quantity · Collect at the $appName office · T&C apply',
+      name: 'rewardsSmallPrint',
+      desc: 'Under the redeem button',
+      args: [appName],
+    );
+  }
+
+  /// `View T&C`
+  String get rewardsViewTerms {
+    return Intl.message(
+      'View T&C',
+      name: 'rewardsViewTerms',
+      desc: 'Link',
+      args: [],
+    );
+  }
+
+  /// `Rewards T&C`
+  String get rewardsTermsTitle {
+    return Intl.message(
+      'Rewards T&C',
+      name: 'rewardsTermsTitle',
+      desc: 'Sheet title',
+      args: [],
+    );
+  }
+
+  /// `The T&C can't be shown right now. Please ask our office before you redeem.`
+  String get rewardsTermsMissing {
+    return Intl.message(
+      'The T&C can\'t be shown right now. Please ask our office before you redeem.',
+      name: 'rewardsTermsMissing',
+      desc: 'The server sent no T&C',
+      args: [],
+    );
+  }
+
+  /// `Got it`
+  String get rewardsGotIt {
+    return Intl.message(
+      'Got it',
+      name: 'rewardsGotIt',
+      desc: 'Closes the T&C',
+      args: [],
+    );
+  }
+
+  /// `{points} more pts to go`
+  String rewardsPointsToGo(int points) {
+    return Intl.message(
+      '$points more pts to go',
+      name: 'rewardsPointsToGo',
+      desc: 'Disabled redeem button',
+      args: [points],
+    );
+  }
+
+  /// `Sold out`
+  String get rewardsSoldOut {
+    return Intl.message(
+      'Sold out',
+      name: 'rewardsSoldOut',
+      desc: 'Disabled redeem button',
+      args: [],
+    );
+  }
+
+  /// `Sorry, this voucher has just run out. No points were taken.`
+  String get rewardsJustSoldOut {
+    return Intl.message(
+      'Sorry, this voucher has just run out. No points were taken.',
+      name: 'rewardsJustSoldOut',
+      desc: 'Redeem error',
+      args: [],
+    );
+  }
+
+  /// `Redeem now`
+  String get rewardsRedeemNow {
+    return Intl.message(
+      'Redeem now',
+      name: 'rewardsRedeemNow',
+      desc: 'Opens the vouchers of a tier',
+      args: [],
+    );
+  }
+
+  /// `Vouchers coming soon`
+  String get rewardsNoItems {
+    return Intl.message(
+      'Vouchers coming soon',
+      name: 'rewardsNoItems',
+      desc: 'Tier without vouchers yet',
+      args: [],
+    );
+  }
+
+  /// `All claimed — more coming soon`
+  String get rewardsAllClaimed {
+    return Intl.message(
+      'All claimed — more coming soon',
+      name: 'rewardsAllClaimed',
+      desc: 'Tier with every voucher claimed',
+      args: [],
+    );
+  }
+
+  /// `Choose your {value} voucher`
+  String rewardsChooseTitle(Object value) {
+    return Intl.message(
+      'Choose your $value voucher',
+      name: 'rewardsChooseTitle',
+      desc: 'Page title, e.g. RM100',
+      args: [value],
+    );
+  }
+
+  /// `Choose your voucher`
+  String get rewardsChooseTitlePlain {
+    return Intl.message(
+      'Choose your voucher',
+      name: 'rewardsChooseTitlePlain',
+      desc: 'Page title when the value isn\'t known',
+      args: [],
+    );
+  }
+
+  /// `{points} pts will be used`
+  String rewardsWillUse(int points) {
+    return Intl.message(
+      '$points pts will be used',
+      name: 'rewardsWillUse',
+      desc: 'Choose a voucher',
+      args: [points],
+    );
+  }
+
+  /// `Choose`
+  String get rewardsChoose {
+    return Intl.message(
+      'Choose',
+      name: 'rewardsChoose',
+      desc: 'Button on a voucher',
+      args: [],
+    );
+  }
+
+  /// `Use {points} pts for {voucher} at {partner}?`
+  String rewardsConfirmUse(int points, Object voucher, Object partner) {
+    return Intl.message(
+      'Use $points pts for $voucher at $partner?',
+      name: 'rewardsConfirmUse',
+      desc: 'Confirm sheet',
+      args: [points, voucher, partner],
+    );
+  }
+
+  /// `Couldn't load the vouchers. Check your connection and try again.`
+  String get rewardsItemsFailed {
+    return Intl.message(
+      'Couldn\'t load the vouchers. Check your connection and try again.',
+      name: 'rewardsItemsFailed',
+      desc: 'Choose a voucher: error',
+      args: [],
+    );
+  }
+
+  /// `We didn't get an answer for “{voucher}”. It may already be yours: check My vouchers before you choose another one.`
+  String rewardsUnanswered(Object voucher) {
+    return Intl.message(
+      'We didn\'t get an answer for “$voucher”. It may already be yours: check My vouchers before you choose another one.',
+      name: 'rewardsUnanswered',
+      desc: 'Choose a voucher, after a lost connection',
+      args: [voucher],
+    );
+  }
+
+  /// `Sign in to redeem`
+  String get rewardsSignInToRedeem {
+    return Intl.message(
+      'Sign in to redeem',
+      name: 'rewardsSignInToRedeem',
+      desc: 'Guest button',
+      args: [],
+    );
+  }
+
+  /// `Go online to redeem`
+  String get rewardsGoOnline {
+    return Intl.message(
+      'Go online to redeem',
+      name: 'rewardsGoOnline',
+      desc: 'Disabled redeem button without a connection',
+      args: [],
+    );
+  }
+
+  /// `Mystery reward`
+  String get rewardsTeaser {
+    return Intl.message(
+      'Mystery reward',
+      name: 'rewardsTeaser',
+      desc: 'Teaser card',
+      args: [],
+    );
+  }
+
+  /// `Revealing soon`
+  String get rewardsRevealingSoon {
+    return Intl.message(
+      'Revealing soon',
+      name: 'rewardsRevealingSoon',
+      desc: 'Teaser card',
+      args: [],
+    );
+  }
+
+  /// `Rewards are coming soon — keep collecting points`
+  String get rewardsEmpty {
+    return Intl.message(
+      'Rewards are coming soon — keep collecting points',
+      name: 'rewardsEmpty',
+      desc: 'No rewards',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load the rewards. Check your connection and try again.`
+  String get rewardsLoadFailed {
+    return Intl.message(
+      'Couldn\'t load the rewards. Check your connection and try again.',
+      name: 'rewardsLoadFailed',
+      desc: 'Rewards error',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing the last saved rewards.`
+  String get rewardsSaved {
+    return Intl.message(
+      'You\'re offline. Showing the last saved rewards.',
+      name: 'rewardsSaved',
+      desc: 'Offline note',
+      args: [],
+    );
+  }
+
+  /// `How to earn points`
+  String get rewardsHowToEarn {
+    return Intl.message(
+      'How to earn points',
+      name: 'rewardsHowToEarn',
+      desc: 'Rewards section',
+      args: [],
+    );
+  }
+
+  /// `Daily quiz`
+  String get rewardsEarnQuiz {
+    return Intl.message(
+      'Daily quiz',
+      name: 'rewardsEarnQuiz',
+      desc: 'How to earn points',
+      args: [],
+    );
+  }
+
+  /// `{city} stamps`
+  String rewardsEarnStamps(Object city) {
+    return Intl.message(
+      '$city stamps',
+      name: 'rewardsEarnStamps',
+      desc: 'How to earn points',
+      args: [city],
+    );
+  }
+
+  /// `Partner badges`
+  String get rewardsEarnBadges {
+    return Intl.message(
+      'Partner badges',
+      name: 'rewardsEarnBadges',
+      desc: 'How to earn points',
+      args: [],
+    );
+  }
+
+  /// `Redeem {title} for {points} pts?`
+  String rewardsConfirmTitle(Object title, int points) {
+    return Intl.message(
+      'Redeem $title for $points pts?',
+      name: 'rewardsConfirmTitle',
+      desc: 'Confirm sheet',
+      args: [title, points],
+    );
+  }
+
+  /// `You'll collect it at our office.`
+  String get rewardsConfirmBody {
+    return Intl.message(
+      'You\'ll collect it at our office.',
+      name: 'rewardsConfirmBody',
+      desc: 'Confirm sheet',
+      args: [],
+    );
+  }
+
+  /// `I agree to the T&C`
+  String get rewardsAgree {
+    return Intl.message(
+      'I agree to the T&C',
+      name: 'rewardsAgree',
+      desc: 'Required checkbox',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get rewardsCancel {
+    return Intl.message(
+      'Cancel',
+      name: 'rewardsCancel',
+      desc: 'Confirm sheet',
+      args: [],
+    );
+  }
+
+  /// `Redeem`
+  String get rewardsRedeem {
+    return Intl.message(
+      'Redeem',
+      name: 'rewardsRedeem',
+      desc: 'Confirm sheet',
+      args: [],
+    );
+  }
+
+  /// `You need {points} more pts to redeem this.`
+  String rewardsNotEnough(int points) {
+    return Intl.message(
+      'You need $points more pts to redeem this.',
+      name: 'rewardsNotEnough',
+      desc: 'Redeem error',
+      args: [points],
+    );
+  }
+
+  /// `You don't have enough points for this voucher.`
+  String get rewardsNotEnoughPlain {
+    return Intl.message(
+      'You don\'t have enough points for this voucher.',
+      name: 'rewardsNotEnoughPlain',
+      desc: 'Redeem error',
+      args: [],
+    );
+  }
+
+  /// `Please agree to the T&C first.`
+  String get rewardsTermsNeeded {
+    return Intl.message(
+      'Please agree to the T&C first.',
+      name: 'rewardsTermsNeeded',
+      desc: 'Redeem error',
+      args: [],
+    );
+  }
+
+  /// `This voucher isn't available any more.`
+  String get rewardsUnavailable {
+    return Intl.message(
+      'This voucher isn\'t available any more.',
+      name: 'rewardsUnavailable',
+      desc: 'Redeem error',
+      args: [],
+    );
+  }
+
+  /// `We didn't get an answer. Check your connection and try again — you won't be charged twice.`
+  String get rewardsNoAnswer {
+    return Intl.message(
+      'We didn\'t get an answer. Check your connection and try again — you won\'t be charged twice.',
+      name: 'rewardsNoAnswer',
+      desc: 'Redeem error',
+      args: [],
+    );
+  }
+
+  /// `That didn't work. Please try again.`
+  String get rewardsRedeemFailed {
+    return Intl.message(
+      'That didn\'t work. Please try again.',
+      name: 'rewardsRedeemFailed',
+      desc: 'Redeem error',
+      args: [],
+    );
+  }
+
+  /// `Replay`
+  String get rewardsReplay {
+    return Intl.message(
+      'Replay',
+      name: 'rewardsReplay',
+      desc: 'Plays the gift box animation again',
+      args: [],
+    );
+  }
+
+  /// `Skip animation`
+  String get rewardsSkip {
+    return Intl.message(
+      'Skip animation',
+      name: 'rewardsSkip',
+      desc: 'Screen reader label',
+      args: [],
+    );
+  }
+
+  /// `Your voucher`
+  String get rewardsYourVoucher {
+    return Intl.message(
+      'Your voucher',
+      name: 'rewardsYourVoucher',
+      desc: 'Page title after redeeming a reward',
+      args: [],
+    );
+  }
+
+  /// `Voucher redeemed`
+  String get rewardsRedeemed {
+    return Intl.message(
+      'Voucher redeemed',
+      name: 'rewardsRedeemed',
+      desc: 'After redeeming a reward that was no mystery',
+      args: [],
+    );
+  }
+
+  /// `Your voucher is reserved!`
+  String get rewardsReserved {
+    return Intl.message(
+      'Your voucher is reserved!',
+      name: 'rewardsReserved',
+      desc: 'Reveal screen',
+      args: [],
+    );
+  }
+
+  /// `−{points} pts`
+  String rewardsSpent(int points) {
+    return Intl.message(
+      '−$points pts',
+      name: 'rewardsSpent',
+      desc: 'Points taken for the voucher',
+      args: [points],
+    );
+  }
+
+  /// `−{points} pts · New balance {balance} pts`
+  String rewardsSpentBalance(int points, int balance) {
+    return Intl.message(
+      '−$points pts · New balance $balance pts',
+      name: 'rewardsSpentBalance',
+      desc: 'Points taken for the voucher',
+      args: [points, balance],
+    );
+  }
+
+  /// `How to use`
+  String get rewardsHowToUse {
+    return Intl.message(
+      'How to use',
+      name: 'rewardsHowToUse',
+      desc: 'Voucher card',
+      args: [],
+    );
+  }
+
+  /// `Use at the partner until {date}`
+  String rewardsPartnerUntil(Object date) {
+    return Intl.message(
+      'Use at the partner until $date',
+      name: 'rewardsPartnerUntil',
+      desc: 'How long the partner takes the voucher',
+      args: [date],
+    );
+  }
+
+  /// `Collect it at our office`
+  String get rewardsCollectTitle {
+    return Intl.message(
+      'Collect it at our office',
+      name: 'rewardsCollectTitle',
+      desc: 'Section title',
+      args: [],
+    );
+  }
+
+  /// `Claim code`
+  String get rewardsClaimCode {
+    return Intl.message(
+      'Claim code',
+      name: 'rewardsClaimCode',
+      desc: 'Label',
+      args: [],
+    );
+  }
+
+  /// `Copy claim code`
+  String get rewardsCopyCode {
+    return Intl.message(
+      'Copy claim code',
+      name: 'rewardsCopyCode',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Claim code copied`
+  String get rewardsCodeCopied {
+    return Intl.message(
+      'Claim code copied',
+      name: 'rewardsCodeCopied',
+      desc: 'Snackbar',
+      args: [],
+    );
+  }
+
+  /// `Collect at our office by {date}`
+  String rewardsCollectBy(Object date) {
+    return Intl.message(
+      'Collect at our office by $date',
+      name: 'rewardsCollectBy',
+      desc: 'Last day to collect the voucher',
+      args: [date],
+    );
+  }
+
+  /// `Collect by {date}`
+  String rewardsCollectByShort(Object date) {
+    return Intl.message(
+      'Collect by $date',
+      name: 'rewardsCollectByShort',
+      desc: 'Last day to collect the voucher, My vouchers',
+      args: [date],
+    );
+  }
+
+  /// `Bring this claim code and your IC/passport.`
+  String get rewardsBringId {
+    return Intl.message(
+      'Bring this claim code and your IC/passport.',
+      name: 'rewardsBringId',
+      desc: 'How to collect',
+      args: [],
+    );
+  }
+
+  /// `Mon – Fri · {hours}`
+  String rewardsHoursWeekday(Object hours) {
+    return Intl.message(
+      'Mon – Fri · $hours',
+      name: 'rewardsHoursWeekday',
+      desc: 'Office hours',
+      args: [hours],
+    );
+  }
+
+  /// `Sat · {hours}`
+  String rewardsHoursSaturday(Object hours) {
+    return Intl.message(
+      'Sat · $hours',
+      name: 'rewardsHoursSaturday',
+      desc: 'Office hours',
+      args: [hours],
+    );
+  }
+
+  /// `Sun · {hours}`
+  String rewardsHoursSunday(Object hours) {
+    return Intl.message(
+      'Sun · $hours',
+      name: 'rewardsHoursSunday',
+      desc: 'Office hours',
+      args: [hours],
+    );
+  }
+
+  /// `Call us`
+  String get rewardsCallUs {
+    return Intl.message(
+      'Call us',
+      name: 'rewardsCallUs',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `The office details can't be shown right now.`
+  String get rewardsOfficeMissing {
+    return Intl.message(
+      'The office details can\'t be shown right now.',
+      name: 'rewardsOfficeMissing',
+      desc: 'The server sent no office details',
+      args: [],
+    );
+  }
+
+  /// `View in My vouchers`
+  String get rewardsViewVouchers {
+    return Intl.message(
+      'View in My vouchers',
+      name: 'rewardsViewVouchers',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get rewardsDone {
+    return Intl.message('Done', name: 'rewardsDone', desc: 'Button', args: []);
+  }
+
+  /// `Office details`
+  String get rewardsOfficeDetails {
+    return Intl.message(
+      'Office details',
+      name: 'rewardsOfficeDetails',
+      desc: 'Button',
+      args: [],
+    );
+  }
+
+  /// `Reserved`
+  String get rewardsStatusReserved {
+    return Intl.message(
+      'Reserved',
+      name: 'rewardsStatusReserved',
+      desc: 'Voucher status',
+      args: [],
+    );
+  }
+
+  /// `Collected`
+  String get rewardsStatusCollected {
+    return Intl.message(
+      'Collected',
+      name: 'rewardsStatusCollected',
+      desc: 'Voucher status',
+      args: [],
+    );
+  }
+
+  /// `Expired`
+  String get rewardsStatusExpired {
+    return Intl.message(
+      'Expired',
+      name: 'rewardsStatusExpired',
+      desc: 'Voucher status',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get rewardsStatusCancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'rewardsStatusCancelled',
+      desc: 'Voucher status',
+      args: [],
+    );
+  }
+
+  /// `Collected {date}`
+  String rewardsCollectedOn(Object date) {
+    return Intl.message(
+      'Collected $date',
+      name: 'rewardsCollectedOn',
+      desc: 'My vouchers',
+      args: [date],
+    );
+  }
+
+  /// `Not collected by {date}`
+  String rewardsNotCollected(Object date) {
+    return Intl.message(
+      'Not collected by $date',
+      name: 'rewardsNotCollected',
+      desc: 'My vouchers: the time to collect it is over',
+      args: [date],
+    );
+  }
+
+  /// `Cancelled — points refunded`
+  String get rewardsCancelledRefunded {
+    return Intl.message(
+      'Cancelled — points refunded',
+      name: 'rewardsCancelledRefunded',
+      desc: 'My vouchers',
+      args: [],
+    );
+  }
+
+  /// `No vouchers yet. Redeem your points for a reward and it will show here.`
+  String get rewardsVouchersEmpty {
+    return Intl.message(
+      'No vouchers yet. Redeem your points for a reward and it will show here.',
+      name: 'rewardsVouchersEmpty',
+      desc: 'My vouchers',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load your vouchers. Check your connection and try again.`
+  String get rewardsVouchersFailed {
+    return Intl.message(
+      'Couldn\'t load your vouchers. Check your connection and try again.',
+      name: 'rewardsVouchersFailed',
+      desc: 'My vouchers error',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing your last saved vouchers.`
+  String get rewardsVouchersSaved {
+    return Intl.message(
+      'You\'re offline. Showing your last saved vouchers.',
+      name: 'rewardsVouchersSaved',
+      desc: 'My vouchers',
+      args: [],
+    );
+  }
+
+  /// `No points yet. Play the daily quiz or check in to earn some.`
+  String get rewardsHistoryEmpty {
+    return Intl.message(
+      'No points yet. Play the daily quiz or check in to earn some.',
+      name: 'rewardsHistoryEmpty',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load your points history. Check your connection and try again.`
+  String get rewardsHistoryFailed {
+    return Intl.message(
+      'Couldn\'t load your points history. Check your connection and try again.',
+      name: 'rewardsHistoryFailed',
+      desc: 'Points history error',
+      args: [],
+    );
+  }
+
+  /// `You're offline. Showing your last saved points history.`
+  String get rewardsHistorySaved {
+    return Intl.message(
+      'You\'re offline. Showing your last saved points history.',
+      name: 'rewardsHistorySaved',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Show more`
+  String get rewardsHistoryMore {
+    return Intl.message(
+      'Show more',
+      name: 'rewardsHistoryMore',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Daily quiz`
+  String get rewardsSourceQuiz {
+    return Intl.message(
+      'Daily quiz',
+      name: 'rewardsSourceQuiz',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Quiz streak bonus`
+  String get rewardsSourceQuizBonus {
+    return Intl.message(
+      'Quiz streak bonus',
+      name: 'rewardsSourceQuizBonus',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `{city} stamp`
+  String rewardsSourceStamp(Object city) {
+    return Intl.message(
+      '$city stamp',
+      name: 'rewardsSourceStamp',
+      desc: 'Points history',
+      args: [city],
+    );
+  }
+
+  /// `All-stamps bonus`
+  String get rewardsSourceStampBonus {
+    return Intl.message(
+      'All-stamps bonus',
+      name: 'rewardsSourceStampBonus',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Partner badge`
+  String get rewardsSourceBadge {
+    return Intl.message(
+      'Partner badge',
+      name: 'rewardsSourceBadge',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Reward redeemed`
+  String get rewardsSourceRedeem {
+    return Intl.message(
+      'Reward redeemed',
+      name: 'rewardsSourceRedeem',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Reward refund`
+  String get rewardsSourceRefund {
+    return Intl.message(
+      'Reward refund',
+      name: 'rewardsSourceRefund',
+      desc: 'Points history',
+      args: [],
+    );
+  }
+
+  /// `Points`
+  String get rewardsSourceOther {
+    return Intl.message(
+      'Points',
+      name: 'rewardsSourceOther',
+      desc: 'Points history: anything else',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

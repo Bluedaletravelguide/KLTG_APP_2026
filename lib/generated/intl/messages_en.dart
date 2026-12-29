@@ -86,46 +86,161 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m28(index, total) => "Slide ${index} of ${total}";
 
-  static String m29(day) => "Added to ${day}";
+  static String m29(points) => "Badge earned · +${points} pts";
 
-  static String m30(day) => "Already in ${day}";
+  static String m30(collected, total) =>
+      "${collected} of ${total} partner badges";
 
-  static String m31(count) =>
+  static String m31(collected, total) =>
+      "${collected} of ${total} stamps collected!";
+
+  static String m32(date) => "Collected on ${date}";
+
+  static String m33(points) => "All-stamps bonus: +${points} pts";
+
+  static String m34(total, city) =>
+      "Passport Complete — All ${total} ${city} Stamps Inked!";
+
+  static String m35(points) => "You earned ${points}.";
+
+  static String m36(points) => "+${points} Passport points";
+
+  static String m37(distance) => "GPS Nearby · ${distance}";
+
+  static String m38(place) => "${place} Inked!";
+
+  static String m39(km) => "${km} km";
+
+  static String m40(metres) => "${metres} m";
+
+  static String m41(place) => "You\'re near ${place}";
+
+  static String m42(distance) => "Nearest · ${distance}";
+
+  static String m43(points) => "New balance: ${points} pts";
+
+  static String m44(name) => "${name}\'s Passport";
+
+  static String m45(percent) => "${percent}%";
+
+  static String m46(points) => "${points} pts";
+
+  static String m47(collected, total, city) =>
+      "${collected} of ${total} ${city} Stamps collected";
+
+  static String m48(city) => "${city} Passport";
+
+  static String m49(distance, radius) =>
+      "You\'re ${distance} away — get within ${radius}";
+
+  static String m50(day) => "Added to ${day}";
+
+  static String m51(day) => "Already in ${day}";
+
+  static String m52(count) =>
       "${Intl.plural(count, zero: 'No places yet', one: '1 place', other: '${count} places')}";
 
-  static String m32(current, total) => "Photo ${current} of ${total}";
+  static String m53(current, total) => "Photo ${current} of ${total}";
 
-  static String m33(points, stamps) => "${points} pts · ${stamps} Stamps";
+  static String m54(points, stamps) => "${points} pts · ${stamps} Stamps";
 
-  static String m34(count) => "Saved (${count})";
+  static String m55(count) => "Saved (${count})";
 
-  static String m35(count) => "Saved places (${count})";
+  static String m56(count) => "Saved places (${count})";
 
-  static String m36(method) =>
+  static String m57(method) =>
       "${Intl.select(method, {'google': 'Signed in with Google', 'apple': 'Signed in with Apple', 'other': 'Signed in with email'})}";
 
-  static String m37(city) => "Begin your ${city} journey";
+  static String m58(points) => "${points} pts";
 
-  static String m38(city) => "The Ultimate ${city} Companion";
+  static String m59(day, points) => "Day ${day} bonus +${points}";
 
-  static String m39(day) => "Estimated ${day} total";
+  static String m60(score, total) => "${score} of ${total} on the first try";
 
-  static String m40(day) => "Moved to ${day}";
+  static String m61(city) =>
+      "Play a 3-question ${city} quiz every day and earn points. Sign in free to play.";
 
-  static String m41(day) => "On your trip plan: ${day}";
+  static String m62(days, points, day) =>
+      "${Intl.plural(days, one: 'Play 1 more day', other: 'Play ${days} more days')} this week for +${points} at Day ${day}";
 
-  static String m42(time) => "Reminder ${time}";
+  static String m63(points) => "+${points} pts";
 
-  static String m43(time) => "Reminder set for ${time}";
+  static String m64(number, total) => "Question ${number} of ${total}";
 
-  static String m44(day) => "Remove ${day}";
+  static String m65(value) => "Choose your ${value} voucher";
 
-  static String m45(count) =>
+  static String m66(date) => "Collect at our office by ${date}";
+
+  static String m67(date) => "Collect by ${date}";
+
+  static String m68(date) => "Collected ${date}";
+
+  static String m69(title, points) => "Redeem ${title} for ${points} pts?";
+
+  static String m70(points, voucher, partner) =>
+      "Use ${points} pts for ${voucher} at ${partner}?";
+
+  static String m71(city) => "${city} stamps";
+
+  static String m72(hours) => "Sat · ${hours}";
+
+  static String m73(hours) => "Sun · ${hours}";
+
+  static String m74(hours) => "Mon – Fri · ${hours}";
+
+  static String m75(date) => "Not collected by ${date}";
+
+  static String m76(points) => "You need ${points} more pts to redeem this.";
+
+  static String m77(count) => "Only ${count} left";
+
+  static String m78(date) => "Use at the partner until ${date}";
+
+  static String m79(points) => "${points} pts";
+
+  static String m80(points) => "${points} more pts to go";
+
+  static String m81(balance, cost) => "${balance} / ${cost} pts";
+
+  static String m82(appName) =>
+      "Limited quantity · Collect at the ${appName} office · T&C apply";
+
+  static String m83(city) => "${city} stamp";
+
+  static String m84(points) => "−${points} pts";
+
+  static String m85(points, balance) =>
+      "−${points} pts · New balance ${balance} pts";
+
+  static String m86(voucher) =>
+      "We didn\'t get an answer for “${voucher}”. It may already be yours: check My vouchers before you choose another one.";
+
+  static String m87(points) => "${points} pts will be used";
+
+  static String m88(value) => "worth ${value}";
+
+  static String m89(city) => "Begin your ${city} journey";
+
+  static String m90(city) => "The Ultimate ${city} Companion";
+
+  static String m91(day) => "Estimated ${day} total";
+
+  static String m92(day) => "Moved to ${day}";
+
+  static String m93(day) => "On your trip plan: ${day}";
+
+  static String m94(time) => "Reminder ${time}";
+
+  static String m95(time) => "Reminder set for ${time}";
+
+  static String m96(day) => "Remove ${day}";
+
+  static String m97(count) =>
       "${Intl.plural(count, zero: 'This day has no places.', one: 'This removes 1 place from your trip.', other: 'This removes ${count} places from your trip.')}";
 
-  static String m46(title) => "Removed ${title}";
+  static String m98(title) => "Removed ${title}";
 
-  static String m47(amount) => "Trip total ${amount}";
+  static String m99(amount) => "Trip total ${amount}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1152,6 +1267,133 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bukit Panorama is a hill in Sungai Lembing, 45 kilometres northwest of Kuantan. Standing at 271 metres tall, there is just one path up the slope. Start at the bottom of the stairwell and work your way up. The trail\'s key feature is a stairwell with railings; only a few short stretches are without the stairwell. When you hit the top of the hill, you will be able to see a panoramic view of the surrounding city. The visitor will usually take 30 to 45 minutes to walk up Bukit Panorama.",
     ),
     "parks": MessageLookupByLibrary.simpleMessage("Parks"),
+    "passportAlready": MessageLookupByLibrary.simpleMessage(
+      "You already have this stamp.",
+    ),
+    "passportAlreadyEarned": MessageLookupByLibrary.simpleMessage(
+      "You already have this badge.",
+    ),
+    "passportApproximate": MessageLookupByLibrary.simpleMessage(
+      "The app only has your approximate location. Turn on precise location in Settings to check in.",
+    ),
+    "passportBadgeEarned": m29,
+    "passportBadges": MessageLookupByLibrary.simpleMessage("Badges"),
+    "passportBadgesAll": MessageLookupByLibrary.simpleMessage("All"),
+    "passportBadgesEmpty": MessageLookupByLibrary.simpleMessage(
+      "No partners yet",
+    ),
+    "passportBadgesGuestBanner": MessageLookupByLibrary.simpleMessage(
+      "Sign in free to earn partner badges",
+    ),
+    "passportBadgesLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load the partners. Check your connection and try again.",
+    ),
+    "passportBadgesProgress": m30,
+    "passportBadgesSaved": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing your last saved badges.",
+    ),
+    "passportCheckIn": MessageLookupByLibrary.simpleMessage("Check in"),
+    "passportCheckInFailed": MessageLookupByLibrary.simpleMessage(
+      "Check-in didn\'t work. Please try again.",
+    ),
+    "passportCollected": MessageLookupByLibrary.simpleMessage("Collected"),
+    "passportCollectedCount": m31,
+    "passportCollectedOn": m32,
+    "passportCompleteBonus": m33,
+    "passportCompleteTitle": m34,
+    "passportEarned": m35,
+    "passportEarnedPoints": m36,
+    "passportEmpty": MessageLookupByLibrary.simpleMessage(
+      "No stamps to collect yet. Please check back later.",
+    ),
+    "passportGpsNearby": m37,
+    "passportGuestBanner": MessageLookupByLibrary.simpleMessage(
+      "Sign in free to collect stamps and earn points",
+    ),
+    "passportInaccurate": MessageLookupByLibrary.simpleMessage(
+      "Your location isn\'t accurate enough. Move to an open area and try again.",
+    ),
+    "passportInked": m38,
+    "passportKeepExploring": MessageLookupByLibrary.simpleMessage(
+      "Keep exploring",
+    ),
+    "passportKilometres": m39,
+    "passportKindPartner": MessageLookupByLibrary.simpleMessage("Partner"),
+    "passportKindStamp": MessageLookupByLibrary.simpleMessage("Stamp"),
+    "passportLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load the Passport. Check your connection and try again.",
+    ),
+    "passportLocating": MessageLookupByLibrary.simpleMessage(
+      "Finding stamps and partners near you…",
+    ),
+    "passportLocationBlocked": MessageLookupByLibrary.simpleMessage(
+      "Location is blocked for this app. Allow it in Settings to check in.",
+    ),
+    "passportLocationDenied": MessageLookupByLibrary.simpleMessage(
+      "Without your location we can\'t confirm you\'re at a place, so you can\'t check in yet.",
+    ),
+    "passportLocationOff": MessageLookupByLibrary.simpleMessage(
+      "Your phone\'s location is off. Turn it on to check in.",
+    ),
+    "passportLocationTitle": MessageLookupByLibrary.simpleMessage(
+      "Find stamps and partners near you",
+    ),
+    "passportLocationWhy": MessageLookupByLibrary.simpleMessage(
+      "We use your location only while the Passport is open, to find stamps and partners near you and confirm check-ins.",
+    ),
+    "passportLocked": MessageLookupByLibrary.simpleMessage("Locked"),
+    "passportMetres": m40,
+    "passportMock": MessageLookupByLibrary.simpleMessage(
+      "Check-in doesn\'t work with a mock location. Turn off mock location apps and try again.",
+    ),
+    "passportNear": m41,
+    "passportNearest": m42,
+    "passportNewBalance": m43,
+    "passportNoFix": MessageLookupByLibrary.simpleMessage(
+      "We couldn\'t find your location. Move to an open area and try again.",
+    ),
+    "passportNotFound": MessageLookupByLibrary.simpleMessage(
+      "This place isn\'t available for check-in right now.",
+    ),
+    "passportOf": m44,
+    "passportOpenMaps": MessageLookupByLibrary.simpleMessage(
+      "Open in Google Maps",
+    ),
+    "passportOpenSettings": MessageLookupByLibrary.simpleMessage(
+      "Open settings",
+    ),
+    "passportPercent": m45,
+    "passportPoints": m46,
+    "passportProgress": m47,
+    "passportQrOnly": MessageLookupByLibrary.simpleMessage(
+      "Check-in here needs a QR code, which the app can\'t scan yet.",
+    ),
+    "passportRateLimited": MessageLookupByLibrary.simpleMessage(
+      "Too many check-in attempts. Please wait a few minutes and try again.",
+    ),
+    "passportReadReview": MessageLookupByLibrary.simpleMessage(
+      "Read our review",
+    ),
+    "passportRefreshLocation": MessageLookupByLibrary.simpleMessage(
+      "Update my location",
+    ),
+    "passportSaved": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing your last saved stamps.",
+    ),
+    "passportSavedGuest": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing the last saved places.",
+    ),
+    "passportStamped": MessageLookupByLibrary.simpleMessage("STAMPED!"),
+    "passportStamps": MessageLookupByLibrary.simpleMessage("Stamps"),
+    "passportTitle": m48,
+    "passportTooFar": m49,
+    "passportTurnOnLocation": MessageLookupByLibrary.simpleMessage(
+      "Turn on location",
+    ),
+    "passportUseLocation": MessageLookupByLibrary.simpleMessage(
+      "Use my location",
+    ),
+    "passportYours": MessageLookupByLibrary.simpleMessage("Your Passport"),
     "penangNationalPark": MessageLookupByLibrary.simpleMessage(
       "Penang National Park, Penang",
     ),
@@ -1178,17 +1420,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "phone": MessageLookupByLibrary.simpleMessage("Phone"),
     "pickALanguage": MessageLookupByLibrary.simpleMessage("Pick a Language"),
     "placeAddToTrip": MessageLookupByLibrary.simpleMessage("Add to My Trip"),
-    "placeAddedToDay": m29,
+    "placeAddedToDay": m50,
     "placeAlreadyAdded": MessageLookupByLibrary.simpleMessage("Already added"),
-    "placeAlreadyInDay": m30,
+    "placeAlreadyInDay": m51,
     "placeBack": MessageLookupByLibrary.simpleMessage("Back"),
     "placeChooseDay": MessageLookupByLibrary.simpleMessage("Add to which day?"),
     "placeClosed": MessageLookupByLibrary.simpleMessage("Closed"),
-    "placeDayCount": m31,
+    "placeDayCount": m52,
     "placeNewDay": MessageLookupByLibrary.simpleMessage("New day"),
     "placeOpenInMaps": MessageLookupByLibrary.simpleMessage("Open in Maps"),
     "placeOpenNow": MessageLookupByLibrary.simpleMessage("Open now"),
-    "placePhotoOf": m32,
+    "placePhotoOf": m53,
     "placeRemovedToast": MessageLookupByLibrary.simpleMessage(
       "Removed from saved",
     ),
@@ -1268,7 +1510,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileNoCountry": MessageLookupByLibrary.simpleMessage(
       "No countries found",
     ),
-    "profilePointsStamps": m33,
+    "profilePointsStamps": m54,
     "profilePrivacy": MessageLookupByLibrary.simpleMessage("Privacy settings"),
     "profilePrivacyHint": MessageLookupByLibrary.simpleMessage(
       "Manage how ads use your data",
@@ -1276,12 +1518,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "profilePrivacyNotNeeded": MessageLookupByLibrary.simpleMessage(
       "No privacy choices are needed for your region.",
     ),
-    "profileSaved": m34,
-    "profileSavedPlaces": m35,
+    "profileSaved": m55,
+    "profileSavedPlaces": m56,
     "profileSearchCountry": MessageLookupByLibrary.simpleMessage(
       "Search countries",
     ),
-    "profileSignedInWith": m36,
+    "profileSignedInWith": m57,
     "profileState": MessageLookupByLibrary.simpleMessage("State (optional)"),
     "profileStateNone": MessageLookupByLibrary.simpleMessage("Not specified"),
     "profileSystem": MessageLookupByLibrary.simpleMessage("System"),
@@ -1301,6 +1543,51 @@ class MessageLookup extends MessageLookupByLibrary {
     "pushNotification": MessageLookupByLibrary.simpleMessage(
       "Push Notifications",
     ),
+    "quizBackHome": MessageLookupByLibrary.simpleMessage("Back to Home"),
+    "quizBalanceValue": m58,
+    "quizClose": MessageLookupByLibrary.simpleMessage("Close quiz"),
+    "quizContinue": MessageLookupByLibrary.simpleMessage("Continue"),
+    "quizCorrectAnswer": MessageLookupByLibrary.simpleMessage("Correct answer"),
+    "quizDayBonus": m59,
+    "quizDayPlayed": MessageLookupByLibrary.simpleMessage("Played"),
+    "quizDone": MessageLookupByLibrary.simpleMessage("Done for today ✓"),
+    "quizFirstTry": m60,
+    "quizGuestTeaser": m61,
+    "quizKeepPlaying": MessageLookupByLibrary.simpleMessage("Keep playing"),
+    "quizLeave": MessageLookupByLibrary.simpleMessage("Leave"),
+    "quizLeaveBody": MessageLookupByLibrary.simpleMessage(
+      "You can continue later today.",
+    ),
+    "quizLeaveTitle": MessageLookupByLibrary.simpleMessage("Leave the quiz?"),
+    "quizLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load today\'s quiz. Check your connection and try again.",
+    ),
+    "quizNewWeekTomorrow": MessageLookupByLibrary.simpleMessage(
+      "A new week starts tomorrow at Day 1.",
+    ),
+    "quizNext": MessageLookupByLibrary.simpleMessage("Next question"),
+    "quizNextBonus": m62,
+    "quizNotReady": MessageLookupByLibrary.simpleMessage(
+      "Today\'s quiz isn\'t ready yet. Please check back later.",
+    ),
+    "quizPlay": MessageLookupByLibrary.simpleMessage("Play today\'s quiz"),
+    "quizPoints": m63,
+    "quizPointsBalance": MessageLookupByLibrary.simpleMessage("Points balance"),
+    "quizPointsEarned": MessageLookupByLibrary.simpleMessage("Points earned"),
+    "quizSeeResult": MessageLookupByLibrary.simpleMessage("See result"),
+    "quizSpotOn": MessageLookupByLibrary.simpleMessage("Spot on!"),
+    "quizStep": m64,
+    "quizThisWeek": MessageLookupByLibrary.simpleMessage("This week"),
+    "quizTomorrow": MessageLookupByLibrary.simpleMessage(
+      "Come back tomorrow for a new quiz.",
+    ),
+    "quizTryAgain": MessageLookupByLibrary.simpleMessage(
+      "Not quite — try again.",
+    ),
+    "quizWeekFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load this week.",
+    ),
+    "quizWrongAnswer": MessageLookupByLibrary.simpleMessage("Wrong answer"),
     "rapidKLBusDescription": MessageLookupByLibrary.simpleMessage(
       "The RapidKL Bus is commonly seen at most train stations and usually acts as a transit-based mode of transportation for passengers to directly get to their preferred destinations. Each trip on the bus can cost up to RM5.00 per trip which can be paid by using exact change or through tapping your Touch n’ Go card upon entry and exit. Helpline: 03-7885 2585",
     ),
@@ -1308,6 +1595,183 @@ class MessageLookup extends MessageLookupByLibrary {
     "readMore": MessageLookupByLibrary.simpleMessage("Read More"),
     "recommendations": MessageLookupByLibrary.simpleMessage("Recommendations"),
     "restaurants": MessageLookupByLibrary.simpleMessage("Restaurants"),
+    "rewardsAgree": MessageLookupByLibrary.simpleMessage("I agree to the T&C"),
+    "rewardsAllClaimed": MessageLookupByLibrary.simpleMessage(
+      "All claimed — more coming soon",
+    ),
+    "rewardsBalance": MessageLookupByLibrary.simpleMessage("Points balance"),
+    "rewardsBringId": MessageLookupByLibrary.simpleMessage(
+      "Bring this claim code and your IC/passport.",
+    ),
+    "rewardsCallUs": MessageLookupByLibrary.simpleMessage("Call us"),
+    "rewardsCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+    "rewardsCancelledRefunded": MessageLookupByLibrary.simpleMessage(
+      "Cancelled — points refunded",
+    ),
+    "rewardsChoose": MessageLookupByLibrary.simpleMessage("Choose"),
+    "rewardsChooseTitle": m65,
+    "rewardsChooseTitlePlain": MessageLookupByLibrary.simpleMessage(
+      "Choose your voucher",
+    ),
+    "rewardsClaimCode": MessageLookupByLibrary.simpleMessage("Claim code"),
+    "rewardsCodeCopied": MessageLookupByLibrary.simpleMessage(
+      "Claim code copied",
+    ),
+    "rewardsCollectBy": m66,
+    "rewardsCollectByShort": m67,
+    "rewardsCollectTitle": MessageLookupByLibrary.simpleMessage(
+      "Collect it at our office",
+    ),
+    "rewardsCollectedOn": m68,
+    "rewardsConfirmBody": MessageLookupByLibrary.simpleMessage(
+      "You\'ll collect it at our office.",
+    ),
+    "rewardsConfirmTitle": m69,
+    "rewardsConfirmUse": m70,
+    "rewardsCopyCode": MessageLookupByLibrary.simpleMessage("Copy claim code"),
+    "rewardsDone": MessageLookupByLibrary.simpleMessage("Done"),
+    "rewardsEarnBadges": MessageLookupByLibrary.simpleMessage("Partner badges"),
+    "rewardsEarnQuiz": MessageLookupByLibrary.simpleMessage("Daily quiz"),
+    "rewardsEarnStamps": m71,
+    "rewardsEmpty": MessageLookupByLibrary.simpleMessage(
+      "Rewards are coming soon — keep collecting points",
+    ),
+    "rewardsGoOnline": MessageLookupByLibrary.simpleMessage(
+      "Go online to redeem",
+    ),
+    "rewardsGotIt": MessageLookupByLibrary.simpleMessage("Got it"),
+    "rewardsHistoryEmpty": MessageLookupByLibrary.simpleMessage(
+      "No points yet. Play the daily quiz or check in to earn some.",
+    ),
+    "rewardsHistoryFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load your points history. Check your connection and try again.",
+    ),
+    "rewardsHistoryMore": MessageLookupByLibrary.simpleMessage("Show more"),
+    "rewardsHistorySaved": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing your last saved points history.",
+    ),
+    "rewardsHoursSaturday": m72,
+    "rewardsHoursSunday": m73,
+    "rewardsHoursWeekday": m74,
+    "rewardsHowToEarn": MessageLookupByLibrary.simpleMessage(
+      "How to earn points",
+    ),
+    "rewardsHowToUse": MessageLookupByLibrary.simpleMessage("How to use"),
+    "rewardsInside": MessageLookupByLibrary.simpleMessage(
+      "What\'s inside? Find out when you claim it.",
+    ),
+    "rewardsItemsFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load the vouchers. Check your connection and try again.",
+    ),
+    "rewardsJustSoldOut": MessageLookupByLibrary.simpleMessage(
+      "Sorry, this voucher has just run out. No points were taken.",
+    ),
+    "rewardsLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load the rewards. Check your connection and try again.",
+    ),
+    "rewardsMyVouchers": MessageLookupByLibrary.simpleMessage("My vouchers"),
+    "rewardsMysteryVoucher": MessageLookupByLibrary.simpleMessage(
+      "Mystery Voucher",
+    ),
+    "rewardsNoAnswer": MessageLookupByLibrary.simpleMessage(
+      "We didn\'t get an answer. Check your connection and try again — you won\'t be charged twice.",
+    ),
+    "rewardsNoItems": MessageLookupByLibrary.simpleMessage(
+      "Vouchers coming soon",
+    ),
+    "rewardsNotCollected": m75,
+    "rewardsNotEnough": m76,
+    "rewardsNotEnoughPlain": MessageLookupByLibrary.simpleMessage(
+      "You don\'t have enough points for this voucher.",
+    ),
+    "rewardsOfficeDetails": MessageLookupByLibrary.simpleMessage(
+      "Office details",
+    ),
+    "rewardsOfficeMissing": MessageLookupByLibrary.simpleMessage(
+      "The office details can\'t be shown right now.",
+    ),
+    "rewardsOnlyLeft": m77,
+    "rewardsPartnerUntil": m78,
+    "rewardsPoints": m79,
+    "rewardsPointsHistory": MessageLookupByLibrary.simpleMessage(
+      "Points history",
+    ),
+    "rewardsPointsToGo": m80,
+    "rewardsReady": MessageLookupByLibrary.simpleMessage("Ready to claim!"),
+    "rewardsRedeem": MessageLookupByLibrary.simpleMessage("Redeem"),
+    "rewardsRedeemFailed": MessageLookupByLibrary.simpleMessage(
+      "That didn\'t work. Please try again.",
+    ),
+    "rewardsRedeemNow": MessageLookupByLibrary.simpleMessage("Redeem now"),
+    "rewardsRedeemed": MessageLookupByLibrary.simpleMessage("Voucher redeemed"),
+    "rewardsReplay": MessageLookupByLibrary.simpleMessage("Replay"),
+    "rewardsReserved": MessageLookupByLibrary.simpleMessage(
+      "Your voucher is reserved!",
+    ),
+    "rewardsRevealingSoon": MessageLookupByLibrary.simpleMessage(
+      "Revealing soon",
+    ),
+    "rewardsRing": m81,
+    "rewardsSaved": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing the last saved rewards.",
+    ),
+    "rewardsSignInToRedeem": MessageLookupByLibrary.simpleMessage(
+      "Sign in to redeem",
+    ),
+    "rewardsSkip": MessageLookupByLibrary.simpleMessage("Skip animation"),
+    "rewardsSmallPrint": m82,
+    "rewardsSoldOut": MessageLookupByLibrary.simpleMessage("Sold out"),
+    "rewardsSourceBadge": MessageLookupByLibrary.simpleMessage("Partner badge"),
+    "rewardsSourceOther": MessageLookupByLibrary.simpleMessage("Points"),
+    "rewardsSourceQuiz": MessageLookupByLibrary.simpleMessage("Daily quiz"),
+    "rewardsSourceQuizBonus": MessageLookupByLibrary.simpleMessage(
+      "Quiz streak bonus",
+    ),
+    "rewardsSourceRedeem": MessageLookupByLibrary.simpleMessage(
+      "Reward redeemed",
+    ),
+    "rewardsSourceRefund": MessageLookupByLibrary.simpleMessage(
+      "Reward refund",
+    ),
+    "rewardsSourceStamp": m83,
+    "rewardsSourceStampBonus": MessageLookupByLibrary.simpleMessage(
+      "All-stamps bonus",
+    ),
+    "rewardsSpent": m84,
+    "rewardsSpentBalance": m85,
+    "rewardsStatusCancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
+    "rewardsStatusCollected": MessageLookupByLibrary.simpleMessage("Collected"),
+    "rewardsStatusExpired": MessageLookupByLibrary.simpleMessage("Expired"),
+    "rewardsStatusReserved": MessageLookupByLibrary.simpleMessage("Reserved"),
+    "rewardsTeaser": MessageLookupByLibrary.simpleMessage("Mystery reward"),
+    "rewardsTermsMissing": MessageLookupByLibrary.simpleMessage(
+      "The T&C can\'t be shown right now. Please ask our office before you redeem.",
+    ),
+    "rewardsTermsNeeded": MessageLookupByLibrary.simpleMessage(
+      "Please agree to the T&C first.",
+    ),
+    "rewardsTermsTitle": MessageLookupByLibrary.simpleMessage("Rewards T&C"),
+    "rewardsTitle": MessageLookupByLibrary.simpleMessage("Rewards"),
+    "rewardsUnanswered": m86,
+    "rewardsUnavailable": MessageLookupByLibrary.simpleMessage(
+      "This voucher isn\'t available any more.",
+    ),
+    "rewardsViewTerms": MessageLookupByLibrary.simpleMessage("View T&C"),
+    "rewardsViewVouchers": MessageLookupByLibrary.simpleMessage(
+      "View in My vouchers",
+    ),
+    "rewardsVouchersEmpty": MessageLookupByLibrary.simpleMessage(
+      "No vouchers yet. Redeem your points for a reward and it will show here.",
+    ),
+    "rewardsVouchersFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load your vouchers. Check your connection and try again.",
+    ),
+    "rewardsVouchersSaved": MessageLookupByLibrary.simpleMessage(
+      "You\'re offline. Showing your last saved vouchers.",
+    ),
+    "rewardsWillUse": m87,
+    "rewardsWorth": m88,
+    "rewardsYourVoucher": MessageLookupByLibrary.simpleMessage("Your voucher"),
     "ritz_carlton": MessageLookupByLibrary.simpleMessage("The Ritz-Carlton"),
     "ritz_contact": MessageLookupByLibrary.simpleMessage("+603-2142 8000"),
     "ritz_description": MessageLookupByLibrary.simpleMessage(""),
@@ -1334,6 +1798,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "september": MessageLookupByLibrary.simpleMessage("september"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "settingsLicences": MessageLookupByLibrary.simpleMessage(
+      "Open-source licences",
+    ),
     "sevenWellsContent": MessageLookupByLibrary.simpleMessage(
       "The Seven Wells Waterfall, also known as Jalan Telaga Tujuh, is situated about a 20-minute walk from the famous Langkawi Sky Bridge and is one of the island\'s most stunning natural attractions. The waterfall cascades down Mount Mat Cincang, Langkawi\'s second-highest peak, and is a popular attraction for tourists and locals. The complete vertical fall is 91 metres high, but only a small section can be seen from the bottom. According to legend, this waterfall is home to fairies and the river has soothing properties. The waterfall looks magical because it is surrounded by nature, with rich flora and fauna.",
     ),
@@ -1387,8 +1854,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "spendNightOut": MessageLookupByLibrary.simpleMessage(
       "Spend The Night Out",
     ),
-    "splashBegin": m37,
-    "splashTagline": m38,
+    "splashBegin": m89,
+    "splashTagline": m90,
     "sriKandaswamyTemple": MessageLookupByLibrary.simpleMessage(
       "Sri Kandaswamy Temple",
     ),
@@ -1481,7 +1948,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripDayEmpty": MessageLookupByLibrary.simpleMessage(
       "Nothing planned for this day yet.",
     ),
-    "tripDayTotal": m39,
+    "tripDayTotal": m91,
     "tripEmptyBody": MessageLookupByLibrary.simpleMessage(
       "Open any place and tap Add to My Trip to plan your days here.",
     ),
@@ -1493,29 +1960,29 @@ class MessageLookup extends MessageLookupByLibrary {
     "tripMoveToDay": MessageLookupByLibrary.simpleMessage(
       "Move to another day",
     ),
-    "tripMovedTo": m40,
-    "tripReminderBody": m41,
+    "tripMovedTo": m92,
+    "tripReminderBody": m93,
     "tripReminderChannel": MessageLookupByLibrary.simpleMessage(
       "Trip reminders",
     ),
     "tripReminderDenied": MessageLookupByLibrary.simpleMessage(
       "Notifications are off for KL The Guide",
     ),
-    "tripReminderOn": m42,
+    "tripReminderOn": m94,
     "tripReminderPast": MessageLookupByLibrary.simpleMessage(
       "Choose a time in the future",
     ),
     "tripReminderRemoved": MessageLookupByLibrary.simpleMessage(
       "Reminder removed",
     ),
-    "tripReminderSet": m43,
-    "tripRemoveDay": m44,
-    "tripRemoveDayBody": m45,
+    "tripReminderSet": m95,
+    "tripRemoveDay": m96,
+    "tripRemoveDayBody": m97,
     "tripRemoveItem": MessageLookupByLibrary.simpleMessage("Remove from trip"),
     "tripRemoveReminder": MessageLookupByLibrary.simpleMessage(
       "Remove reminder",
     ),
-    "tripRemoved": m46,
+    "tripRemoved": m98,
     "tripReorder": MessageLookupByLibrary.simpleMessage("Drag to reorder"),
     "tripSetReminder": MessageLookupByLibrary.simpleMessage("Set reminder"),
     "tripShare": MessageLookupByLibrary.simpleMessage("Share trip"),
@@ -1523,7 +1990,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "My Trip — KL The Guide",
     ),
     "tripTitle": MessageLookupByLibrary.simpleMessage("My KL Trip"),
-    "tripTotal": m47,
+    "tripTotal": m99,
     "tuguNegaraDescription": MessageLookupByLibrary.simpleMessage(
       "The National Monument commemorates Malaysia s fallen soldiers during the struggle for independence...",
     ),

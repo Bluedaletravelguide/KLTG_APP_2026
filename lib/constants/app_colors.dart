@@ -24,23 +24,13 @@ class AppColors {
   static const Color accentTealDark = Color(0xFF5DC2C2);
 
   // ------------------------------------------------------- Page / surfaces
-  /// Scaffold + AppBar background on every page.
-  static const Color pageBackgroundLight = Color(0xFFCCDFF5);
-  static const Color pageBackgroundDark = Color(0xFF12141C);
-
-  /// Cards, small cards and secondary buttons.
-  static const Color surfaceLight = Color(0xFFFFFFFF);
-  static const Color surfaceDark = Color(0xFF1C1F2A);
-
-  /// Light-mode shadow under cards and secondary buttons.
-  static const Color surfaceShadow = Color(0x141B2A41);
+  // Page and card backgrounds are the design tokens in
+  // `lib/core/theme/app_colors.dart` (surface / surfaceContainer*).
 
   /// Dark-mode outline on cards and secondary buttons (they have no shadow).
   static const Color surfaceBorderDark = Color(0xFF2A3644);
 
   // ------------------------------------------------- Content listing cards
-  /// 1px outline on listing-page ContentCards (light mode).
-  static const Color contentCardBorderLight = Color(0xFFBCD2EE);
   static const Color contentCardTitleLight = Color(0xFF1B2A41); // dark navy
   static const Color contentCardTitleDark = Color(0xFFFFFFFF);
   static const Color numberBadgeBackground = Color(0x80000000); // black 50%
@@ -180,7 +170,7 @@ class AppColors {
 
   /// Shown behind a banner image while it loads.
   static const Color bannerPlaceholderLight = Color(0xFFBCD2EE);
-  static const Color bannerPlaceholderDark = surfaceDark; // #1C1F2A
+  static const Color bannerPlaceholderDark = Color(0xFF1C1F2A);
 
   // ------------------------------------------------------------- Helpers
   static bool _isDark(BuildContext context) =>
