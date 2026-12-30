@@ -318,32 +318,32 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const SizedBox(height: 24),
           _sectionLabel(S.current.notifications, palette),
-          _sectionCard(
-            palette,
-            child: SwitchListTile(
-              secondary:
-                  Icon(Icons.notifications_outlined, color: palette.accent),
-              title: Text(
-                S.current.promotionalPopups,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: palette.textPrimary,
-                ),
-              ),
-              subtitle: Text(
-                S.current.showAdsAndVoucher,
-                style: TextStyle(color: palette.textSecondary),
-              ),
-              activeThumbColor: palette.accent,
-              value: _loadedPrefs ? _showPromoPopups : true,
-              onChanged: !_loadedPrefs
-                  ? null
-                  : (value) {
-                      setState(() => _showPromoPopups = value);
-                      PreferencesService.setShowPromoPopups(value);
-                    },
-            ),
-          ),
+          // _sectionCard(
+          //   palette,
+            // child: SwitchListTile(
+            //   secondary:
+            //       // Icon(Icons.notifications_outlined, color: palette.accent),
+            //   // title: Text(
+            //   //   S.current.promotionalPopups,
+            //   //   style: TextStyle(
+            //   //     fontWeight: FontWeight.w600,
+            //   //     color: palette.textPrimary,
+            //   //   ),
+            //   // ),
+            //   // subtitle: Text(
+            //   //   S.current.showAdsAndVoucher,
+            //   //   style: TextStyle(color: palette.textSecondary),
+            //   // ),
+            //   activeThumbColor: palette.accent,
+            //   value: _loadedPrefs ? _showPromoPopups : true,
+            //   onChanged: !_loadedPrefs
+            //       ? null
+            //       : (value) {
+            //           setState(() => _showPromoPopups = value);
+            //           PreferencesService.setShowPromoPopups(value);
+            //         },
+            // ),
+          // ),
           const SizedBox(height: 12),
           _sectionCard(
             palette,

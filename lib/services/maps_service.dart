@@ -9,24 +9,46 @@ import 'package:url_launcher/url_launcher.dart';
 /// falls back to a Maps search for that address — Apple Maps on iOS, Google
 /// Maps (app if installed, otherwise browser) everywhere else.
 class MapsService {
-  static bool _isUrl(String value) {
-    final uri = Uri.tryParse(value.trim());
-    return uri != null &&
-        (uri.scheme == 'http' || uri.scheme == 'https' || uri.scheme == 'geo');
+  // "goo.gl/maps/x": a link saved without its https://.
+  static final _bareLink = RegExp(r'^(?:[\w-]+\.)+[a-zA-Z]{2,}/\S*$');
+
+  /// [value] as a link, or null if it's ordinary text.
+  static Uri? _asLink(String value) {
+    final text = value.trim();
+    final uri =
+        Uri.tryParse(_bareLink.hasMatch(text) ? 'https://$text' : text);
+    return uri != null && const {'http', 'https', 'geo'}.contains(uri.scheme)
+        ? uri
+        : null;
   }
 
-  static Future<bool> open({String address = '', String mapsUrl = ''}) async {
+  static bool _isUrl(String value) => _asLink(value) != null;
+
+  /// Maps search text: "title, address", or just the address when it already
+  /// contains the title.
+  static String searchQuery({String title = '', required String address}) {
+    final name = title.trim();
+    final place = address.trim();
+    if (name.isEmpty || place.toLowerCase().contains(name.toLowerCase())) {
+      return place;
+    }
+    return '$name, $place';
+  }
+
+  static Future<bool> open({
+    String title = '',
+    String address = '',
+    String mapsUrl = '',
+  }) async {
     final candidates = <Uri>[];
-    if (mapsUrl.trim().isNotEmpty && _isUrl(mapsUrl)) {
-      candidates.add(Uri.parse(mapsUrl.trim()));
-    }
+    final mapsLink = _asLink(mapsUrl);
+    if (mapsLink != null) candidates.add(mapsLink);
     // Some rows store the link in the address field itself.
-    if (address.trim().isNotEmpty && _isUrl(address)) {
-      candidates.add(Uri.parse(address.trim()));
-    }
-    final query = address.trim();
-    if (query.isNotEmpty && !_isUrl(query)) {
-      final encoded = Uri.encodeComponent(query);
+    final addressLink = _asLink(address);
+    if (addressLink != null) candidates.add(addressLink);
+    if (address.trim().isNotEmpty && addressLink == null) {
+      final encoded =
+          Uri.encodeComponent(searchQuery(title: title, address: address));
       if (Platform.isIOS) {
         candidates.add(Uri.parse('https://maps.apple.com/?q=$encoded'));
       } else {

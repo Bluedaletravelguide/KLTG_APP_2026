@@ -3,148 +3,15 @@ import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import 'package:kltheguide/widgets/content_card.dart';
-import 'package:kltheguide/models/content_item.dart';
+import 'package:kltheguide/widgets/place_list_view.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import 'package:kltheguide/services/url_service.dart';
+import 'package:kltheguide/services/maps_service.dart';
+import 'package:kltheguide/services/place_text.dart';
 
 import 'generated/l10n.dart';
-import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'package:kltheguide/widgets/responsive_grid.dart';
 import 'widgets/content_safe_area.dart';
-
-class CardListWidget extends StatelessWidget {
-  final List<ContentItem> data;
-  final HomePalette palette;
-
-  const CardListWidget({super.key, required this.data, required this.palette});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: palette.background,
-      child: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        // One extra slot for the "-END-" marker after the last entry.
-        itemCount: data.length + 1,
-        itemBuilder: (context, index) {
-          if (index == data.length) return const ContentEndMarker();
-          final item = data[index];
-          final hasMap = item.mapsUrl.isNotEmpty;
-          void openMap() => UrlService.launchURL(item.mapsUrl);
-
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: ContentCard(
-              index: index,
-              title: item.title,
-              imageUrl: item.imageUrl,
-              imageHeight: 220,
-              memCacheHeight: 660,
-              borderRadius: 16,
-              description: item.description,
-              onTap: hasMap ? openMap : null,
-              imageOverlays: [
-                if (hasMap)
-                  Positioned(
-                    top: 12,
-                    right: 12,
-                    child: _ViewMapChip(palette: palette),
-                  ),
-              ],
-              footer: hasMap
-                  ? _ViewOnMapButton(palette: palette, onTap: openMap)
-                  : null,
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _ViewMapChip extends StatelessWidget {
-  final HomePalette palette;
-  const _ViewMapChip({required this.palette});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: palette.accent,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: const Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.location_on, color: Colors.white, size: 16),
-          SizedBox(width: 4),
-          Text(
-            'View Map',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 12,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ViewOnMapButton extends StatelessWidget {
-  final HomePalette palette;
-  final VoidCallback onTap;
-  const _ViewOnMapButton({required this.palette, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: Material(
-        color: palette.accent,
-        borderRadius: BorderRadius.circular(12),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(12),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(vertical: 14),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.map_outlined, color: Colors.white, size: 20),
-                SizedBox(width: 10),
-                Text(
-                  'View on Map',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                SizedBox(width: 4),
-                Icon(Icons.arrow_forward_rounded,
-                    color: Colors.white, size: 18),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 
 class BeyondKL extends StatelessWidget {
   final List<Map<String, dynamic>> dataList = [
@@ -361,17 +228,28 @@ class _BeyondKLPage extends StatelessWidget {
         load: () => fetchList(action),
         isEmpty: (data) => data.isEmpty,
         builder: (context, data) {
-          final items = data
-              .map((e) => ContentItem(
-                    title: field(e, 'title'),
-                    description: field(e, 'content'),
-                    imageUrl: field(e, 'image'),
-                    mapsUrl: field(e, 'locationurl').isNotEmpty
-                        ? field(e, 'locationurl')
-                        : field(e, 'location'),
-                  ))
-              .toList();
-          return CardListWidget(data: items, palette: palette);
+          final items = data.map((e) {
+            final title = PlaceText.display(field(e, 'title'));
+            // These rows normally keep the map link in `location`.
+            final location = field(e, 'location');
+            final locationUrl = field(e, 'locationurl');
+            final hasMap = location.isNotEmpty || locationUrl.isNotEmpty;
+            return PlaceItem(
+              title: field(e, 'title'),
+              imageUrl: field(e, 'image'),
+              description: field(e, 'content'),
+              location: location,
+              locationUrl: locationUrl,
+              onTap: hasMap
+                  ? () => MapsService.open(
+                        title: title,
+                        address: PlaceText.display(location),
+                        mapsUrl: PlaceText.link(locationUrl),
+                      )
+                  : null,
+            );
+          }).toList();
+          return PlaceListView(items: items);
         },
       ),
       )),

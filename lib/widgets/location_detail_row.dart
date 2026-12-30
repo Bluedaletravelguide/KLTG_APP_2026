@@ -9,12 +9,16 @@ class LocationDetailRow extends StatelessWidget {
   /// Human-readable address / area from the API (`location`).
   final String address;
 
+  /// Place name, added to the maps search when there is no direct link.
+  final String title;
+
   /// Optional direct maps link from the API (`locationurl`).
   final String mapsUrl;
 
   const LocationDetailRow({
     super.key,
     required this.address,
+    this.title = '',
     this.mapsUrl = '',
   });
 
@@ -36,7 +40,8 @@ class LocationDetailRow extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
           onTap: () async {
-            final ok = await MapsService.open(address: address, mapsUrl: mapsUrl);
+            final ok = await MapsService.open(
+                title: title, address: address, mapsUrl: mapsUrl);
             if (!ok && context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Could not open Maps.')),

@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
-import 'package:kltheguide/models/listing_item.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
-import 'package:kltheguide/widgets/listing_card.dart';
+import 'package:kltheguide/widgets/place_list_view.dart';
 import 'generated/l10n.dart';
-import 'package:kltheguide/widgets/content_end_marker.dart';
 import 'widgets/content_safe_area.dart';
 
 class MedicalT extends StatefulWidget {
@@ -114,11 +112,11 @@ class _MedicalTState extends State<MedicalT> {
           color: palette.background,
           child: TabBarView(
             children: [
-              _MedicalTab(action: 'appMedicalT_hc', palette: palette),
-              _MedicalTab(action: 'appMedicalT_dtl', palette: palette),
-              _MedicalTab(action: 'appMedicalT_der', palette: palette),
-              _MedicalTab(action: 'appMedicalT_oph', palette: palette),
-              _MedicalTab(action: 'appMedicalT_ps', palette: palette),
+              _MedicalTab(action: 'appMedicalT_hc'),
+              _MedicalTab(action: 'appMedicalT_dtl'),
+              _MedicalTab(action: 'appMedicalT_der'),
+              _MedicalTab(action: 'appMedicalT_oph'),
+              _MedicalTab(action: 'appMedicalT_ps'),
             ],
           ),
         ),
@@ -130,8 +128,7 @@ class _MedicalTState extends State<MedicalT> {
 
 class _MedicalTab extends StatelessWidget {
   final String action;
-  final HomePalette palette;
-  const _MedicalTab({required this.action, required this.palette});
+  const _MedicalTab({required this.action});
 
   @override
   Widget build(BuildContext context) {
@@ -140,27 +137,16 @@ class _MedicalTab extends StatelessWidget {
       isEmpty: (data) => data.isEmpty,
       builder: (context, data) {
         final items = data
-            .map((e) => ListingItem(
+            .map((e) => PlaceItem(
                   title: field(e, 'title'),
                   imageUrl: field(e, 'image'),
-                  address: field(e, 'location'),
+                  description: field(e, 'content'),
+                  location: field(e, 'location'),
                   hours: field(e, 'hours'),
-                  mapsUrl: field(e, 'locationurl'),
+                  locationUrl: field(e, 'locationurl'),
                 ))
             .toList();
-        return ListView.builder(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-          // One extra slot for the "-END-" marker after the last entry.
-          itemCount: items.length + 1,
-          itemBuilder: (context, index) => index == items.length
-              ? const ContentEndMarker()
-              : Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: ListingCard.fromItem(items[index],
-                      index: index, category: 'Medical Tourism'),
-                ),
-        );
+        return PlaceListView(items: items, tripCategory: 'Medical Tourism');
       },
     );
   }

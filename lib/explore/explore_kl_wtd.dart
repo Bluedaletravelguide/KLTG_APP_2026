@@ -5,71 +5,14 @@ import 'package:kltheguide/widgets/app_banner_ad.dart';
 import 'package:kltheguide/services/interstitial_ad_manager.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:kltheguide/home_page_v2.dart';
-import 'package:kltheguide/widgets/content_card.dart';
+import 'package:kltheguide/widgets/place_list_view.dart';
 import 'package:kltheguide/widgets/app_bar_more.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/services/api_service.dart';
 import 'package:kltheguide/widgets/api_future_view.dart';
 import '../generated/l10n.dart';
 
-import 'package:kltheguide/models/content_item.dart';
-import 'package:kltheguide/widgets/content_end_marker.dart';
 import '../widgets/content_safe_area.dart';
-
-class CardListWidget extends StatelessWidget {
-  final List<ContentItem> data;
-  final HomePalette palette;
-
-  const CardListWidget({super.key, required this.data, required this.palette});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      color: palette.background,
-      child: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-        // One extra slot for the "-END-" marker after the last entry.
-        itemCount: data.length + 1,
-        itemBuilder: (context, index) {
-          if (index == data.length) return const ContentEndMarker();
-          final item = data[index];
-          // Only entries with an address have a detail page.
-          final VoidCallback? openDetail = item.address != ''
-              ? () => pushWithAd(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => DetailPage(
-                        title: item.title,
-                        image: item.imageUrl,
-                        content: item.description,
-                        content2: item.description2,
-                        location: item.address,
-                        locationurl: item.mapsUrl,
-                        hours: item.hours.replaceAll('/', '\n'),
-                        phone: item.contact.replaceAll('/', '\n'),
-                        website: item.website,
-                      ),
-                    ),
-                  )
-              : null;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: ContentCard(
-              index: index,
-              title: item.title,
-              imageUrl: item.imageUrl,
-              memCacheHeight: 400,
-              description: item.description,
-              onTap: openDetail,
-              onReadMore: openDetail,
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
 
 class DetailPage extends StatelessWidget {
   final String title;
@@ -303,6 +246,27 @@ class ExploreKL_WTD extends StatefulWidget {
 }
 
 class _ExploreKL_WTDState extends State<ExploreKL_WTD> {
+  // Only entries with an address have a detail page.
+  VoidCallback? _detailOpener(BuildContext context, Map<String, dynamic> e) {
+    if (field(e, 'location').isEmpty) return null;
+    return () => pushWithAd(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DetailPage(
+              title: field(e, 'title'),
+              image: field(e, 'image'),
+              content: field(e, 'content'),
+              content2: '',
+              location: field(e, 'location'),
+              locationurl: field(e, 'locationurl'),
+              hours: field(e, 'hours').replaceAll('/', '\n'),
+              phone: field(e, 'phone').replaceAll('/', '\n'),
+              website: field(e, 'website'),
+            ),
+          ),
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
@@ -329,19 +293,19 @@ class _ExploreKL_WTDState extends State<ExploreKL_WTD> {
         load: () => fetchList('appExploreKL_WTD'),
         isEmpty: (data) => data.isEmpty,
         builder: (context, data) {
-          final items = data
-              .map((e) => ContentItem(
-                  title: field(e, 'title'),
-                  description: field(e, 'content'),
-                  description2: '',
-                  imageUrl: field(e, 'image'),
-                  address: field(e, 'location'),
-                  mapsUrl: field(e, 'locationurl'),
-                  hours: field(e, 'hours'),
-                  contact: field(e, 'phone'),
-                  website: field(e, 'website')))
-              .toList();
-          return CardListWidget(data: items, palette: palette);
+          final items = data.map((e) {
+            final openDetail = _detailOpener(context, e);
+            return PlaceItem(
+              title: field(e, 'title'),
+              imageUrl: field(e, 'image'),
+              description: field(e, 'content'),
+              location: field(e, 'location'),
+              locationUrl: field(e, 'locationurl'),
+              onTap: openDetail,
+              onReadMore: openDetail,
+            );
+          }).toList();
+          return PlaceListView(items: items);
         },
       ),
       )),

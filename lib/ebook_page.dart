@@ -208,64 +208,64 @@ class Ebook extends StatelessWidget {
   final List<Map<String, dynamic>> dataList = [
     {
       "name": "KL The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/kltg/KLTG44.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/kltg/KLTG44.webp"
     },
     {
       "name": "Klang Valley 4 Locals",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/kv4l/35.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/kv4l/35.webp"
     },
     {
       "name": "Melaka The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/mktg/4.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/mktg/4.webp"
     },
     {
       "name": "Taiping The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/tptg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/tptg/1.webp"
     },
     {
       "name": "Uzbekistan The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/uztg/3.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/uztg/3.webp"
     },
     {
       "name": "Keningau The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/kntg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/kntg/1.webp"
     },
     {
       "name": "Tawau The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/twtg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/twtg/1.webp"
     },
     {
       "name": "Tambunan The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/tbtg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/tbtg/1.webp"
     },
     {
       "name": "Hulu Selangor The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/hstg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/hstg/1.webp"
     },
     {
       "name": "Perak The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/prtg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/prtg/1.webp"
     },
     {
       "name": "Seremban The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/sbtg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/sbtg/1.webp"
     },
     {
       "name": "Kuala Selangor The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/kstg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/kstg/1.webp"
     },
     {
       "name": "Kuala Langat The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/klgt/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/klgt/1.webp"
     },
     {
       "name": "Kazakhstan The Guide",
-      "image": "https://www.kltheguide.com.my/assets/img/ebook/kztg/1.jpg"
+      "image": "https://www.kltheguide.com.my/assets/img/ebook/kztg/1.webp"
     },
     {
       "name": "Other Books",
       "image":
-          "https://www.kltheguide.com.my/assets/img/ebook/OtherBooks/MOADA%2023122025-New-Cover.jpg"
+          "https://www.kltheguide.com.my/assets/img/ebook/OtherBooks/MOADA%2023122025-New-Cover.webp"
     },
   ];
 
