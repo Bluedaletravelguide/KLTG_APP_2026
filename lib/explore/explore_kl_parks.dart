@@ -54,7 +54,7 @@ class _ExploreKL_P2State extends State<ExploreKL_P2> {
                     phone: field(e, 'phone'),
                   ))
               .toList();
-          return PlaceListView(items: items);
+          return PlaceListView(items: items, tripCategory: 'Parks');
         },
       ),
       )),

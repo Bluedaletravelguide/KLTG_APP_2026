@@ -52,7 +52,7 @@ class _ExploreKL_HS2 extends State<ExploreKL_HS2> {
                     locationUrl: field(e, 'locationurl'),
                   ))
               .toList();
-          return PlaceListView(items: items);
+          return PlaceListView(items: items, tripCategory: 'Historical Sites');
         },
       ),
       )),

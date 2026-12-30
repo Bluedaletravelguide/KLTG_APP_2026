@@ -112,6 +112,22 @@ void main() {
     expect(find.text('Add to Trip'), findsOneWidget);
   });
 
+  testWidgets('showAddToTrip: false hides only Add to Trip', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      localizationsDelegates: [S.delegate],
+      home: Scaffold(
+        body: PlaceListView(
+          items: [PlaceItem(title: 'A', imageUrl: _image)],
+          tripCategory: 'Shop',
+          showAddToTrip: false,
+        ),
+      ),
+    ));
+    await tester.pump();
+    expect(find.byTooltip('Share this place'), findsOneWidget);
+    expect(find.text('Add to Trip'), findsNothing);
+  });
+
   testWidgets('Add to Trip saves the raw title', (tester) async {
     SharedPreferences.setMockInitialValues({});
     TripPlannerService.resetForTesting();

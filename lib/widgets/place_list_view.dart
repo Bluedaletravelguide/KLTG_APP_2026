@@ -55,7 +55,15 @@ class PlaceListView extends StatelessWidget {
   /// that saves the place under this category.
   final String? tripCategory;
 
-  const PlaceListView({super.key, required this.items, this.tripCategory});
+  /// Set to false to hide "Add to Trip" but keep the Share button.
+  final bool showAddToTrip;
+
+  const PlaceListView({
+    super.key,
+    required this.items,
+    this.tripCategory,
+    this.showAddToTrip = true,
+  });
 
   // Scales the photo with screen width (16:9-ish), clamped for tiny phones
   // and tablets.
@@ -138,7 +146,7 @@ class PlaceListView extends StatelessWidget {
           actionIcon: Icons.open_in_new,
           onTap: () => UrlService.launchURL(website),
         ),
-      if (tripCategory != null)
+      if (tripCategory != null && showAddToTrip)
         PlaceActionButton(
           icon: Icons.card_travel,
           label: 'Add to Trip',

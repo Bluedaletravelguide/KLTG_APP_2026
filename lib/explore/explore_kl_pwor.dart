@@ -12,7 +12,11 @@ import '../widgets/content_safe_area.dart';
 
 class _PWOR_Tab extends StatelessWidget {
   final String category;
-  const _PWOR_Tab({required this.category});
+
+  /// Fixed English label shown in My Trip. Unique per tab, because the trip
+  /// planner identifies a place by category + title.
+  final String tripCategory;
+  const _PWOR_Tab({required this.category, required this.tripCategory});
   @override
   Widget build(BuildContext context) {
     return ApiFutureView<List<Map<String, dynamic>>>(
@@ -31,7 +35,7 @@ class _PWOR_Tab extends StatelessWidget {
                   website: field(e, 'website'),
                 ))
             .toList();
-        return PlaceListView(items: items);
+        return PlaceListView(items: items, tripCategory: tripCategory);
       },
     );
   }
@@ -100,10 +104,10 @@ class _ExploreKL_PWOR2State extends State<ExploreKL_PWOR2> {
           color: palette.background,
           child: TabBarView(
             children: [
-              _PWOR_Tab(category: 'muslim'),
-              _PWOR_Tab(category: 'tao'),
-              _PWOR_Tab(category: 'hindu'),
-              _PWOR_Tab(category: 'other'),
+              _PWOR_Tab(category: 'muslim', tripCategory: 'Muslim Worship'),
+              _PWOR_Tab(category: 'tao', tripCategory: 'Buddhist/Tao Worship'),
+              _PWOR_Tab(category: 'hindu', tripCategory: 'Hindu Worship'),
+              _PWOR_Tab(category: 'other', tripCategory: 'Other Worship'),
             ],
           ),
         ),

@@ -12,7 +12,11 @@ import '../widgets/content_safe_area.dart';
 
 class _SS_Tab extends StatelessWidget {
   final String category;
-  const _SS_Tab({required this.category});
+
+  /// Fixed English label shown in My Trip. Unique per tab, because the trip
+  /// planner identifies a place by category + title.
+  final String tripCategory;
+  const _SS_Tab({required this.category, required this.tripCategory});
   @override
   Widget build(BuildContext context) {
     return ApiFutureView<List<Map<String, dynamic>>>(
@@ -30,7 +34,7 @@ class _SS_Tab extends StatelessWidget {
                   phone: field(e, 'phone'),
                 ))
             .toList();
-        return PlaceListView(items: items);
+        return PlaceListView(items: items, tripCategory: tripCategory);
       },
     );
   }
@@ -91,9 +95,9 @@ class _ExploreKL_SS2State extends State<ExploreKL_SS2> {
         child: Container(
           color: palette.background,
           child: TabBarView(children: [
-            _SS_Tab(category: 'mv'),
-            _SS_Tab(category: 'mm'),
-            _SS_Tab(category: 'art'),
+            _SS_Tab(category: 'mv', tripCategory: 'Must Visit'),
+            _SS_Tab(category: 'mm', tripCategory: 'Museums'),
+            _SS_Tab(category: 'art', tripCategory: 'KL Art Scene'),
           ]),
         ),
       )),

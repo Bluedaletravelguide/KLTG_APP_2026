@@ -305,7 +305,11 @@ class _ExploreKL_WTDState extends State<ExploreKL_WTD> {
               onReadMore: openDetail,
             );
           }).toList();
-          return PlaceListView(items: items);
+          return PlaceListView(
+            items: items,
+            tripCategory: 'What to Do',
+            showAddToTrip: false,
+          );
         },
       ),
       )),

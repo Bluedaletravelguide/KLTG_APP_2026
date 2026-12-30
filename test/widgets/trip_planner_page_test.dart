@@ -128,4 +128,15 @@ void main() {
     expect(url, contains('origin=Jalan'));
     expect(url, contains('destination=Petaling+Street'));
   });
+
+  test('directionsUrl uses the title when the address is not readable', () {
+    TripItem at(String address) => TripItem(
+        title: 'Tom&#039;s Place', imageUrl: '', category: 'Bars', address: address);
+    for (final address in ['', ' ', 'null', 'https://goo.gl/maps/x']) {
+      final params = Uri.parse(directionsUrl(at(address), at('Jalan A &amp; B')))
+          .queryParameters;
+      expect(params['origin'], "Tom's Place", reason: 'address "$address"');
+      expect(params['destination'], 'Jalan A & B');
+    }
+  });
 }

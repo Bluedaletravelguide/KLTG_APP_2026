@@ -4,20 +4,27 @@ import 'package:share_plus/share_plus.dart';
 import 'package:kltheguide/home_page_v2.dart';
 import 'package:kltheguide/models/trip_day.dart';
 import 'package:kltheguide/models/trip_item.dart';
+import 'package:kltheguide/services/maps_service.dart';
+import 'package:kltheguide/services/place_text.dart';
 import 'package:kltheguide/services/trip_planner_service.dart';
 import 'package:kltheguide/services/url_service.dart';
 import 'package:kltheguide/widgets/state_views.dart';
 import 'widgets/content_safe_area.dart';
 
+// Saved items hold raw CMS values (see [PlaceText]), so clean them here. Falls
+// back to the title when there is no readable address (blank, "null" or a link).
+String _directionsPlace(TripItem item) {
+  final address = MapsService.displayAddress(PlaceText.display(item.address));
+  return address.isNotEmpty ? address : PlaceText.display(item.title);
+}
+
 // Google's documented Maps URL API (not a guessed/fabricated link) — accepts
 // plain place names or addresses for origin/destination, no geocoding needed.
 String directionsUrl(TripItem from, TripItem to) {
-  final origin = from.address.isNotEmpty ? from.address : from.title;
-  final destination = to.address.isNotEmpty ? to.address : to.title;
   final params = {
     'api': '1',
-    'origin': origin,
-    'destination': destination,
+    'origin': _directionsPlace(from),
+    'destination': _directionsPlace(to),
   };
   return Uri.https('www.google.com', '/maps/dir/', params).toString();
 }
@@ -43,7 +50,7 @@ String _buildShareText(List<TripDay> days) {
       final time = item.scheduledMinutes != null
           ? '${formatScheduledTime(item.scheduledMinutes!)} — '
           : '';
-      buffer.writeln('$time${item.title} (${item.category})');
+      buffer.writeln('$time${PlaceText.display(item.title)} (${item.category})');
     }
   }
   return buffer.toString().trim();
@@ -465,19 +472,20 @@ class _TripItemRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item.title,
+                  PlaceText.display(item.title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontWeight: FontWeight.w600, color: palette.textPrimary),
                 ),
                 const SizedBox(height: 2),
-                Row(
+                // Wraps so a long category can't overflow on narrow phones.
+                Wrap(
+                  spacing: 8,
                   children: [
                     Text(
                       item.category,
                       style: TextStyle(fontSize: 12.5, color: palette.textSecondary),
                     ),
-                    const SizedBox(width: 8),
                     GestureDetector(
                       onTap: onSetCost,
                       child: Text(
